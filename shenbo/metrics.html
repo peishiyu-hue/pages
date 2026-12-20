@@ -67,7 +67,7 @@ div.booktoc .grp { color: #888; font-size: .85em; }
 </style>
 </head>
 <body>
-<nav class="topbar"><a href="#lec0">第01讲 回归的地基 从相关到OLS</a><a href="#lec1">第02讲 统计推断 从估计到检验</a><a href="#lec2">第03讲 第四章习题精算 多元回归A级核心</a><a href="#lec3">第04讲 经典假设的破坏 共线性异方差自相关</a><a href="#lec4">第05讲 内生性与联立方程模型</a><a href="#lec5">第06讲 时间序列面板与定性因变量</a><a href="#lec6">补遗01 数学预备知识</a><a href="#lec7">补遗02 统计学基础 分布检验与两类错误</a></nav><div class="booktoc" id="top"><h2>计量经济学串讲</h2><ol><li><a href="#lec0">第01讲 回归的地基 从相关到OLS　回归的地基 从相关到OLS</a></li><li><a href="#lec1">第02讲 统计推断 从估计到检验　统计推断 从估计到检验</a></li><li><a href="#lec2">第03讲 第四章习题精算 多元回归A级核心　第四章习题精算 多元回归A级核心</a></li><li><a href="#lec3">第04讲 经典假设的破坏 共线性异方差自相关　经典假设的破坏 共线性异方差自相关</a></li><li><a href="#lec4">第05讲 内生性与联立方程模型　内生性与联立方程模型</a></li><li><a href="#lec5">第06讲 时间序列面板与定性因变量　时间序列面板与定性因变量</a></li><li><a href="#lec6">补遗01 数学预备知识　数学与统计预备知识</a></li><li><a href="#lec7">补遗02 统计学基础 分布检验与两类错误　统计学基础 分布检验与两类错误</a></li></ol></div><section class="lec" id="lec0">
+<nav class="topbar"><a href="#lec0">第01讲</a><a href="#lec1">第02讲</a><a href="#lec2">第03讲</a><a href="#lec3">第04讲</a><a href="#lec4">第05讲</a><a href="#lec5">第06讲</a><a href="#lec6">补遗01</a><a href="#lec7">补遗02</a></nav><div class="booktoc" id="top"><h2>计量经济学串讲</h2><ol><li><a href="#lec0">第01讲　回归的地基 从相关到OLS</a></li><li><a href="#lec1">第02讲　统计推断 从估计到检验</a></li><li><a href="#lec2">第03讲　第四章习题精算 多元回归A级核心</a></li><li><a href="#lec3">第04讲　经典假设的破坏 共线性异方差自相关</a></li><li><a href="#lec4">第05讲　内生性与联立方程模型</a></li><li><a href="#lec5">第06讲　时间序列面板与定性因变量</a></li><li><a href="#lec6">补遗01　数学与统计预备知识</a></li><li><a href="#lec7">补遗02　统计学基础 分布检验与两类错误</a></li></ol></div><section class="lec" id="lec0">
 <h1>计量串讲 · 第 1 讲：回归的地基——从相关关系到 OLS</h1>
 <blockquote>
 <p>本讲对应教材：潘省初《计量经济学》（第六版）第一章（绪论）、第三章第一至三节（双变量线性回归模型的估计、最小二乘估计量的性质、拟合优度）。
@@ -1788,7 +1788,7 @@ $$\mathrm{Se}:\quad (2.22)\qquad\qquad\qquad (0.0068)\quad\; (0.0597)$$</p>
 <strong>记号提醒（本章专用口径，与前四讲不同）</strong>：识别问题中沿用教材第八章记号——$K$＝模型中变量总数（内生变量＋前定变量），$M$＝被考察方程所包含的变量数，$G$＝模型中方程个数（＝内生变量个数），阶条件写作 $K - M \ge G - 1$（答案书同一判别写作小写 $k - m \ge G - 1$）。它与第 1—4 讲"$k$＝解释变量个数（不含截距）"是两套记号，考场上按题目所在章节对号。</p>
 </blockquote>
 <hr id="l4stoc" />
-<div class="doctoc"><b>本讲目录</b><ol><li><a href="#l4s1">一、一页速览</a></li><li><a href="#l4s2">二、随机解释变量与内生性（教材第五章第五节）</a></li><li><a href="#l4s3">三、工具变量法（教材第六章第四节之二）</a></li><li><a href="#l4s4">四、联立方程模型（教材第八章第一节）</a></li><li><a href="#l4s5">五、识别问题（教材第八章第二节）</a></li><li><a href="#l4s6">六、联立方程模型的估计：ILS 与 2SLS（教材第八章第三节）</a></li><li><a href="#l4s7">七、精算：习题 8.10——ILS 全程数值计算 ★本讲母题之一</a></li><li><a href="#l4s8">八、精算：习题 8.5 与习题 8.11——简化式推导与识别的变化</a></li><li><a href="#l4s9">九、真题精算：2017-E2——内生性、工具变量与 2SLS ★本讲母题之二</a></li><li><a href="#l4s10">十、习题 8.1/8.2 判断选择速记表</a></li><li><a href="#l4s11">十一、真题同类题索引（按年份，除已精算者）</a></li><li><a href="#l4s12">十二、自测</a></li><li><a href="#l4s13">十三、自测详解</a></li><li><a href="#l4s14">下一讲预告</a></li></ol></div>
+<div class="doctoc"><b>本讲目录</b><ol><li><a href="#l4s1">一、一页速览</a></li><li><a href="#l4s2">二、随机解释变量与内生性（教材第五章第五节）</a></li><li><a href="#l4s3">三、工具变量法（教材第六章第四节之二）</a></li><li><a href="#l4s4">四、联立方程模型（教材第八章第一节）</a></li><li><a href="#l4s5">五、识别问题（教材第八章第二节）</a></li><li><a href="#l4s6">六、联立方程模型的估计：ILS 与 2SLS（教材第八章第三节）</a></li><li><a href="#l4s7">七、精算：习题 8.10——ILS 全程数值计算 ★本讲母题之一</a></li><li><a href="#l4s8">八、精算：习题 8.5 与习题 8.11——简化式推导与识别的变化</a></li><li><a href="#l4s9">九、真题精算：2017-E2——内生性、工具变量与 2SLS ★本讲母题之二</a></li><li><a href="#l4s10">十、习题 8.1/8.2 判断选择速记表</a></li><li><a href="#l4s11">十一、真题同类题索引（按年份，除已精算者）</a></li><li><a href="#l4s12">十二、自测</a></li><li><a href="#l4s13">十三、自测详解</a></li><li><a href="#l4s14">附录：阅读问答</a></li><li><a href="#l4s15">下一讲预告</a></li></ol></div>
 <h2 id="l4s1">一、一页速览</h2>
 <p>第 4 讲结尾留了一个口子："含滞后因变量时 DW 失效"本质上已经是<strong>随机解释变量</strong>问题。本讲把这条线走到底，主线四步：</p>
 <pre><code>解释变量与扰动项相关（内生性）
@@ -2345,7 +2345,56 @@ $$\mathrm{Se}:\quad (2.22)\qquad\qquad\qquad (0.0068)\quad\; (0.0597)$$</p>
 <h3>第 4 题：识别＋2SLS 步骤</h3>
 <p>(1) 内生变量 $C_t, I_t, Y_t$；前定变量 $G_t, Y_{t-1}$；$K = 5$，$G = 3$。消费方程 $M = 2$：$K - M = 3 > G - 1 = 2$ → <strong>过度识别</strong>；投资方程 $M = 3$：$K - M = 2 = G - 1$ → <strong>恰好识别</strong>；恒等式无须判别。(2) 第一阶段：把两个方程右端出现的内生解释变量（只有 $Y_t$）对全部前定变量回归，即估计 $Y_t = \pi_0 + \pi_1 G_t + \pi_2 Y_{t-1} + v_t$，得拟合值 $\hat Y_t$。第二阶段：以 $\hat Y_t$ 代替 $Y_t$ 作 OLS，即估计 $C_t = \alpha_0 + \alpha_1\hat Y_t + u_{1t}$ 和 $I_t = \beta_0 + \beta_1\hat Y_t + \beta_2 Y_{t-1} + u_{2t}$。<strong>踩分点</strong>：第一阶段回归的解释变量是"系统中<strong>全部</strong>前定变量"，不是只挑与 $Y$ 关系强的；恒等式不估参数，不进入两阶段。</p>
 <hr />
-<h2 id="l4s14">下一讲预告</h2>
+<h2 id="l4s14">附录：阅读问答</h2>
+<p><strong>Q1：内生性三大来源里，测量误差和联立性为什么会导致 $X$ 与 $u$ 相关？（遗漏变量好懂，后两个的原理是什么？）</strong>
+（2026-12-20 阅读追问。先给一个统一视角：三大来源其实是同一个套路——<strong>你估计的那个方程里，扰动项 $u$ 和解释变量 $X$ 含有同一个随机成分</strong>，所以它们必然相关。遗漏变量是"$u$ 里含着漏掉的变量，而 $X$ 跟它相关"；后两个更隐蔽，分别拆开。）</p>
+<p><strong>一、测量误差：观测误差如何让 $X$ 与 $u$ 相关。</strong> 关键先分清：<strong>理论模型里的 $X$ 和你拿去回归的 $X$ 不是同一个东西</strong>。真实关系是（$X^*$ 为真实值，$v$ 为原始扰动项，$v$ 与 $X^*$ 无关）：</p>
+<p>$$Y = \alpha + \beta X^* + v$$</p>
+<p>但手里只有带误差的观测值 $X = X^* + w$（$w$ 是测量误差，如自报收入 ≠ 真实收入）。回归用的是观测值 $X$，把 $X^* = X - w$ 代回去：</p>
+<p>$$Y = \alpha + \beta(X - w) + v = \alpha + \beta X + \underbrace{(v - \beta w)}_{\text{新扰动项 }u}$$</p>
+<p>看实际估计的这个方程：右端解释变量是 $X = X^* + w$，扰动项是 $u = v - \beta w$——<strong>两边都含着同一个 $w$</strong>！于是：</p>
+<p>$$\mathrm{Cov}(X, u) = \mathrm{Cov}(X^* + w,\; v - \beta w) = -\beta\,\mathrm{Var}(w) \neq 0$$</p>
+<p>直觉版：某次观测把 $X$ 量高了一截（$w>0$），但这一截是假的，$Y$ 不会真的响应它，于是 $Y$ 比"按观测 $X$ 应有的水平"低一截 $\beta w$——这个落差只能由残差吸收。所以<strong>观测 $X$ 偏高时残差系统偏低</strong>，负相关，铁定的。附带一个著名结论（值得记）：测量误差使斜率系数<strong>向零衰减</strong>（渐近偏误为负，$\hat\beta$ 系统低估 $|\beta|$），因为 $w$ 给 $X$ 掺了与 $Y$ 无关的"噪音变动"，稀释了真实响应。</p>
+<p><strong>二、联立性（双向因果）：$Y$ 反作用于 $X$ 为何等价于 $X$ 与 $u$ 相关。</strong> 关键同样：<strong>$X$ 不是从外面给定的，它是被方程系统联立解出来的</strong>。设双向因果：</p>
+<p>$$Y = \alpha + \beta X + u \qquad (X \to Y)$$
+$$X = \gamma + \delta Y + v \qquad (Y \to X)$$</p>
+<p>把第一式代入第二式，解出 $X$ 由什么决定：</p>
+<p>$$X = \gamma + \delta(\alpha + \beta X + u) + v \;\Rightarrow\; X = \frac{\gamma + \delta\alpha}{1 - \delta\beta} + \frac{\delta}{1-\delta\beta}\,u + \frac{1}{1-\delta\beta}\,v$$</p>
+<p>解出来的 $X$ 里明明白白含着 $u$，所以 $\mathrm{Cov}(X, u) \neq 0$，一行多余的假设都不需要。直觉版（就是本讲图 1 的供求例子）：$u$ 是供给冲击（如天气）。天气打击供给（$u$ 进第一个方程）→ 均衡价格变动 → 观测到的价格里就带着天气冲击的影子：$u$ 动一下，$Y$ 动，$Y$ 动又带动 $X$，<strong>冲击绕了一圈反馈回 $X$ 自身</strong>。所以"$Y$ 影响 $X$"翻译成代数就是"$u$ 经由 $Y$ 回流进 $X$"，相关性是反馈回路的直接产物。</p>
+<p><strong>三、收口：三来源一句话。</strong></p>
+<table style="table-layout:fixed"><colgroup><col style="width:15%"><col style="width:23%"><col style="width:38%"><col style="width:23%"></colgroup>
+<thead>
+<tr>
+<th>来源</th>
+<th>$u$ 里含什么</th>
+<th>$X$ 里含什么</th>
+<th>共享成分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>遗漏变量</td>
+<td>漏掉的变量</td>
+<td>与漏掉变量相关</td>
+<td>漏掉的变量</td>
+</tr>
+<tr>
+<td>测量误差</td>
+<td>$-\beta w$</td>
+<td>$w$</td>
+<td>测量误差 $w$</td>
+</tr>
+<tr>
+<td>联立性</td>
+<td>$u$ 自身</td>
+<td>反馈回来的 $\dfrac{\delta}{1-\delta\beta}u$</td>
+<td>$u$ 自己</td>
+</tr>
+</tbody>
+</table>
+<p>共同判据：<strong>只要估计方程的右端 $X$ 和它的扰动项共享任何一个随机成分，$\mathrm{Cov}(X,u)\neq0$，OLS 就有偏且不一致</strong>——这正是第六节 IV/2SLS 药方的由来：找一个"只与 $X$ 相关、不碰这些成分"的工具变量，把 $X$ 中与 $u$ 共享的那部分变动剔除掉。</p>
+<hr />
+<h2 id="l4s15">下一讲预告</h2>
 <p><strong>第 6 讲：时间序列、面板与定性因变量（教材第七、九、十章方向）。</strong> 第 4 讲留下的伪回归提示（带趋势的时间序列 $R^2$ 高、DW 极低）正是第七章平稳性、单位根与协整的入口；第九章面板数据（固定效应/随机效应，2017 年计量第 10 题已考）与第十章定性因变量（LPM、Logit、Probit，2018-E2、2014 年真题已考）随后展开。</p>
 <div class="lecend"><a href="#top">↑ 回到目录</a></div>
 </section><hr class="lecsep"><section class="lec" id="lec5">
