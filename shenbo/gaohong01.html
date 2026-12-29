@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高级第一讲_索洛模型与人力资本扩展</title>
+<script>
+MathJax = {tex: {inlineMath: [['$','$']], displayMath: [['$$','$$']]}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+
+html, body { overflow-x: hidden; }
+body { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+       margin: 0; padding: .6em .9em 2.5em; line-height: 1.95; color: #222;
+       font-size: 17px; -webkit-text-size-adjust: 100%; overflow-wrap: break-word;
+       word-break: break-word; }
+h1 { font-size: 1.42em; border-bottom: 2px solid #333; padding-bottom: .3em; line-height: 1.4; }
+h2 { font-size: 1.24em; border-bottom: 1px solid #ccc; padding-bottom: .2em; margin-top: 1.7em; line-height: 1.45; }
+h3 { font-size: 1.1em; margin-top: 1.4em; line-height: 1.45; }
+blockquote { border-left: 4px solid #4a7ebb; margin: 1em 0; padding: .45em .8em;
+             background: #f4f8fc; color: #333; }
+table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 1em;
+        table-layout: auto; }
+th, td { border: 1px solid #bbb; padding: .45em .6em; line-height: 1.6;
+         word-break: break-word; }
+th { background: #eef2f7; }
+img { max-width: 100%; display: block; margin: 1em auto; }
+code { background: #f2f2f2; padding: .1em .3em; border-radius: 3px; font-size: .92em; }
+hr { border: none; border-top: 1px solid #ccc; margin: 1.8em 0; }
+mjx-container svg { max-width: 100%; height: auto; }
+pre { white-space: pre-wrap; word-break: break-word; overflow-x: hidden; }
+h2[id] { scroll-margin-top: .6em; }
+div.doctoc { background: #f4f8fc; border: 1px solid #d5e0ee; border-radius: 8px;
+             padding: .7em 1em; margin: 1.2em 0; font-size: .95em; }
+div.doctoc ol { margin: .3em 0 0; padding-left: 1.6em; }
+div.doctoc li { margin: .2em 0; }
+div.doctoc a { color: #2c5f9e; text-decoration: none; }
+a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
+            background: rgba(44,62,80,.85); color: #fff; text-decoration: none;
+            padding: .5em .8em; border-radius: 2em; font-size: .9em;
+            box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+
+</style>
+</head>
+<body>
+<h1 id="top">高级宏观 · 第一讲：索洛模型与人力资本扩展——增长问题的地基</h1>
+<blockquote>
+<p>本讲对应教材：罗默《高级宏观经济学》第 5 版（中文版）第 1 章"索洛增长模型"<strong>全章</strong>（1.1—1.8 节＋章末习题），以及第 4 章"跨国收入差距"的 <strong>4.1—4.2 节</strong>（在索洛模型中引入人力资本、跨国收入差距的核算分解）。
+定位：吃透型讲义。按教材逻辑主线组织——模型假设 → 推导 → 结论 → 经济含义与直觉 → 实证应用与局限；覆盖范围内每一节（含 1.8 环境一节）全覆盖，不跳节，不做考点分级。
+<strong>给读者的使用说明（重要）</strong>：本讲假设读者只有基础微积分与代数水平。所有关键推导都拆成编号小步，每步注明"这一步做了什么"。凡标 <strong>【核心推导·要求手推】</strong> 的段落，请务必合上书能自己推一遍；凡标 <strong>【了解即可，复试不要求手推】</strong> 的段落，只需读懂结论与直觉，不要死磕运算细节。
+符号约定：$K$、$Y$、$L$、$A$ 分别为资本、产出、劳动（人口）、劳动效率（"知识"）；$AL$ 叫<strong>有效劳动</strong>；$k=K/(AL)$、$y=Y/(AL)$、$c$ 为<strong>有效劳动人均</strong>口径的资本、产出、消费（把整个经济的变量都除以 $AL$，就能把增长中的经济翻译成"不变"的语言）；字母上加点表示对时间的导数（$\dot k$ 即 $k$ 随时间的变化率）；$n$ 为人口增长率，$g$ 为劳动效率增长率（技术进步率），$\delta$ 为资本折旧率，$s$ 为储蓄率（外生常数），$\alpha_K$ 为产出对资本的弹性（竞争下即资本收入份额）。4.1—4.2 节新增：$H$ 为劳动服务总量（含人力资本），$E$ 为每人受教育年限，$G(E)$ 为每个工人的人力资本。
+<strong>折旧提醒：本章（第 1 章）模型含折旧 $\delta&gt;0$，故关键方程写作 $\dot k=sf(k)-(n+g+\delta)k$；而教材第 2 章（第二讲）为简化假设 $\delta=0$。</strong> 两讲公式形式上的差别全在于此：把本讲的 $(n+g+\delta)$ 换成 $(n+g)$ 就得到第二讲的版本。</p>
+</blockquote>
+<hr id="sectoc" />
+<div class="doctoc"><b>本讲目录</b><ol><li><a href="#sec1">〇、整套讲义怎么用（导言）</a></li><li><a href="#sec2">一、为什么从索洛模型开始：基本事实与全章地图（教材 1.1 ＋ 本章导言）</a></li><li><a href="#sec3">二、索洛模型的假设（教材 1.2）</a></li><li><a href="#sec4">三、动态学与平衡增长路径（教材 1.3）</a></li><li><a href="#sec5">四、储蓄率变化的影响（教材 1.4）</a></li><li><a href="#sec6">五、定量含义（教材 1.5）</a></li><li><a href="#sec7">六、索洛模型与增长理论的核心问题（教材 1.6）</a></li><li><a href="#sec8">七、实证应用（教材 1.7）</a></li><li><a href="#sec9">八、环境与经济增长（教材 1.8）【了解即可】</a></li><li><a href="#sec10">九、在索洛模型中引入人力资本（教材 4.1）</a></li><li><a href="#sec11">十、实证应用：跨国收入差距的核算（教材 4.2）</a></li><li><a href="#sec12">十一、本讲在增长理论地图上的位置（小结）</a></li><li><a href="#sec13">十二、自测</a></li><li><a href="#sec14">十三、自测详解</a></li><li><a href="#sec15">来源与说明</a></li></ol></div>
+<h2 id="sec1">〇、整套讲义怎么用（导言）</h2>
+<p>这套讲义共四讲，完整覆盖复试指定范围——罗默《高级宏观经济学》前四章：</p>
+<ul>
+<li><strong>第一讲（本讲）：索洛模型与人力资本扩展</strong>（第 1 章全章 ＋ 4.1—4.2 节）——全部增长理论的地基：假设、动态学、平衡增长路径、储蓄率的比较静态、定量含义、收敛与增长核算，再顺势引入人力资本；</li>
+<li><strong>第二讲：拉姆塞模型与戴蒙德模型</strong>（第 2 章）——把储蓄率内生化，给宏观装上微观基础；</li>
+<li><strong>第三讲：内生增长</strong>（第 3 章）——把技术进步内生化，回答"增长率由什么决定"；</li>
+<li><strong>第四讲：跨国收入差距的深层解释</strong>（第 4 章余下部分）——社会基础结构与增长差异。</li>
+</ul>
+<p>推荐用法：每一讲先通读一遍正文（只求懂直觉，不推公式）；第二遍对着讲义把所有标【核心推导·要求手推】的段落合书推一遍，推不动再回看；最后把每讲末尾的自测当模拟卷限时做，再对详解。四讲中本讲坡度最低、推导最细——第 1 章的 $\dot k$ 方程、黄金律条件、收敛速度这三块是全书的"通用零件"，后面三讲会反复直接引用，务必练到能默写。</p>
+<hr />
+<h2 id="sec2">一、为什么从索洛模型开始：基本事实与全章地图（教材 1.1 ＋ 本章导言）</h2>
+<p><strong>本节大白话</strong>：先摆事实——一两百年间富国收入翻了几十倍，同一时间穷国却几乎原地不动；同一时代里国与国的收入能差十几倍，而且相对排名还会剧烈变动（增长奇迹与增长灾难）。理解这些现象是前四章的总目标，索洛模型是理解一切增长模型的参照系。</p>
+<p><strong>（1）关于增长的几个基本事实</strong>（记住量级即可，不用背数字）：</p>
+<ul>
+<li><strong>跨期维度</strong>：今天美国和西欧的平均实际收入大约是一百年前的 5—20 倍、两百年前的 15—100 倍；工业革命前上千年里平均增长几乎为零——现代增长是近两三百年才出现的现象。</li>
+<li><strong>跨国维度</strong>：美国、德国、日本的平均实际收入比孟加拉国、肯尼亚这类国家高出约 15 倍。从几百年跨度看，跨国收入差距总体在<strong>扩大</strong>；但近几十年既没有明显趋同、也没有明显分化。</li>
+<li><strong>相对收入会剧变</strong>：日本与东亚"四小龙"（韩国、中国台湾、新加坡、中国香港）自 1960 年起年均增长超过 5%，对美国相对收入涨了约 4 倍（<strong>增长奇迹</strong>）；阿根廷 1900 年曾接近世界最富，如今滑到中游；撒哈拉以南非洲许多国家从未取得持续增长（<strong>增长灾难</strong>）。</li>
+<li><strong>增长的福利含义压倒短期波动</strong>：美国一次普通衰退只让人均收入偏离正常路径几个百分点，而 20 世纪 70 年代初以来的生产率减速累计让美国人均收入比原路径低了约 35%。卢卡斯（Lucas, 1988）的名言："人一旦开始思考经济增长问题，就很难再去想其他事情。"</li>
+</ul>
+<p><strong>（2）索洛模型的主要结论（先记住结论，全章就是把这个结论推出来）</strong>：如果资本只通过"直接参与生产、并按边际产出取酬"的传统渠道影响产出，那么<strong>实物资本积累的差异，既解释不了人均产出随时间的大幅增长，也解释不了人均产出在国与国之间的巨大差异</strong>。至于收入差异的其他来源，模型要么当作外生不解释（技术进步），要么干脆假设不存在（资本的正外部性）。所以要回答增长理论的核心问题，必须走出索洛模型——这正是第 2—4 章的任务：</p>
+<ul>
+<li><strong>第 2 章</strong>放松"储蓄率外生不变"，让储蓄由家庭跨期最优化内生决定（RCK 模型与戴蒙德模型）；</li>
+<li><strong>第 3 章</strong>放松"技术进步外生"，把技术进步看作资源投入创新的结果（内生增长）；</li>
+<li><strong>第 4 章</strong>引入两个新因素——<strong>人力资本</strong>的差异和<strong>与技术无关的生产率</strong>差异，专攻跨国收入差距（本讲后半讲 4.1—4.2）。</li>
+</ul>
+<p><strong>（3）一句建模方法论</strong>（教材特意强调）：模型不追求"真实"——最真实的模型就是现实世界本身，但它复杂到无法理解。简化假设是不是缺陷，取决于它是否让模型对所研究的问题给出错误答案。储蓄率外生不变这条假设，用来研究"偏好或政策如何改变储蓄"是糟糕的，用来研究"投资占比提高会发生什么"却是极好的简化——这正是本章的用法。</p>
+<hr />
+<h2 id="sec3">二、索洛模型的假设（教材 1.2）</h2>
+<p><strong>本节大白话</strong>：整个模型只有三块假设——生产函数长什么样（规模报酬不变、边际产出递减、稻田条件）、劳动和知识怎么变（按固定速率指数增长）、产出怎么分（固定比例 $s$ 用于投资）。假设摆完，模型就讲完了；剩下的全是推导。</p>
+<h3>2.1 投入与产出</h3>
+<p>模型关注四个变量：产出 $Y$、资本 $K$、劳动 $L$、"知识"或<strong>劳动效率</strong> $A$。任一时刻，经济把现有的资本、劳动和知识结合起来生产：</p>
+<p>$$Y(t) = F\big(K(t),\ A(t)L(t)\big) \tag{1.1}$$</p>
+<p>其中 $t$ 表示时间。两个要点：</p>
+<ul>
+<li><strong>时间不直接进入生产函数</strong>，只通过 $K$、$L$、$A$ 进入——只有投入变了，产出才变；特别地，在资本劳动给定时，只有 $A$ 增加（技术进步）产出才会随时间增长。</li>
+<li><strong>$A$ 与 $L$ 以相乘方式进入</strong>。$AL$ 称为<strong>有效劳动</strong>，这种技术进步叫<strong>劳动增强型</strong>（哈罗德中性）。这么设定加上模型其他假设，可以保证资本产出比 $K/Y$ 最终稳定下来——而现实中 $K/Y$ 的确没有明显趋势，模型因此好分析。</li>
+</ul>
+<h3>2.2 关于生产函数的假设</h3>
+<p><strong>（1）规模报酬不变（最关键的假设）。</strong> 对资本和有效劳动两个自变量同乘任意非负常数 $c$，产出同比例变化：</p>
+<p>$$F(cK,\ cAL) = cF(K,\ AL), \qquad \text{对所有 } c\ge 0 \tag{1.2}$$</p>
+<p>可以把这条假设拆成两条理解：其一，经济规模已足够大，分工的好处已榨干（很小的经济里投入翻倍可能带来超翻倍的产出）；其二，土地、自然资源等其他投入相对不重要（第 1.8 节会回来检验这一条）。</p>
+<p><strong>（2）集约形式：把整个经济"压缩"成一条曲线。【核心推导·要求手推】</strong> 规模报酬不变的好处是可以只盯"单位有效劳动"的口径：</p>
+<ul>
+<li><strong>第 1 步</strong>（在 (1.2) 中令 $c=\dfrac{1}{AL}$）：</li>
+</ul>
+<p>$$F\left(\frac{K}{AL},\ 1\right) = \frac{1}{AL}F(K,\ AL) \tag{1.3}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（读两边）：左边是把两种投入都除以 $AL$ 之后的"单位有效劳动经济"的产出；右边 $\dfrac{F(K,AL)}{AL}=\dfrac{Y}{AL}$ 就是单位有效劳动的平均产出。</li>
+<li><strong>第 3 步</strong>（定义缩写）：令 $k\equiv\dfrac{K}{AL}$（单位有效劳动平均资本）、$y\equiv\dfrac{Y}{AL}$（单位有效劳动平均产出）、$f(k)\equiv F(k,1)$，则 (1.3) 写成</li>
+</ul>
+<p>$$y = f(k) \tag{1.4}$$</p>
+<p><strong>直觉</strong>：想象把经济切成 $AL$ 个小经济体，每个含 1 单位有效劳动和 $K/AL$ 单位资本；规模报酬不变 ⇒ 每个小经济体的产出是大经济的 $1/AL$。所以单位有效劳动的产出只取决于单位有效劳动的资本，与经济总规模无关。(1.4) 就是这句话的数学表达。注意 $k$、$y$ 本身不是目的，而是工具——比如工人人均产出写成 $\dfrac{Y}{L}=A\cdot\dfrac{Y}{AL}=Af(k)$，分别研究 $A$ 和 $k$ 即可。</p>
+<p><strong>（3）对 $f(\cdot)$ 的三组假设。</strong></p>
+<ul>
+<li>$f(0)=0$，$f'(k)&gt;0$，$f''(k)&lt;0$：没有资本就没有产出；资本的边际产出为正但递减。（由 $F(K,AL)=ALf(K/AL)$ 对 $K$ 求偏导：$\dfrac{\partial F}{\partial K}=AL\cdot f'(K/AL)\cdot\dfrac{1}{AL}=f'(k)$，所以 $f'$ 就是资本的边际产出。）</li>
+<li><strong>稻田条件</strong>（Inada conditions）：$\lim_{k\to 0}f'(k)=\infty$，$\lim_{k\to\infty}f'(k)=0$。即资本极少时边际产出极大、极多时极小；作用是保证经济路径不发散（比核心结论真正需要的条件更强，但用起来方便）。</li>
+</ul>
+<p><strong>（4）例子：柯布–道格拉斯生产函数。</strong> $F(K,AL)=K^{\alpha}(AL)^{1-\alpha}$，$0&lt;\alpha&lt;1$。验证两条性质：</p>
+<ul>
+<li><strong>规模报酬不变</strong>：$F(cK,cAL)=(cK)^{\alpha}(cAL)^{1-\alpha}=c^{\alpha}c^{1-\alpha}K^{\alpha}(AL)^{1-\alpha}=cF(K,AL)$（幂的运算法则，指数相加 $\alpha+(1-\alpha)=1$）；</li>
+<li><strong>集约形式</strong>：两种投入同除以 $AL$：$f(k)=\left(\dfrac{K}{AL}\right)^{\alpha}=k^{\alpha}$。于是 $f'(k)=\alpha k^{\alpha-1}&gt;0$，$k\to0$ 时趋于 $\infty$、$k\to\infty$ 时趋于 $0$；$f''(k)=-(1-\alpha)\alpha k^{\alpha-2}&lt;0$。全部条件满足。</li>
+</ul>
+<p>C–D 函数好算、又是对现实生产函数的不错的初步近似，全章的定量例子都用它。</p>
+<h3>2.3 三种投入如何随时间变化</h3>
+<p><strong>（1）劳动与知识按固定速率增长。</strong> 模型用连续时间；$K$、$L$、$A$ 的初始值给定且严格为正；</p>
+<p>$$\dot L(t) = nL(t), \qquad \dot A(t) = gA(t) \tag{1.8,1.9}$$</p>
+<p>$n$、$g$ 是外生参数；字母上加点表示对时间的导数。$\dfrac{\dot X}{X}$ 叫变量 $X$ 的<strong>增长率</strong>，所以 (1.8)(1.9) 说 $L$、$A$ 的增长率恒为 $n$、$g$。</p>
+<p><strong>（2）一个反复用到的数学事实：变量的增长率 = 其对数的时间导数。【核心推导·要求手推】</strong> 用链式法则一步证完：</p>
+<p>$$\frac{d\ln X(t)}{dt} = \frac{d\ln X}{dX}\cdot\frac{dX}{dt} = \frac{1}{X(t)}\,\dot X(t) \tag{1.10}$$</p>
+<p>把它用到 (1.8)(1.9)：$\ln L$、$\ln A$ 的变化率是常数 $n$、$g$，故</p>
+<p>$$\ln L(t) = \ln L(0) + nt, \qquad \ln A(t) = \ln A(0) + gt \tag{1.11,1.12}$$</p>
+<p>两边取指数（$e^{\ln X}=X$）：</p>
+<p>$$L(t) = L(0)e^{nt}, \qquad A(t) = A(0)e^{gt} \tag{1.13,1.14}$$</p>
+<p>即 $L$ 和 $A$ 各自按<strong>指数</strong>增长。（"乘积的增长率=增长率之和""比率的增长率=增长率之差"等性质是同一事实的推论，见习题 1.1。）</p>
+<p><strong>（3）资本积累。</strong> 产出分为消费与投资，1 单位投资形成 1 单位新资本，现有资本按折旧率 $\delta$ 折旧：</p>
+<p>$$\dot K(t) = \big[Y(t)-C(t)\big] - \delta K(t) \tag{1.15}$$</p>
+<p>其中 $C(t)$ 为总消费。对 $n$、$g$、$\delta$ 各自不加限制，但假设三者之和严格为正。</p>
+<p><strong>（4）储蓄率外生。</strong> 至此的设定与第 2 章的 RCK 模型、戴蒙德模型（只差连续/离散时间）完全相同——三大模型唯一的实质区别就在"产出如何在消费与投资之间分配"。索洛模型把这个分配<strong>外生给定</strong>：用于投资的产出比例 $s$ 是不变常数，$0&lt;s\le1$。代入 (1.15)：</p>
+<p>$$\dot K(t) = sY(t) - \delta K(t) \tag{1.16}$$</p>
+<p>模型的描述到此完毕。</p>
+<hr />
+<h2 id="sec4">三、动态学与平衡增长路径（教材 1.3）</h2>
+<p><strong>本节大白话</strong>：三种投入里劳动和知识的外生路径已经给定，要分析的经济行为只剩一个——资本。把资本积累方程换算成单位有效劳动口径，得到全章的心脏：一条 $\dot k$ 方程。它告诉我们：无论经济从哪里出发，$k$ 都收敛到一个定值 $k^*$；在那里，人均产出只以技术进步率 $g$ 增长。</p>
+<h3>3.1 $k$ 的运动方程：全章的心脏【核心推导·要求手推】</h3>
+<p>经济总量随时间不断膨胀，盯住单位有效劳动平均资本 $k=\dfrac{K}{AL}$ 最方便。推导目标是把 $\dot k$ 写成 $k$ 自己的函数。</p>
+<ul>
+<li><strong>第 1 步</strong>（对 $k=\dfrac{K}{AL}$ 用除法求导法则 $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$，其中分母 $AL$ 的导数用乘积法则 $(AL)\dot{\,}=\dot A L+A\dot L$）：</li>
+</ul>
+<p>$$\dot k(t) = \frac{\dot K(t)}{A(t)L(t)} - \frac{K(t)}{[A(t)L(t)]^2}\big[\dot A(t)L(t) + A(t)\dot L(t)\big] \tag{1.17}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（把右边第二项拆成两项，并凑出 $\dfrac{K}{AL}=k$ 与增长率 $\dfrac{\dot L}{L}=n$、$\dfrac{\dot A}{A}=g$）：</li>
+</ul>
+<p>$$\dot k(t) = \frac{\dot K(t)}{A(t)L(t)} - \frac{K(t)}{A(t)L(t)}\frac{\dot L(t)}{L(t)} - \frac{K(t)}{A(t)L(t)}\frac{\dot A(t)}{A(t)} = \frac{\dot K(t)}{A(t)L(t)} - nk(t) - gk(t)$$</p>
+<ul>
+<li><strong>第 3 步</strong>（代入资本积累方程 (1.16)：$\dot K=sY-\delta K$）：</li>
+</ul>
+<p>$$\dot k(t) = \frac{sY(t)-\delta K(t)}{A(t)L(t)} - nk(t) - gk(t) = s\,\frac{Y(t)}{A(t)L(t)} - \delta k(t) - nk(t) - gk(t) \tag{1.18}$$</p>
+<p>（第二个等号：逐项除以 $AL$，并用 $\dfrac{K}{AL}=k$。）</p>
+<ul>
+<li><strong>第 4 步</strong>（用集约形式 $\dfrac{Y}{AL}=f(k)$）：</li>
+</ul>
+<p>$$\boxed{\dot k(t) = sf\big(k(t)\big) - (n+g+\delta)\,k(t)} \tag{1.19}$$</p>
+<p><strong>这就是索洛模型的关键方程。读法：$\dot k$ = 实际投资 − 持平投资。</strong> 第一项 $sf(k)$：单位有效劳动的产出是 $f(k)$，其中比例 $s$ 被投资，即单位有效劳动的<strong>实际投资</strong>。第二项 $(n+g+\delta)k$：刚好让 $k$ 不下降所需要的<strong>持平投资</strong>——有两层原因：其一，存量资本在折旧，要补上 $\delta k$；其二，有效劳动 $AL$ 在以速率 $n+g$ 增长（乘积增长率=增长率之和），只保持 $K$ 不变会被越摊越薄，要保持 $k$ 不变，$K$ 也必须以 $n+g$ 增长，这要再投入 $(n+g)k$。实际投资超过持平投资，$k$ 上升；不及，$k$ 下降；恰好相等，$k$ 不变。</p>
+<h3>3.2 相图：无论从哪里出发都收敛到 $k^*$</h3>
+<p>把 (1.19) 的两项分别画在 $(k,\ \text{投资})$ 图上（教材图 1.2，复习时务必手画一遍）：</p>
+<ul>
+<li><strong>持平投资线</strong> $(n+g+\delta)k$：过原点的直线；</li>
+<li><strong>实际投资线</strong> $sf(k)$：形状与 $f$ 相同——过原点、递增、凹。</li>
+</ul>
+<p>两线的位置关系由假设钉死：$f(0)=0$ ⇒ 两线在原点相交；稻田条件 ⇒ 在 $k=0$ 附近 $f'(k)$ 极大，$sf(k)$ 比直线陡，故实际投资在上方；$f'(k)\to0$ ⇒ $sf(k)$ 最终比直线平，两线必定再次相交；$f''&lt;0$ ⇒ 只相交一次。把交点记作 $k^*$。</p>
+<p>再画<strong>相图</strong>（教材图 1.3）：横轴 $k$、纵轴 $\dot k$。$k&lt;k^*$ 时实际投资高于持平投资，$\dot k&gt;0$（$k$ 上升）；$k&gt;k^*$ 时 $\dot k&lt;0$（$k$ 下降）；$k=k^*$ 时 $\dot k=0$。<strong>结论：无论初始 $k(0)&gt;0$ 在哪里，$k$ 都收敛到 $k^*$ 并停在那里。</strong>（$k(0)=0$ 会停在 0，但初始 $K,L,A$ 严格为正排除了这种可能。）</p>
+<h3>3.3 平衡增长路径（BGP）</h3>
+<p>$k$ 收敛到 $k^*$ 之后，模型各变量怎么走？逐个看：</p>
+<ul>
+<li>$L$、$A$ 按假设以 $n$、$g$ 增长；</li>
+<li>$K=ALk$：$k$ 恒为 $k^*$ ⇒ $K$ 的增长率 $=$ $A$ 的 $+$ $L$ 的 $+$ $k$ 的 $=g+n+0$（乘积增长率=增长率之和）；</li>
+<li>资本和有效劳动同以 $n+g$ 增长，规模报酬不变 ⇒ 产出 $Y$ 也以 $n+g$ 增长；</li>
+<li>从而<strong>工人人均</strong>资本 $\dfrac{K}{L}$ 与工人人均产出 $\dfrac{Y}{L}$ 以 $g$ 增长（比率增长率=增长率之差：$(n+g)-n=g$）。</li>
+</ul>
+<p><strong>结论（背下来）：索洛模型意味着，无论起点如何，经济都收敛到一条平衡增长路径——每个变量都以不变速率增长；在平衡增长路径上，工人人均产出的增长率唯一地由技术进步率 $g$ 决定。</strong> 美国等发达经济体过去一个多世纪的大体表现（$K$、$Y$ 增长率约相等且高于劳动增长率，故 $K/Y$ 大致恒定、人均量持续上升）与这条路径吻合得不错——这是"把这些经济看作处在 BGP 上的索洛经济"的常用理由（但教材脚注提醒：决定 BGP 收入水平的深层因素其实远非不变，相像可能只是表象，第 3.3 节再谈）。</p>
+<hr />
+<h2 id="sec5">四、储蓄率变化的影响（教材 1.4）</h2>
+<p><strong>本节大白话</strong>：模型里政策最能影响的参数是储蓄率。实验：经济原在平衡增长路径上，储蓄率 $s$ <strong>意外且永久地</strong>上升。结论两句话——<strong>只有水平效应，没有增长效应</strong>：人均产出永久地抬高一个台阶，但长期增长率仍回到 $g$；对消费的影响则方向不定，于是引出"黄金律"。</p>
+<h3>4.1 对产出的影响</h3>
+<p><strong>（1）图上分析。</strong> $s$ 上升使实际投资线 $sf(k)$ 上移，与持平投资线交于更大的 $k^*_{NEW}$（教材图 1.4）。但 $k$ 是存量，不能跳：冲击瞬间 $k$ 还停在旧 $k^*$，此处实际投资现在超过持平投资，$\dot k&gt;0$，$k$ 开始爬升，直到新 $k^*$ 停下。</p>
+<p><strong>（2）各变量的时间路径（教材图 1.5，能默画）。</strong> 设冲击发生在 $t_0$：</p>
+<ul>
+<li>$s$：在 $t_0$ 上跳后保持新水平；</li>
+<li>$\dot k$：从 0 跳为正，然后逐渐降回 0；</li>
+<li>$k$：从旧 $k^*$ 渐升到新 $k^*$；</li>
+<li>$\dfrac{Y}{L}=Af(k)$ 的<strong>增长率</strong>：$k$ 不变时以 $g$ 增长；$k$ 上升期间，$A$ 和 $k$ 同时在涨，增长率<strong>超过</strong> $g$；$k$ 到达新 $k^*$ 后又只剩 $A$ 在涨，增长率<strong>回到</strong> $g$；</li>
+<li>$\ln\dfrac{Y}{L}$：先沿斜率为 $g$ 的直线走，$t_0$ 后弯高，最终进入一条更高且与原路径平行的直线。（画对数不画水平，因为"增长率=对数的导数"，增长率恒定时对数路径是直线。）</li>
+</ul>
+<p><strong>（3）结论：水平效应 vs 增长效应。</strong> 储蓄率的永久上升只造成人均产出增长率的<strong>暂时</strong>上升：$k$ 上涨一阵，最终高到"新增储蓄只够维持更高的 $k$"为止。<strong>在索洛模型里，只有技术进步率的变化有增长效应，其他一切变化只有水平效应。</strong></p>
+<h3>4.2 对消费的影响与黄金律资本存量【核心推导·要求手推】</h3>
+<p><strong>（1）消费的短期路径。</strong> 单位有效劳动的消费 $c=(1-s)f(k)$。$t_0$ 时 $s$ 上跳而 $k$ 不动 ⇒ $c$ <strong>立刻下跳</strong>；随后 $k$ 渐升、$s$ 保持高位 ⇒ $c$ 逐渐回升。</p>
+<p><strong>（2）长期消费是升是降？写出 $c^*$。</strong> 平衡增长路径上，$c^*$ = 产出 − 投资，而 BGP 上实际投资 = 持平投资 $(n+g+\delta)k^*$，故</p>
+<p>$$c^* = f(k^*) - (n+g+\delta)k^* \tag{1.20}$$</p>
+<p>$k^*$ 由 $s$ 等参数决定，记 $k^*=k^*(s,n,g,\delta)$。两边对 $s$ 求导（链式法则）：</p>
+<p>$$\frac{\partial c^*}{\partial s} = \big[f'\big(k^*(s,n,g,\delta)\big) - (n+g+\delta)\big]\,\frac{\partial k^*(s,n,g,\delta)}{\partial s} \tag{1.21}$$</p>
+<p>已知 $\dfrac{\partial k^*}{\partial s}&gt;0$，所以长期消费的升降取决于 $f'(k^*)$ 与 $n+g+\delta$ 谁大。直觉：$k$ 每抬高一单位，要多投 $(n+g+\delta)$ 才能维持住；若资本的边际产出 $f'(k^*)$ 还不够这个数，新增的产出养不活新增的资本，消费只能下降；反之消费上升。</p>
+<p><strong>（3）三种情形与黄金律（教材图 1.6）。</strong> 在同一图上画出 $f(k)$ 与直线 $(n+g+\delta)k$，$c^*$ 就是 $k=k^*$ 处两线的垂直距离：</p>
+<ul>
+<li>$s$ 很高 ⇒ $k^*$ 大 ⇒ $f'(k^*)&lt;n+g+\delta$：再提高储蓄率，长期消费<strong>下降</strong>；</li>
+<li>$s$ 很低 ⇒ $f'(k^*)&gt;n+g+\delta$：提高储蓄率，长期消费<strong>上升</strong>；</li>
+<li>$s$ 恰好使 $f'(k^*)=n+g+\delta$（两线在 $k^*$ 处平行）：储蓄率的微小变动对长期消费没有影响，且此时消费达到各条 BGP 中的<strong>最大值</strong>。这个 $k^*$ 就叫<strong>黄金律资本存量</strong> $k_{GR}$：</li>
+</ul>
+<p>$$f'(k_{GR}) = n+g+\delta$$</p>
+<p>黄金律是否值得追求、内生储蓄的分散经济会不会自动到达它，是第 2 章的话题。在储蓄率外生的索洛模型里，BGP 上的资本存量没有任何理由恰好等于黄金律水平。（伏笔：RCK 里必有 $k^*&lt;k_{GR}$，戴蒙德里可能 $k^*&gt;k_{GR}$——见第二讲。）</p>
+<hr />
+<h2 id="sec6">五、定量含义（教材 1.5）</h2>
+<p><strong>本节大白话</strong>：定性结论不够，还要问"多大、多快"。两个答案：储蓄率对长期产出的影响相当<strong>温和</strong>（弹性约 $\frac{1}{2}$）；收敛也<strong>不快</strong>（每年走完剩余距离的约 4%，走完一半要约 17 年）。工具都是"在平衡增长路径附近做近似"。</p>
+<h3>5.1 储蓄率对长期产出的影响【核心推导·要求手推】</h3>
+<p><strong>（1）目标与第一步。</strong> 长期产出对储蓄率的导数 $\dfrac{\partial y^*}{\partial s}=f'(k^*)\dfrac{\partial k^*}{\partial s}$（链式法则），所以先求 $\dfrac{\partial k^*}{\partial s}$。</p>
+<p><strong>（2）隐函数求导。</strong> $k^*$ 由 $\dot k=0$ 定义，即对所有参数值都成立：</p>
+<p>$$s\,f\big(k^*(s,n,g,\delta)\big) = (n+g+\delta)\,k^*(s,n,g,\delta) \tag{1.23}$$</p>
+<p>等式对所有 $s$ 成立 ⇒ 两边对 $s$ 的导数相等（这叫<strong>隐函数求导</strong>）。左边用乘积法则＋链式法则，右边直接求导：</p>
+<p>$$s f'(k^*)\frac{\partial k^*}{\partial s} + f(k^*) = (n+g+\delta)\frac{\partial k^*}{\partial s} \tag{1.24}$$</p>
+<p>移项、把含 $\dfrac{\partial k^*}{\partial s}$ 的项归并：</p>
+<p>$$\frac{\partial k^*}{\partial s} = \frac{f(k^*)}{(n+g+\delta) - s f'(k^*)} \tag{1.25}$$</p>
+<p>分母为正（在 $k^*$ 处持平投资线比实际投资线陡，即 $(n+g+\delta)&gt;sf'(k^*)$），故 $\dfrac{\partial k^*}{\partial s}&gt;0$——与第四节图分析一致。</p>
+<p><strong>（3）代回并化成弹性。</strong> 把 (1.25) 代入 $\dfrac{\partial y^*}{\partial s}=f'(k^*)\dfrac{\partial k^*}{\partial s}$：</p>
+<p>$$\frac{\partial y^*}{\partial s} = \frac{f'(k^*)f(k^*)}{(n+g+\delta) - s f'(k^*)} \tag{1.26}$$</p>
+<ul>
+<li><strong>第 1 步</strong>（两边乘 $\dfrac{s}{y^*}$ 化成弹性）：$\dfrac{s}{y^*}\dfrac{\partial y^*}{\partial s}=\dfrac{s}{f(k^*)}\cdot\dfrac{f'(k^*)f(k^*)}{(n+g+\delta)-sf'(k^*)}$；</li>
+<li><strong>第 2 步</strong>（用 BGP 条件 $sf(k^*)=(n+g+\delta)k^*$ 把 $s$ 换掉）：右端分子分母同乘除后整理，得</li>
+</ul>
+<p>$$\frac{s}{y^*}\frac{\partial y^*}{\partial s} = \frac{k^*f'(k^*)/f(k^*)}{1 - k^*f'(k^*)/f(k^*)} \tag{1.27}$$</p>
+<p><strong>（4）$\dfrac{k^*f'(k^*)}{f(k^*)}$ 是什么？</strong> 这正是<strong>产出对资本的弹性</strong>，记 $\alpha_K(k^*)$。于是</p>
+<p>$$\frac{s}{y^*}\frac{\partial y^*}{\partial s} = \frac{\alpha_K(k^*)}{1-\alpha_K(k^*)} \tag{1.28}$$</p>
+<p>若市场竞争且无外部性，资本按边际产出取酬：资本的边际产出 $\dfrac{\partial Y}{\partial K}=AL\cdot f'(k)\cdot\dfrac{1}{AL}=f'(k)$，单位有效劳动下资本总收入为 $k^*f'(k^*)$，占产出之比 $\dfrac{k^*f'(k^*)}{f(k^*)}=\alpha_K(k^*)$。<strong>所以可以用"资本收入份额"这个数据来估计 $\alpha_K$。</strong></p>
+<p><strong>（5）代数字。</strong> 多数国家资本收入份额约 $\dfrac{1}{3}$，代入 (1.28)：长期产出对储蓄率的弹性 $\approx\dfrac{1/3}{2/3}=\dfrac{1}{2}$。储蓄率提高 10%（如从 20% 提到 22%），长期人均产出只高约 5%；即使 $s$ 提高 50%，$y^*$ 也只高约 22%。<strong>储蓄率的大幅变动，对平衡增长路径上的产出水平只有温和影响。</strong></p>
+<p>直觉（为什么 $\alpha_K$ 小则影响小）：其一，$\alpha_K$ 小意味着 $sf(k)$ 弯得厉害，上移后与直线的交点挪动不多（$k^*$ 动得少）；其二，$\alpha_K$ 小意味着 $k^*$ 的变化对 $y^*$ 的影响小。</p>
+<h3>5.2 收敛速度【核心推导·要求手推】</h3>
+<p><strong>（1）思路：在 $k^*$ 附近把非线性方程线性化。</strong> 我们知道 $\dot k$ 由 $k$ 决定（关键方程 (1.19)），可写 $\dot k=\dot k(k)$，且 $k=k^*$ 时 $\dot k=0$。对 $\dot k(k)$ 在 $k=k^*$ 处作<strong>一阶泰勒展开</strong>（常数项为 0，只留线性项）：</p>
+<p>$$\dot k \simeq \left[\frac{\partial \dot k(k)}{\partial k}\bigg|_{k=k^*}\right](k-k^*) \tag{1.29}$$</p>
+<p><strong>（2）定义收敛系数 $\lambda$。</strong> 令 $\lambda\equiv-\left.\dfrac{\partial \dot k(k)}{\partial k}\right|_{k=k^*}$（$k$ 略低于 $k^*$ 时 $\dot k&gt;0$、略高于时 $\dot k&lt;0$ ⇒ 该导数为负 ⇒ $\lambda&gt;0$）。则</p>
+<p>$$\dot k(t) \simeq -\lambda\big[k(t)-k^*\big] \tag{1.30}$$</p>
+<p><strong>读法：在 BGP 附近，$k$ 向 $k^*$ 靠拢的速度近似与剩余距离成正比</strong>——$k(t)-k^*$ 的增长率恒为 $-\lambda$，故</p>
+<p>$$k(t) \simeq k^* + e^{-\lambda t}\big[k(0)-k^*\big] \tag{1.31}$$</p>
+<p>注意 (1.31) 只用了"系统稳定"＋"线性化"两条，还没用到模型的任何具体内容。</p>
+<p><strong>（3）求 $\lambda$（模型内容在这里进入）。</strong> 对 (1.19) 的 $\dot k(k)=sf(k)-(n+g+\delta)k$ 关于 $k$ 求导并在 $k=k^*$ 处取值：</p>
+<p>$$\lambda = -\Big[sf'(k^*)-(n+g+\delta)\Big] = (n+g+\delta) - sf'(k^*)$$</p>
+<ul>
+<li><strong>第 1 步</strong>（用 BGP 条件 $s=\dfrac{(n+g+\delta)k^*}{f(k^*)}$ 换掉 $s$）：$\lambda=(n+g+\delta)-(n+g+\delta)\dfrac{k^*f'(k^*)}{f(k^*)}$；</li>
+<li><strong>第 2 步</strong>（用 $\alpha_K$ 的定义）：</li>
+</ul>
+<p>$$\lambda = \big[1-\alpha_K(k^*)\big](n+g+\delta) \tag{1.32}$$</p>
+<p><strong>（4）$y$ 的收敛速度一样。</strong> 可以证明（习题 1.13，即本讲自测第 4 题）$y$ 以同样的速率收敛：$y(t)-y^*\simeq e^{-\lambda t}[y(0)-y^*]$。</p>
+<p><strong>（5）代数字。</strong> 典型地 $n+g+\delta\approx6\%$/年（人口增长 1—2%＋人均产出增长 1—2%＋折旧 3—4%）；资本份额 $\alpha_K\approx\dfrac{1}{3}$ ⇒ $\lambda\approx4\%$。<strong>$k$ 和 $y$ 每年走完剩余距离的约 4%；差距减半约需 17 年</strong>（"70 法则"：减半期 $\approx$ 70 ÷ 年增长率百分数；精确地，$e^{-\lambda t^*}=0.5$ 解出 $t^*=\dfrac{\ln 2}{\lambda}\approx\dfrac{0.69}{\lambda}$）。于是储蓄率提高 10% 的例子：1 年后产出只比原路径高 $0.04\times5\%=0.2\%$，17 年后高 2.5%，渐近地趋向 5%。<strong>不仅总影响温和，而且来得并不快。</strong>（严谨性提醒：结论来自 BGP 附近的泰勒近似，形式上只在任意小邻域内可靠；对常规生产函数与中等参数变动，近似效果一般都很好。）</p>
+<hr />
+<h2 id="sec7">六、索洛模型与增长理论的核心问题（教材 1.6）</h2>
+<p><strong>本节大白话</strong>：回到全章的"总问题"——人均产出在时间上的大增长与国别间的大差距，能用什么解释？模型只提供两个候选：工人人均资本 $\dfrac{K}{L}$ 和劳动效率 $A$。本节用一正一反两个论证说明：靠资本积累解释差距，需要的资本差异和回报率差异都大到离谱——<strong>只剩劳动效率一个候选，而模型偏偏对它什么也没说。</strong></p>
+<p><strong>（1）两个候选与总判决。</strong> 模型中人均产出差异只有两个可能来源：$\dfrac{K}{L}$ 与 $A$。前面已证：只有 $A$ 的增长能带来人均产出的<strong>永久</strong>增长；而合理参数下资本变动对产出的影响温和。故<strong>索洛模型的中心结论：若资本的市场回报大致反映它对产出的贡献，则实物资本积累的差异，解释不了世界范围经济增长和跨国收入差异的显著部分。</strong></p>
+<p><strong>（2）直接论证：需要的资本差异有多大？【核心推导·要求手推】</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（设定）：要用资本差异解释两个经济人均产出相差 $X$ 倍。产出对资本的弹性是 $\alpha_K$，所以（对数）人均资本必须差 $\dfrac{\ln X}{\alpha_K}$，即人均资本要相差 $e^{(\ln X)/\alpha_K}=X^{1/\alpha_K}$ 倍；</li>
+<li><strong>第 2 步</strong>（代数字）：今天主要工业国人均产出约是 100 年前的 10 倍、约是穷国的 10 倍，取 $X\approx10$、$\alpha_K=\dfrac{1}{3}$：需要资本相差 $10^3=1000$ 倍；即使 $\alpha_K=\dfrac{1}{2}$（远超数据支持），也要 100 倍；</li>
+<li><strong>第 3 步</strong>（对证据）：资本产出比长期大致不变 ⇒ 工业国人均资本只比 100 年前高约 10 倍；跨国看资本产出比只差 2—3 倍 ⇒ 人均资本"只"差约 20—30 倍。<strong>离所需的 100—1000 倍差着数量级。</strong></li>
+</ul>
+<p><strong>（3）间接论证：卢卡斯（Lucas, 1990）的回报率检验。</strong> 竞争下资本回报率 = 边际产出 − 折旧 $=f'(k)-\delta$。取 C–D（$f(k)=k^{\alpha}$，弹性 $\alpha_K=\alpha$）：</p>
+<p>$$f'(k) = \alpha k^{\alpha-1} = \alpha y^{(\alpha-1)/\alpha} \tag{1.33}$$</p>
+<p>（第二个等号：由 $y=k^{\alpha}$ 解出 $k=y^{1/\alpha}$ 代入。）所以资本边际产出对产出的弹性是 $-\dfrac{1-\alpha}{\alpha}$：$\alpha=\dfrac{1}{3}$ 时，人均产出差 10 倍意味着资本边际产出差 $10^2=100$ 倍，回报率（再减 $\delta$）差得更多。<strong>没有证据支持这种回报率差异</strong>——金融资产回报率的测量只显示温和差别；更有说服力的是：若穷国回报率真高几十倍，任何资本市场摩擦、税制、征收风险都挡不住资本从富国涌向穷国，但我们没有观察到这样的资本流动。（脚注提醒：换"资本边际产出下降更慢"的生产函数也救不回来——那会导致穷国资本份额远小于富国、两国实际工资相差无几，都与事实严重不符。）</p>
+<p><strong>（4）那劳动效率呢？——模型什么都没说。</strong> 把差异归因于 $A$ 不需要离谱的资本或回报率差异（BGP 上资本与产出同步增长，$f'(k)$ 为常数）。但模型对 $A$ 的处理极不完善：其一，$A$ 的增长<strong>外生</strong>——模型把它指认为增长引擎，却把引擎的行为当作给定，"几乎可以说我们是在用假设制造增长"；其二，$A$ 只是个"大口袋"，装下劳动与资本之外一切影响产出的因素。说"收入差异源于劳动效率差异"，等于什么都没说。要走下去，必须明确 $A$ 到底是什么——抽象知识（→ 第 3 章）、劳动力的教育与技能、产权强度、基础设施质量、文化……还是这些力量的组合；并回答它如何影响产出、如何演化、为何因地而异。另一种可能是资本比索洛模型显示的更重要——若资本包含人力资本、或实物资本有正外部性，则私人回报不再是资本贡献的好度量，上面的计算就失效了。这两条出路正是第 3、4 章的主题（本讲后半走第一条的一半：4.1—4.2 引入人力资本）。</p>
+<hr />
+<h2 id="sec8">七、实证应用（教材 1.7）</h2>
+<p><strong>本节大白话</strong>：两个工具性应用。<strong>增长核算</strong>：把人均产出的增长拆成"人均资本的贡献＋索洛残差"，能回答"增长靠什么"的直接层面问题；<strong>收敛检验</strong>：穷国是否比富国增长快？Baumol 说"几乎是完美收敛"，DeLong 指出样本选择与测量误差两个坑，结论大打折扣。</p>
+<h3>7.1 增长核算【核心推导·要求手推】</h3>
+<p><strong>（1）从生产函数到分解式。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（对 $Y(t)=F(K(t),A(t)L(t))$ 求全微分，把 $\dot Y$ 写成三个投入的贡献之和；其中 $\dfrac{\partial Y}{\partial L}$、$\dfrac{\partial Y}{\partial A}$ 分别表示 $\left[\dfrac{\partial Y}{\partial(AL)}\right]A$ 与 $\left[\dfrac{\partial Y}{\partial(AL)}\right]L$）：</li>
+</ul>
+<p>$$\dot Y(t) = \frac{\partial Y(t)}{\partial K(t)}\dot K(t) + \frac{\partial Y(t)}{\partial L(t)}\dot L(t) + \frac{\partial Y(t)}{\partial A(t)}\dot A(t) \tag{1.34}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（两边除以 $Y$，并在右端各项凑出弹性 × 增长率的形式——第一项乘除 $\dfrac{K}{K}$，其余同理）：</li>
+</ul>
+<p>$$\frac{\dot Y}{Y} = \underbrace{\frac{K}{Y}\frac{\partial Y}{\partial K}}_{\equiv\,\alpha_K(t)}\frac{\dot K}{K} + \underbrace{\frac{L}{Y}\frac{\partial Y}{\partial L}}_{\equiv\,\alpha_L(t)}\frac{\dot L}{L} + R(t) \tag{1.35}$$</p>
+<p>其中 $R(t)\equiv\dfrac{A}{Y}\dfrac{\partial Y}{\partial A}\cdot\dfrac{\dot A}{A}$ 是技术项的增长率贡献。
+- <strong>第 3 步</strong>（两边同减 $\dfrac{\dot L}{L}$，并用规模报酬不变下的 $\alpha_L+\alpha_K=1$（习题 1.9）把 $\alpha_L$ 换成 $1-\alpha_K$）：</p>
+<p>$$\frac{\dot Y}{Y}-\frac{\dot L}{L} = \alpha_K(t)\left[\frac{\dot K}{K}-\frac{\dot L}{L}\right] + R(t) \tag{1.36}$$</p>
+<p><strong>读法：人均产出增长率 = 资本份额 × 人均资本增长率 + 索洛残差。</strong> 左端与人均资本增长率可直接测量；资本按边际产出取酬时 $\alpha_K$ 可用资本收入份额估计；$R(t)$ 作为 (1.36) 的<strong>残差</strong>反解出来——这就是<strong>索洛残差</strong>。</p>
+<p><strong>（2）索洛残差≠技术进步。</strong> 它常被解释成技术进步的度量，但推导显示它包含"除资本按其私人回报积累之外"的<strong>一切</strong>增长来源。还要注意增长核算只问增长的<strong>直接</strong>决定因素，不问更深的"为什么"：把一个处在 BGP 上的索洛经济拿去做增长核算，增长明明全部来自 $A$，核算却会把 $\alpha_K$ 的份额记给资本积累、只把 $1-\alpha_K$ 记给残差（习题 1.15）——因为资本跟着产出一起涨，核算分不出"谁是因谁是果"。</p>
+<p><strong>（3）应用举例（记住故事即可）。</strong> 东亚四小龙的超常增长：证据权重显示主要来自投资上升、劳动参与率提高、劳动力质量（教育）改善，而非"其他力量"（Young；Hsieh）——这意味着别国靠促进物质与人力资本积累、提高资源利用，就能在很大程度上复制其成功。再如 Hsieh–Klenow（2009）用企业层面数据估计：若把中国、印度制造业企业间边际产出的离散程度降到美国水平，全要素生产率可提高约 50%——<strong>投入错配</strong>是残差的重要来源（第 4 章还会回来）。</p>
+<h3>7.2 收敛：Baumol 的发现与 DeLong 的批评【了解即可，复试不要求手推】</h3>
+<p><strong>（1）为什么会期待收敛？</strong> 三条理由：其一，索洛模型预测各国收敛到自己的 BGP，若差距主要来自"离各自 BGP 的相对位置"不同，穷国应追赶富国；其二，模型意味穷国资本回报率高，资本应流向穷国；其三，知识扩散有滞后，穷国获得先进技术后差距应缩小。</p>
+<p><strong>（2）Baumol（1986）的回归。</strong> 用 16 个有长期数据的工业化国家，估计 1870—1979 年增长对初始收入的回归：</p>
+<p>$$\ln\left(\frac{Y}{N}\right)_{i,1979} - \ln\left(\frac{Y}{N}\right)_{i,1870} = a + b\ln\left(\frac{Y}{N}\right)_{i,1870} + \varepsilon_i \tag{1.37}$$</p>
+<p>$b&lt;0$ 表示收敛（初始收入高则增长低）；$b=-1$ 是"完美收敛"（1979 年收入与 1870 年无关）；$b=0$ 是毫无收敛。估计结果：$b=-0.995$（标准误 0.094），$R^2=0.87$——<strong>几乎是教科书级的完美收敛</strong>。</p>
+<p><strong>（3）DeLong（1988）指出两个问题。</strong></p>
+<ul>
+<li><strong>样本选择</strong>：历史数据是事后构造的，有长数据序列的国家基本都是今天工业化了的国家；100 年前不富的国家，只有后来增长快的才进得了样本——天然偏向"穷国增长快"。DeLong 改用与结果无关的规则选样（1870 年时至少和 Baumol 样本中第二穷的芬兰一样富的全部国家，加 7 国、去日本），$b$ 降到 $-0.566$（标准误 0.144）——收敛证据弱了一半。</li>
+<li><strong>测量误差</strong>：1870 年收入测不准。测高了 ⇒ 这段增长被同量低估 ⇒ 测得的增长与测得的初始收入<strong>机械地</strong>负相关，即使真实增长与真实初始收入毫无关系。模型因此不可识别，只能固定测量误差标准差 $\sigma_u$ 来看结果有多敏感：$\sigma_u\approx0.15$ 时 $b$ 的估计就到 0（毫无收敛趋势），$\sigma_u\approx0.20$ 时甚至到 $+1$（剧烈分化）。合理量级的测量误差足以抹去 Baumol 剩余的收敛证据。</li>
+</ul>
+<p><strong>（4）更大样本。</strong> 对 1970—2014 年几乎全世界（除中东主要产油国）画同样的散点图：<strong>几乎看不到收敛</strong>。收敛问题第 3.12 节与第 4.6 节（第四讲）还会系统回来。</p>
+<hr />
+<h2 id="sec9">八、环境与经济增长（教材 1.8）【了解即可】</h2>
+<p><strong>本节大白话</strong>：索洛模型里没有自然资源、土地和污染，但自马尔萨斯以来很多人相信这些是长期增长的关键约束。本节把它们加进 C–D 框架算一笔账：<strong>资源与土地的拖累存在但不大</strong>（每年约 0.25 个百分点）；污染因无产权而有外部性，需要政策介入，但主流估计的气候变化对增长的损害同样温和。</p>
+<p><strong>（1）先区分两类环境品。</strong> 有明确产权的（自然资源、土地）：市场会给出价格信号（未来稀缺 ⇒ 今天价高 ⇒ 今天就有节约激励），价格还是研究其重要性的现成证据，<strong>不构成政府干预的理由</strong>。无产权的（无污染的空气和水）：使用带外部性，<strong>政府干预的理由强得多</strong>，且没有价格帮忙，经济学家得自己评估证据。</p>
+<p><strong>（2）基准模型：把资源和土地放进 C–D。【了解即可】</strong></p>
+<p>$$Y(t) = K(t)^{\alpha}R(t)^{\beta}T(t)^{\gamma}\big[A(t)L(t)\big]^{1-\alpha-\beta-\gamma},\qquad \alpha&gt;0,\ \beta&gt;0,\ \gamma&gt;0,\ \alpha+\beta+\gamma&lt;1 \tag{1.41}$$</p>
+<p>$R$ 为生产中使用的资源，$T$ 为土地。新假设：土地量固定 $\dot T=0$；资源禀赋固定且被消耗 ⇒ 资源使用终将下降 $\dot R=-bR$（$b&gt;0$）；其余照旧（$\dot K=sY-\delta K$、$\dot L=nL$、$\dot A=gA$）。</p>
+<p>$K/AL$ 不再收敛，改用"先猜存在 BGP、再求各变量增长率"的策略：</p>
+<ul>
+<li><strong>第 1 步</strong>（$K$ 要匀速增长需要什么）：$\dfrac{\dot K}{K}=s\dfrac{Y}{K}-\delta$ ⇒ 增长率恒定 ⟺ $\dfrac{Y}{K}$ 恒定 ⟺ $Y$ 与 $K$ 同速增长；</li>
+<li><strong>第 2 步</strong>（对生产函数取对数再对时间求导，"对数导数=增长率"）：$g_Y=\alpha g_K+\beta g_R+\gamma g_T+(1-\alpha-\beta-\gamma)(g_A+g_L)=\alpha g_K-\beta b+(1-\alpha-\beta-\gamma)(n+g)$；</li>
+<li><strong>第 3 步</strong>（令 $g_Y=g_K$，解出 $g_Y$）：</li>
+</ul>
+<p>$$g_Y^{bgp} = \frac{(1-\alpha-\beta-\gamma)(n+g)-\beta b}{1-\alpha} \tag{1.48}$$</p>
+<p>（教材还验证了经济确实收敛到这条 BGP：$g_K$ 高于其 BGP 值时 $\dfrac{Y}{K}$ 下降、从而 $g_K$ 回落，反之上升。）
+- <strong>第 4 步</strong>（求人均产出增长率 $g_{Y/L}^{bgp}=g_Y^{bgp}-n$）：</p>
+<p>$$g_{Y/L}^{bgp} = \frac{(1-\alpha-\beta-\gamma)\,g-\beta b-(\beta+\gamma)\,n}{1-\alpha} \tag{1.49}$$</p>
+<p><strong>读法：人均增长 = 技术进步的推力 − 资源与土地的拖累</strong>，可正可负；过去几百年推力赢了。</p>
+<p><strong>（3）增长拖累有多大？【了解即可】</strong> 设想一个对照经济，资源与土地随人口同速增长（$\dot R=nR$、$\dot T=nT$），同样推导得其人均增长率为 $\tilde g_{Y/L}^{bgp}=\dfrac{(1-\alpha-\beta-\gamma)g}{1-\alpha}$。两式相减得<strong>增长拖累</strong>：</p>
+<p>$$\text{Drag} \equiv \tilde g_{Y/L}^{bgp} - g_{Y/L}^{bgp} = \frac{\beta b+(\beta+\gamma)n}{1-\alpha} \tag{1.51}$$</p>
+<p>拖累随资源份额 $\beta$、土地份额 $\gamma$、资源下降率 $b$、人口增长率 $n$、资本份额 $\alpha$ 增大。资源与土地有市场价格，可用收入份额估计 $\beta$、$\gamma$：数据给出 $\beta+\gamma\approx0.2$；Nordhaus（1992）用更细的版本估计拖累约每年 0.0024——<strong>约四分之一个百分点</strong>，其中约四分之一来自土地、绝大部分其余来自能源。结论：环境限制造成的增长减速不小但不大；人均增长远高于此，要大到让人均收入掉头下降还差得远。</p>
+<p><strong>（4）一个复杂化：替代弹性。【了解即可】</strong> 上述结论依赖 C–D（投入间替代弹性恒为 1，技术进步总能抵消 $R/L$、$T/L$ 的下降）。若替代弹性小于 1（生产函数更接近 Leontief），日益稀缺的投入份额上升，拖累随时间增大，渐近地人均收入以 $b+n$ 下降（支持"末日直觉"）；若大于 1，稀缺投入份额下降，拖累缩小。证据（土地实际租金无明显趋势、资源实际价格温和下降、两者占收入份额下降）指向<strong>替代弹性大于 1</strong>——直觉：人们要的不是具体商品而是其提供的服务（如"信息存储"：书、口述、石刻、缩微胶片、硬盘……），服务间的替代空间很大。</p>
+<p><strong>（5）污染。【了解即可】</strong> 污染与资源土地不同：排污者不承担成本，无监管的市场必然污染过度，也没有价格机制阻止环境灾难。概念上政策很清楚：估计负外部性的货币值并征等量的庇古税（或拍卖等量可交易许可证）。知道"最优政策是什么"之外还要知道"问题多严重"：Nordhaus 估计不干预的情况下下个世纪平均升温 3—4°C，2100 年总体福利损失约相当于 GDP 的 2—3%，折合年均增长仅降约 0.03 个百分点；主流碳的社会成本估计约每吨 20 美元。两点可能支持更强的判断：<strong>尾部风险/临界点</strong>（Weitzman 主张这根本改变分析）与<strong>贴现率</strong>（Nordhaus 与 Stern 之争——足够低的贴现率会让超长期影响主导结论）。但多数认真研究过气候变化的经济学家（包括起点就很同情环保的）结论是：对增长的影响至多温和。其他类型污染的福利成本估计甚至略大于气候变化。</p>
+<hr />
+<h2 id="sec10">九、在索洛模型中引入人力资本（教材 4.1）</h2>
+<p><strong>本节大白话</strong>：现在给索洛模型加上第二种资本——人力资本（教育、技能）。令人安心的是：<strong>动态学一个字都不用改</strong>——把"有效劳动"换成"有效劳动服务"，关键方程原样成立，储蓄率的作用与索洛模型完全相同。新东西只有两个：跨国收入差距多了一个潜在来源（人力资本差异）；以及"受教育年限提高"对<strong>人均</strong>产出有两个方向相反的效应。</p>
+<h3>9.1 假设</h3>
+<p><strong>（1）生产函数。</strong> 连续时间，C–D 生产：</p>
+<p>$$Y(t) = K(t)^{\alpha}\big[A(t)H(t)\big]^{1-\alpha} \tag{4.1}$$</p>
+<p>$Y$、$K$、$A$ 与索洛模型相同；$H$ 是工人提供的<strong>生产性劳动服务总量</strong>——既包括"原始劳动"（与生俱来的技能），也包括<strong>人力资本</strong>（后天获得的技能）。因为最终目标是做跨国收入差距的<strong>定量</strong>分析，所以用 C–D（好算、便于量化），并沿袭索洛精神把储蓄率与投入人力资本积累的资源份额都当作外生（储蓄率可观测，偏好观测不到）。</p>
+<p><strong>（2）$K$ 与 $A$ 的动态照旧。</strong> $\dot K(t)=sY(t)-\delta K(t)$（(4.2)）；$\dot A(t)=gA(t)$（(4.3)）。</p>
+<p><strong>（3）人力资本如何决定（本模型的题眼）。</strong> 两个简化：其一，每个工人的人力资本只取决于其<strong>受教育年限</strong>（等价于假设人力资本生产函数的唯一投入是学生的时间）；其二，与实物资本的处理平行，把投入人力资本积累的资源量外生化，并进一步假设每个工人受教育年限相同、且不随时间变化。于是</p>
+<p>$$H(t) = L(t)\,G(E) \tag{4.4}$$</p>
+<p>$L$ 为工人数，$G(\cdot)$ 给出"每工人的人力资本"作为人均受教育年限 $E$ 的函数。合理假设 $G'(\cdot)&gt;0$（教育越多人力资本越多），但<strong>不</strong>假设 $G''&lt;0$——最初几年教育主要提供读写算等基础工具，本身对产出贡献小，却是进一步学习的前提，所以 $G'$ 完全可能递增。微观证据显示每多一年教育大约让工资提高相同的<strong>百分比</strong> ⇒ $G'$ 递增，具体形式为</p>
+<p>$$G(E) = e^{\phi E},\qquad \phi&gt;0 \tag{4.6}$$</p>
+<p>（把 $G(0)$ 标准化为 1。）不过大部分分析不预设这个形式。工人数量按外生速率增长：$\dot L(t)=nL(t)$（(4.5)）。</p>
+<h3>9.2 动态分析：和索洛一模一样【核心推导·要求手推】</h3>
+<p><strong>（1）定义 $k$ 并写下运动方程。</strong> 定义 $k\equiv\dfrac{K}{A\,G(E)\,L}$（单位有效劳动服务的实物资本）。做与第 1.3 节完全相同的推导（对 $k$ 用除法求导、代入 $\dot K$、用集约形式），得</p>
+<p>$$\dot k(t) = sf\big(k(t)\big) - (n+g+\delta)\,k(t) = s\,k(t)^{\alpha} - (n+g+\delta)\,k(t) \tag{4.7}$$</p>
+<p>与索洛模型的关键方程 (1.19) <strong>逐字相同</strong>。</p>
+<p><strong>（2）一切结论平移。</strong> $k$ 收敛到 $\dot k=0$ 的点 $k^*=\left[\dfrac{s}{n+g+\delta}\right]^{1/(1-\alpha)}$；之后经济在 BGP 上，工人人均产出以 $g$ 增长。由于运动方程相同，<strong>储蓄率变化的定性与定量效果与索洛模型完全一样</strong>：$s$ 对 $k$ 路径的影响相同 ⇒ 对 $y$（单位有效劳动服务产出）路径的影响相同；而工人人均产出 $=y\times$ 每工人有效劳动服务：</p>
+<p>$$\frac{Y}{L} = A\,G(E)\,y$$</p>
+<p>$A$ 以 $g$ 外生增长、$G(E)$ 为常数 ⇒ $s$ 对工人人均产出路径的影响完全由它对 $y$ 的影响决定。</p>
+<p><strong>（3）$E$ 上升的长期效应。</strong> $E$ 不进 $\dot K$ 方程 ⇒ $k^*$、$y^*$ 不变；由 $\dfrac{Y}{L}=AG(E)y$，$E$ 上升使 BGP 上的<strong>工人人均</strong>产出按 $G(E)$ 上升的同比例上升。</p>
+<p><strong>（4）对跨国收入差距的两个含义。</strong> 其一，差距可以来自<strong>人力资本</strong>差异，不只实物资本——多了一个候选解释；其二，<strong>承认人力资本不改变索洛模型关于实物资本积累的结论</strong>——储蓄率的作用原封不动。</p>
+<h3>9.3 学生与工人：人均（per person）产出的两个效应【核心推导·要求手推】</h3>
+<p><strong>（1）为什么要细分。</strong> 储蓄率变化时，人均（per person）产出与工人人均（per worker）产出台步走；但受教育年限变化会改变<strong>工作人口占比</strong>——两种口径分道扬镳。要分析需要人口结构假设：每人寿命固定 $T$，前 $E$ 年上学、后 $T-E$ 年工作；总人口以 $n$ 增长且年龄分布稳定 ⇒ 单位时间出生人数以 $n$ 增长。</p>
+<p><strong>（2）算总人口与工人数（两步积分）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（总人口 = $t-T$ 到 $t$ 出生者的加总；$t$ 时刻出生率记 $B(t)$，$\tau$ 年前出生的人数是 $B(t)e^{-n\tau}$——出生率在按 $n$ 指数增长，倒推回去要除以 $e^{n\tau}$）：</li>
+</ul>
+<p>$$N(t) = \int_{\tau=0}^{T} B(t-\tau)\,d\tau = \int_{\tau=0}^{T} B(t)e^{-n\tau}\,d\tau = \frac{1-e^{-nT}}{n}\,B(t) \tag{4.8}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（工人数 = 活着且已毕业的，即 $t-T$ 到 $t-E$ 出生者；只需把积分下限从 0 换成 $E$）：</li>
+</ul>
+<p>$$L(t) = \int_{\tau=E}^{T} B(t)e^{-n\tau}\,d\tau = \frac{e^{-nE}-e^{-nT}}{n}\,B(t) \tag{4.9}$$</p>
+<ul>
+<li><strong>第 3 步</strong>（两式相除，$B(t)$ 约掉）：</li>
+</ul>
+<p>$$\frac{L(t)}{N(t)} = \frac{e^{-nE}-e^{-nT}}{1-e^{-nT}} \tag{4.10}$$</p>
+<p><strong>（3）人均产出。</strong> 人均（per person）产出 = 单位有效劳动服务产出 $y^*$ × 平均每人提供的有效劳动服务，后者 = 平均每工人提供的 $A(t)G(E)$ × 工作人口占比 (4.10)：</p>
+<p>$$\left(\frac{Y}{N}\right)^{*} = y^{*}\,A(t)\,G(E)\,\frac{e^{-nE}-e^{-nT}}{1-e^{-nT}} \tag{4.11}$$</p>
+<p><strong>（4）$E$ 变动的总效应：两个方向。</strong> 前面证过 $E$ 不影响 $y^*$，$A$ 外生 ⇒ $E$ 变动使 BGP 上人均产出按 $G(E)\cdot\dfrac{e^{-nE}-e^{-nT}}{1-e^{-nT}}$ 的变化比例变动。提高教育有<strong>两个效应</strong>：每个工人人力资本更多（$G(E)$ 升）；但工作人口占比更小（$\dfrac{e^{-nE}-e^{-nT}}{1-e^{-nT}}$ 降）。<strong>所以提高 $E$ 对长期人均产出可正可负</strong>（"黄金律"受教育水平见习题 4.1，即本讲自测第 5 题）。</p>
+<p><strong>（5）调整过程与类比。</strong> 经济向新 BGP 的调整很渐进：设在 $E=E_0$ 的 BGP 上，$t_0$ 之后出生的人一律受 $E_1&gt;E_0$ 年教育。变化最早在 $t_0+E_0$ 影响经济（首批按新学制的人多在学校、少在工作）；$t_0+E_1$ 起高学历者进入劳动力；直到 $t_0+T$ 劳动力平均教育水平才到位；且实物资本存量还要随有效劳动服务路径的变化继续调整。<strong>短期内人均产出先下降</strong>（能干活的人少了），长期方向不定——这与索洛模型中储蓄率上升对人均消费的影响（短期降、长期方向不定）完全同构：都是资源重新配置，先付出、后结算。</p>
+<hr />
+<h2 id="sec11">十、实证应用：跨国收入差距的核算（教材 4.2）</h2>
+<p><strong>本节大白话</strong>：把各国收入差距拆成三份——实物资本、人力资本、其余一切（残差）。Hall–Jones 与 Klenow–Rodríguez-Clare 的答案是：实物资本只解释约六分之一，教育不到四分之一，<strong>大头是"给定投入下的产出"（残差）</strong>。分解式本身有一个讲究：要用资本产出比而不是人均资本，才能把"A 提高 → 资本随之积累"的间接效应正确地算给残差。</p>
+<h3>10.1 分解式：从 (4.13) 到 (4.15)【核心推导·要求手推】</h3>
+<p><strong>（1）起点。</strong> 与 4.1 节一样，假设各国产出是实物资本与有效劳动服务的 C–D 组合：</p>
+<p>$$Y_i = K_i^{\alpha}(A_iH_i)^{1-\alpha} \tag{4.12}$$</p>
+<p>$i$ 是国家下标。注意 $A$ 将作为残差测量，所以它不只是技术或知识，而是"给定实物资本与劳动服务时决定产出的一切力量"。</p>
+<p><strong>（2）朴素分解。</strong> 两边除以工人数 $L_i$ 并取对数：</p>
+<p>$$\ln\frac{Y_i}{L_i} = \alpha\ln\frac{K_i}{L_i} + (1-\alpha)\ln\frac{H_i}{L_i} + (1-\alpha)\ln A_i \tag{4.13}$$</p>
+<p>思路与增长核算相同：把除 $A_i$ 外的各项直接测量，$A_i$ 作残差算出——(4.13) 把工人人均产出差异分解为人均实物资本、人均劳动服务、其他因素的贡献。</p>
+<p><strong>（3）为什么朴素分解不够有用。</strong> 设 $A$ 上升、储蓄率与受教育年限不变 ⇒ 产出变高 ⇒ 资本随之积累；到新 BGP 上，实物资本与产出同比例上升。于是 (4.13) 会把 $A$ 上升带来的长期产出增长中的 $\alpha$ 份额记到"人均实物资本"头上——但根本原因是 $A$。<strong>更好的分解应把这种"被资本积累放大"的效应全部记给始作俑者。</strong></p>
+<p><strong>（4）改造（David, 1977 的技巧）。</strong> 在 (4.13) 两边同减 $\alpha\ln\dfrac{Y_i}{L_i}$：</p>
+<ul>
+<li><strong>第 1 步</strong>（右边前两项合并：$\alpha\ln K_i-\alpha\ln Y_i=\alpha\ln\dfrac{K_i}{Y_i}$）：</li>
+</ul>
+<p>$$(1-\alpha)\ln\frac{Y_i}{L_i} = \alpha\ln\frac{K_i}{Y_i} + (1-\alpha)\ln\frac{H_i}{L_i} + (1-\alpha)\ln A_i \tag{4.14}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（两边除以 $1-\alpha$）：</li>
+</ul>
+<p>$$\ln\frac{Y_i}{L_i} = \frac{\alpha}{1-\alpha}\ln\frac{K_i}{Y_i} + \ln\frac{H_i}{L_i} + \ln A_i \tag{4.15}$$</p>
+<p><strong>读法</strong>：用<strong>实物资本密集度</strong>（资本产出比 $\dfrac{K}{Y}$）、人均劳动服务、残差来表达人均产出。(4.15) 不比 (4.13) 更"正确"——两者都只是生产函数的变形；但对我们的目的它更有洞察力：人均劳动服务和残差变化的<strong>长期</strong>效应被完整地记给了它们自己（储蓄率或 $A$ 提高 → 产出与资本同比例上升 → $\dfrac{K}{Y}$ 不变 → 不占用第一项的"功劳"）。</p>
+<h3>10.2 数据与基本结果【了解即可，记住量级】</h3>
+<p><strong>（1）数据与参数。</strong> 产出与工人数取自宾州世界表（Penn World Tables）；资本存量用投资数据加关于初始存量与折旧的合理假设估出；收入份额数据给出 $\alpha$（实物资本份额）在几乎所有国家约为 $\dfrac{1}{3}$（Gollin, 2002）。最难估的是劳动服务 $H$：Hall–Jones 只看受教育年限，设 $H_i=e^{\phi(E_i)}L_i$，并依"多一年教育对工资的百分比提升随教育水平递减"的微观证据，把 $\phi(E)$ 取成分段线性——4 年以下斜率 0.134、4—8 年 0.101、8 年以上 0.068。</p>
+<p><strong>（2）基本结果（背下这组数字）。</strong> 最富 5 国与最穷 5 国相比，工人人均产出差 <strong>31.7 倍</strong>（对数尺度差 3.5）。分解到 (4.15) 的三项：$\dfrac{\alpha}{1-\alpha}\ln\dfrac{K}{Y}$ 平均差 <strong>0.6</strong>、$\ln\dfrac{H}{L}$ 差 <strong>0.8</strong>、$\ln A$ 差 <strong>2.1</strong>。即：<strong>实物资本密集度只解释约六分之一的差距，教育不到四分之一，其余约六成归于残差</strong>——"给定实物与人力资本存量下的产出"才是跨国收入差距的大头。Klenow–Rodríguez-Clare 用略不同的假设得到类似结论。另一个发现：三项并不独立——$\ln\dfrac{H}{L}$ 与 $\ln A$ 跨国相关 0.52，两个资本项相关 0.60（好的环境里什么积累都多，这正是 4.3 节"社会基础结构"的入口）。</p>
+<h3>10.3 更细的考察【了解即可】</h3>
+<p><strong>（1）人力资本一侧。</strong> Hall–Jones 只算了教育年限的差异，而学校质量、在职培训、非正式人力资本积累、养育甚至孕期保健都跨国不同。用"同一劳动力市场上能赚到的工资"度量人力资本质量：看来自不同国家的<strong>移民在美国的工资</strong>（Klenow–Rodríguez-Clare；Hendricks；Schoellman）。发现移民工资随来源国收入降低而降低，但幅度不大 ⇒ 人力资本差异比单看教育年限大、残差的作用相应变小。但处理移民<strong>非随机选择</strong>（移民不是母国工人的随机样本）至关重要：近期研究认为来自穷国的移民有很强的正向选择（移民在母国收入明显高于不移民者）⇒ 移民工资<strong>高估</strong>了穷国平均人力资本 ⇒ 人力资本对差距的作用更大、残差更小。其他扩展：Hendricks 估计不同教育年限的回报（人力资本差异略缩小）；Lagakos 等发现经验的回报在穷国系统性更低（人力资本差异更大）；放松高低技能工人完全替代的假设（技能溢价在穷国更高，互补性可再解释一部分差距）。总的麻烦：更广口径的人力资本度量会遇到与朴素分解 (4.13) 同类的问题——实物资本与残差会通过"学校里的设备、学校质量"等渠道影响给定年限教育所形成的人力资本，分解该把这部分记给谁，至今没有公认办法。共识只是：<strong>人力资本的作用可能比 Hall–Jones 原估计更大，但大多少尚无定论。</strong></p>
+<p><strong>（2）实物资本一侧（Hsieh–Klenow, 2007）。</strong> 低资本产出比意味着低投资产出比；会计上投资产出比低只有三个来源：名义收入中投资占比低（储蓄率）、投资品相对更贵（关税、运输成本等使同样的投资支出买到更少资本品）、非投资品（非贸易消费品，如理发、出租车）在穷国更便宜（Balassa–Samuelson 效应）。他们把投资产出比写成三项乘积（名义投资份额 × 投资品的世界/国内价格比 × 反映非贸易品价格差异的项），发现从富国到穷国，投资产出比的下降<strong>只有约四分之一来自储蓄率下降，几乎没有来自投资品变贵，约四分之三来自非贸易消费品更便宜</strong>。由于跨国收入差距本来就只有很小部分来自资本产出比差异，这意味着<strong>储蓄率差异能解释的部分更小</strong>。若非贸易品便宜是"收入低"的结果（无论收入低源于 $H$ 还是残差），那么"收入低 → 非贸易品便宜 → 同样储蓄率下投资更少 → 资本产出比低"这条链上的差距，更合理的记法是记给 $H$ 与残差——实物资本的作用进一步缩水。</p>
+<hr />
+<h2 id="sec12">十一、本讲在增长理论地图上的位置（小结）</h2>
+<p><strong>（1）索洛模型做了什么。</strong> 用最少的假设给出了一个完整、可计算的增长机器：无论起点如何，经济收敛到平衡增长路径；储蓄率等政策变量只有<strong>水平效应</strong>没有<strong>增长效应</strong>；长期人均增长唯一地来自技术进步；黄金律给出"消费最大"的资本存量参照；收敛速度约每年 4%。</p>
+<p><strong>（2）索洛模型没做什么（它的局限就是后三章的提纲）。</strong> 储蓄率外生 ⇒ 第 2 章用 RCK 与戴蒙德模型把储蓄内生化（结论稳健：储蓄内生不推翻"增长的唯一引擎是技术进步"，但带来福利分析的可能与动态无效率的可能）；技术进步外生 ⇒ 第 3 章把知识生产内生化（内生技术对全球增长至关重要，但未必解释跨国差距）；劳动效率是个口袋、资本只算实物 ⇒ 第 4 章把资本扩展到人力资本、把差距拆成"实物资本＋人力资本＋残差"，并继续追问残差背后的社会基础结构。</p>
+<p><strong>（3）本讲必背清单。</strong></p>
+<ol>
+<li>关键方程 $\dot k=sf(k)-(n+g+\delta)k$ 的推导与相图；</li>
+<li>BGP 性质：$K$、$Y$ 以 $n+g$ 增长，人均量以 $g$ 增长；</li>
+<li>储蓄率上升：水平效应非增长效应；消费先降，长期方向不定；</li>
+<li>黄金律条件 $f'(k_{GR})=n+g+\delta$；</li>
+<li>长期产出对储蓄率的弹性 $\dfrac{\alpha_K}{1-\alpha_K}$；</li>
+<li>收敛速度 $\lambda=(1-\alpha_K)(n+g+\delta)$；</li>
+<li>"资本积累解释不了大差距"的一正（$X^{1/\alpha_K}$）一反（卢卡斯回报率）论证；</li>
+<li>增长核算式 $\dfrac{\dot Y}{Y}-\dfrac{\dot L}{L}=\alpha_K\left[\dfrac{\dot K}{K}-\dfrac{\dot L}{L}\right]+R$ 与索洛残差的含义；</li>
+<li>人力资本扩展：运动方程不变；$\dfrac{Y}{L}=AG(E)y$；$E$ 的两个效应；</li>
+<li>分解式 (4.15) 与 Hall–Jones 数字（0.6 / 0.8 / 2.1）。</li>
+</ol>
+<hr />
+<h2 id="sec13">十二、自测</h2>
+<p><strong>第 1 题（罗默第 5 版习题 1.5：柯布–道格拉斯特例）。</strong> 设生产函数为柯布–道格拉斯函数。
+(a) 求 $k^*$、$y^*$、$c^*$ 作为模型参数 $s$、$n$、$\delta$、$g$、$\alpha$ 的函数的表达式。
+(b) 求 $k$ 的黄金律值。
+(c) 达到黄金律资本存量所需的储蓄率是多少？</p>
+<p><strong>第 2 题（浙江大学 2020 年考博"宏观经济学"计算题，25 分）。</strong> 考虑连续时间索洛增长模型 $Y(t)=F\big(K(t),N(t)\big)$，其中 $Y$ 为总产出，$K$ 为总资本存量，$N$ 为劳动数量。设 $F\big(K(t),N(t)\big)=K(t)^{0.5}N(t)^{0.5}$，劳动以 $n=0.07$ 增长，资本以 $\delta=0.03$ 折旧（无技术进步）。
+(1) 推导索洛模型的关键方程；
+(2) 若储蓄率 $s=0.2$，求稳态人均资本 $k^*$ 与人均产出 $y^*$；
+(3) 求使消费最大化的黄金律资本存量 $k_g^*$；
+(4) 为达到 $k_g^*$，所需的储蓄率应为多少？
+(5) 稳态下人均产出 $y^*$ 的增长率是多少？总产出 $Y$ 的增长率又是多少？</p>
+<p><strong>第 3 题（南开大学 2008 年考博宏观计算题，10 分）。</strong> 在美国，资本占 GDP 的份额约为 30%，经济增长率约为每年 3%，资本—产出比率为 2.5，折旧率为 4%，生产函数为 $Y=K^{\alpha}(AL)^{1-\alpha}$。求：
+(1) 稳定状态下的储蓄率；
+(2) 黄金律下资本的边际产出；
+(3) 黄金律下的资本—产出比率；
+(4) 黄金律下的储蓄率。</p>
+<p><strong>第 4 题（罗默第 5 版习题 1.13：$y$ 的收敛速度）。</strong> 仿照正文 (1.29)—(1.32) 的步骤，求在平衡增长路径附近 $y$ 向 $y^*$ 收敛的速度。（提示：由 $y=f(k)$ 可写 $k=g(y)$，其中 $g(\cdot)=f^{-1}(\cdot)$。）</p>
+<p><strong>第 5 题（罗默第 5 版习题 4.1：黄金律教育水平）。</strong> 考虑教材 4.1 节的模型，并假设 $G(E)$ 取 $G(E)=e^{\phi E}$ 的形式。
+(a) 求刻画"使平衡增长路径上人均产出最大的 $E$"的表达式。是否存在该值等于 0 的情形？是否存在该值等于 $T$ 的情形？
+(b) 假设内点解，下列变化如何影响黄金律教育水平 $E^*$：
+(i) $T$ 上升；
+(ii) $n$ 下降。</p>
+<hr />
+<h2 id="sec14">十三、自测详解</h2>
+<h3>第 1 题详解（习题 1.5）</h3>
+<p><strong>(a) 求 $k^*$、$y^*$、$c^*$（四小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（写出运动方程）：C–D 的集约形式是 $f(k)=k^{\alpha}$，代入关键方程 (1.19)：$\dot k=sk^{\alpha}-(n+g+\delta)k$；</li>
+<li><strong>第 2 步</strong>（令 $\dot k=0$ 求 $k^*$）：$sk^{*\alpha}=(n+g+\delta)k^*$；两边同除以 $k^{*\alpha}$ 得 $k^{*\,1-\alpha}=\dfrac{s}{n+g+\delta}$，再取 $\dfrac{1}{1-\alpha}$ 次幂：</li>
+</ul>
+<p>$$k^* = \left[\frac{s}{n+g+\delta}\right]^{1/(1-\alpha)}$$</p>
+<ul>
+<li><strong>第 3 步</strong>（代入 $y=k^{\alpha}$）：</li>
+</ul>
+<p>$$y^* = \left[\frac{s}{n+g+\delta}\right]^{\alpha/(1-\alpha)}$$</p>
+<ul>
+<li><strong>第 4 步</strong>（BGP 上 $c^*=(1-s)y^*$）：</li>
+</ul>
+<p>$$c^* = (1-s)\left[\frac{s}{n+g+\delta}\right]^{\alpha/(1-\alpha)}$$</p>
+<p><strong>(b) 黄金律资本存量（两小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（把 $c^*$ 写成 $k^*$ 的函数）：BGP 上 $c^*=f(k^*)-(n+g+\delta)k^*=k^{*\alpha}-(n+g+\delta)k^*$（即 (1.20)，见正文 4.2 节；也可以由 (a) 中 $s=(n+g+\delta)k^{*\,1-\alpha}$ 代入验证）；</li>
+<li><strong>第 2 步</strong>（对 $k^*$ 求导并令其为零）：$\alpha k^{*\,\alpha-1}-(n+g+\delta)=0$，即</li>
+</ul>
+<p>$$\alpha k_{GR}^{\,\alpha-1} = n+g+\delta \quad\Longrightarrow\quad k_{GR} = \left[\frac{\alpha}{n+g+\delta}\right]^{1/(1-\alpha)}$$</p>
+<p>注意 $\alpha k^{\alpha-1}$ 就是 C–D 下的 $f'(k)$，所以这正是黄金律条件 $f'(k_{GR})=n+g+\delta$ 的特例：生产函数曲线与持平投资线平行的点。</p>
+<p><strong>(c) 黄金律储蓄率。</strong> 把 $k_{GR}$ 代入 BGP 条件 $s=(n+g+\delta)k^{*\,1-\alpha}$：</p>
+<p>$$s_{GR} = (n+g+\delta)\left[\frac{\alpha}{n+g+\delta}\right]^{(1-\alpha)/(1-\alpha)} = \alpha$$</p>
+<p><strong>C–D 下，达到黄金律所需的储蓄率恰好等于产出对资本的弹性（资本收入份额）$\alpha$。</strong> 直觉：资本份额衡量资本对产出的贡献，储蓄率衡量产出中多大的比例被用于积累资本——两者相等时积累"不多不少"。</p>
+<h3>第 2 题详解（浙大 2020）</h3>
+<p><strong>(1) 推导关键方程（三小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（写资本积累与人均定义）：$\dot K=sY-\delta K$；无技术进步，$A$ 为常数，人均口径 $k\equiv\dfrac{K}{N}$ 即可；</li>
+<li><strong>第 2 步</strong>（对 $k=\dfrac{K}{N}$ 用除法求导，"分子导数除以分母 − $k$ × 分母增长率"）：$\dot k=\dfrac{\dot K}{N}-\dfrac{K}{N}\cdot\dfrac{\dot N}{N}=\dfrac{sY-\delta K}{N}-nk$；</li>
+<li><strong>第 3 步</strong>（代入集约生产函数 $\dfrac{Y}{N}=k^{0.5}$ 并合并同类项）：</li>
+</ul>
+<p>$$\dot k = s k^{0.5} - (n+\delta)\,k = s k^{0.5} - 0.1\,k$$</p>
+<p>即关键方程"实际投资 − 持平投资"。</p>
+<p><strong>(2) 稳态（两小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（令 $\dot k=0$）：$sk^{0.5}=(n+\delta)k$ ⟹ $k^{0.5}=\dfrac{s}{n+\delta}=\dfrac{0.2}{0.1}=2$；</li>
+<li><strong>第 2 步</strong>（平方，并代入 $y=k^{0.5}$）：$k^*=4$，$y^*=2$。</li>
+</ul>
+<p><strong>(3) 黄金律资本存量。</strong> 黄金律条件 $f'(k_g)=n+\delta$：$f'(k)=0.5k^{-0.5}$，令 $0.5\,k_g^{-0.5}=0.1$，得 $k_g^{0.5}=5$，$k_g=25$。（$k^*=4&lt;25$：储蓄率 0.2 下资本积累不足，低于黄金律。）</p>
+<p><strong>(4) 所需储蓄率。</strong> 稳态条件 $sk_g^{0.5}=(n+\delta)k_g$ ⟹ $s=(n+\delta)k_g^{0.5}=0.1\times 5=0.5$。与第 1 题 (c) 的一般结论一致：C–D 下 $s_{GR}=\alpha=0.5$。</p>
+<p><strong>(5) 稳态增长率。</strong> 稳态上 $y^*$ 是<strong>常数</strong> ⇒ 人均产出增长率 $=0$（本模型无技术进步，第 1.3 节"人均产出以 $g$ 增长"中 $g=0$）；总产出 $Y=N\cdot y^*$，故 $Y$ 以人口增长率增长，即<strong>每年 7%</strong>。</p>
+<h3>第 3 题详解（南开 2008）</h3>
+<p>先翻译数据：资本份额 $\alpha=0.3$；经济增长率 3% 即 $n+g=0.03$（BGP 上总产出以 $n+g$ 增长）；$\dfrac{K}{Y}=2.5$；$\delta=0.04$。故 $n+g+\delta=0.07$。</p>
+<p><strong>(1) 稳态储蓄率（两小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（写稳态条件）：稳态上实际投资 = 持平投资，$sY=(n+g+\delta)K$；</li>
+<li><strong>第 2 步</strong>（解出 $s$ 并代数字）：</li>
+</ul>
+<p>$$s = (n+g+\delta)\frac{K}{Y} = 0.07\times 2.5 = 0.175$$</p>
+<p>即稳态储蓄率约 <strong>17.5%</strong>。</p>
+<p><strong>(2) 黄金律下资本的边际产出。</strong> 黄金律条件（含折旧）就是 $f'(k_{GR})=n+g+\delta$，故边际产出 $=0.07$，即 <strong>7%</strong>。</p>
+<p><strong>(3) 黄金律下的资本产出比（两小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（算 C–D 的边际产出）：$\dfrac{\partial Y}{\partial K}=\alpha K^{\alpha-1}(AL)^{1-\alpha}=\alpha\dfrac{K^{\alpha}(AL)^{1-\alpha}}{K}=\alpha\dfrac{Y}{K}$；</li>
+<li><strong>第 2 步</strong>（令 $\alpha\dfrac{Y}{K}=n+g+\delta$ 并解出 $\dfrac{K}{Y}$）：</li>
+</ul>
+<p>$$\left(\frac{K}{Y}\right)_{GR} = \frac{\alpha}{n+g+\delta} = \frac{0.3}{0.07} \approx 4.29$$</p>
+<p><strong>(4) 黄金律下的储蓄率。</strong> 稳态关系 $s=(n+g+\delta)\dfrac{K}{Y}$ 对任何稳态都成立，代入黄金律的 $\dfrac{K}{Y}$：</p>
+<p>$$s_{GR} = (n+g+\delta)\times\frac{\alpha}{n+g+\delta} = \alpha = 0.3$$</p>
+<p>即 <strong>30%</strong>——又一次得到"C–D 下黄金律储蓄率=资本份额"。对照：美国实际储蓄率 17.5% &lt; 30%，稳态资本低于黄金律水平，提高储蓄率可以提高长期消费。</p>
+<h3>第 4 题详解（习题 1.13：$y$ 与 $k$ 同速收敛）</h3>
+<p><strong>(1) 搭框架（与正文平行，两小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（线性化）：$\dot y$ 由 $k$ 决定，而 $k=g(y)$（$g(\cdot)=f^{-1}(\cdot)$），故可写 $\dot y=\dot y(y)$，且 $y=y^*$ 时 $\dot y=0$。对 $\dot y(y)$ 在 $y=y^*$ 处一阶泰勒展开：$\dot y\simeq\left[\left.\dfrac{\partial \dot y}{\partial y}\right|_{y=y^*}\right](y-y^*)$；</li>
+<li><strong>第 2 步</strong>（定义 $\lambda\equiv-\left.\dfrac{\partial \dot y}{\partial y}\right|_{y=y^*}$）：得 $\dot y(t)\simeq-\lambda[y(t)-y^*]$ ⟹ $y(t)\simeq y^*+e^{-\lambda t}[y(0)-y^*]$。剩下要求 $\lambda$。</li>
+</ul>
+<p><strong>(2) 算 $\lambda$（四小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（链式法则）：$\dfrac{\partial \dot y}{\partial y}=\dfrac{\partial \dot y}{\partial k}\cdot\dfrac{\partial k}{\partial y}$（都在 $y^*$ 处取值，下同）；</li>
+<li><strong>第 2 步</strong>（算 $\dot y$ 对 $k$ 的导数）：对 $y=f(k)$ 两边对时间求导得 $\dot y=f'(k)\dot k$，代入 $\dot k=sf(k)-(n+g+\delta)k$：$\dot y=f'(k)\big[sf(k)-(n+g+\delta)k\big]$；对 $k$ 求导（乘积法则），得 $\dfrac{\partial \dot y}{\partial k}=f''(k)\big[sf(k)-(n+g+\delta)k\big]+f'(k)\big[sf'(k)-(n+g+\delta)\big]$。在 $k=k^*$ 处，利用 BGP 条件 $sf(k^*)=(n+g+\delta)k^*$，<strong>第一项方括号为 0</strong>，故 $\left.\dfrac{\partial \dot y}{\partial k}\right|_{k=k^*}=f'(k^*)\big[sf'(k^*)-(n+g+\delta)\big]$；</li>
+<li><strong>第 3 步</strong>（算 $\dfrac{\partial k}{\partial y}$）：$k=g(y)=f^{-1}(y)$，反函数导数 $=\dfrac{1}{f'(k^*)}$；</li>
+<li><strong>第 4 步</strong>（相乘，$f'(k^*)$ 约掉）：</li>
+</ul>
+<p>$$\left.\frac{\partial \dot y}{\partial y}\right|_{y=y^*} = sf'(k^*)-(n+g+\delta)$$</p>
+<p><strong>(3) 收尾（两小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（写 $\lambda$）：$\lambda=-\left.\dfrac{\partial \dot y}{\partial y}\right|_{y=y^*}=(n+g+\delta)-sf'(k^*)$；</li>
+<li><strong>第 2 步</strong>（用 $s=\dfrac{(n+g+\delta)k^*}{f(k^*)}$ 换掉 $s$，再用 $\alpha_K\equiv\dfrac{k^*f'(k^*)}{f(k^*)}$）：</li>
+</ul>
+<p>$$\lambda = \big[1-\alpha_K(k^*)\big](n+g+\delta) \quad\blacksquare$$</p>
+<p><strong>与 $k$ 的收敛速率完全相同</strong>（正文 (1.32)）。直觉：BGP 附近 $y$ 与 $k$ 的关系近似线性（$y-y^*\approx f'(k^*)(k-k^*)$），比例缩放不改变指数收敛的速率。</p>
+<h3>第 5 题详解（习题 4.1：黄金律教育水平）</h3>
+<p><strong>(a) 求 $E^*$ 的表达式（五小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（写出目标）：由 (4.11) 与 $G(E)=e^{\phi E}$，BGP 上人均产出为</li>
+</ul>
+<p>$$\left(\frac{Y}{N}\right)_{bgp} = y^*\,A(t)\,e^{\phi E}\,\frac{e^{-nE}-e^{-nT}}{1-e^{-nT}}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（取对数，把乘法变加法）：$\ln\left(\dfrac{Y}{N}\right)_{bgp}=\ln y^*+\ln A(t)+\phi E+\ln\left(e^{-nE}-e^{-nT}\right)-\ln\left(1-e^{-nT}\right)$，其中 $y^*$ 与 $A(t)$ 不含 $E$；</li>
+<li><strong>第 3 步</strong>（对 $E$ 求导并令其为零）：$\ln\left(e^{-nE}-e^{-nT}\right)$ 的导数用链式法则，$=\dfrac{-ne^{-nE}}{e^{-nE}-e^{-nT}}$。一阶条件：</li>
+</ul>
+<p>$$\phi - \frac{ne^{-nE}}{e^{-nE}-e^{-nT}} = 0$$</p>
+<ul>
+<li><strong>第 4 步</strong>（整理）：去分母得 $\phi\left(e^{-nE}-e^{-nT}\right)=ne^{-nE}$，即 $(\phi-n)e^{-nE}=\phi e^{-nT}$，解出</li>
+</ul>
+<p>$$e^{-nE} = \frac{\phi}{\phi-n}\,e^{-nT}$$</p>
+<ul>
+<li><strong>第 5 步</strong>（两边取对数，再除以 $-n$）：</li>
+</ul>
+<p>$$E^* = T - \frac{1}{n}\ln\frac{\phi}{\phi-n}$$</p>
+<p><strong>是否存在 $E^*=0$ 的情形？存在。</strong> 其一，若 $\phi\le n$：第 4 步左边 $(\phi-n)e^{-nE}\le0&lt;$ 右边，一阶条件无解——此时 $\dfrac{\partial\ln(Y/N)}{\partial E}=\phi-\dfrac{ne^{-nE}}{e^{-nE}-e^{-nT}}$ 处处为负（$\phi e^{-nE}-\phi e^{-nT}-ne^{-nE}=(\phi-n)e^{-nE}-\phi e^{-nT}&lt;0$），人均产出随 $E$ 递减，角点解 $E^*=0$。直觉：教育回报 $\phi$ 还抵不上人口增长对"少一个工人"的放大，上学纯亏。其二，即使 $\phi&gt;n$，若 $T&lt;\dfrac{1}{n}\ln\dfrac{\phi}{\phi-n}$，表达式给出的 $E^*&lt;0$，约束 $E\ge0$ 起作用，仍为角点解 $E^*=0$。
+<strong>是否存在 $E^*=T$ 的情形？不存在。</strong> $\phi&gt;n$ 时 $\ln\dfrac{\phi}{\phi-n}&gt;0$，故 $E^*&lt;T$ 严格成立；直觉上 $E\to T$ 意味着没人工作、人均产出为零，绝不会最优。</p>
+<p><strong>(b) 比较静态。</strong></p>
+<ul>
+<li><strong>(i) $T$ 上升：$E^*$ 一对一上升。</strong> $\dfrac{\partial E^*}{\partial T}=1$。直觉：寿命越长，多上一年学换来的"更高工资"可以收取的年数越多，值得多上学；而教育回报与人口结构不变，所以是整齐的一对一。</li>
+<li><strong>(ii) $n$ 下降：$E^*$ 上升。【了解即可——形式证明较繁，记住方向与直觉】</strong> 直觉：$n$ 衡量"把资源从工作人口转移给学生"的代价——$n$ 越低，同样的教育年限对应的工作人口占比下降得越慢（少上学的工人由增长更慢的下一代补充），多上学的净代价更小，故黄金律教育水平更高。（形式做法：把第 4 步改写为 $\dfrac{\phi}{n}\left[1-e^{-n(T-E^*)}\right]=1$，左边等于 $\displaystyle\int_0^{T-E^*}\phi e^{-ns}ds$，对该式全微分可证 $\dfrac{dE^*}{dn}&lt;0$。）</li>
+</ul>
+<hr />
+<h2 id="sec15">来源与说明</h2>
+<ul>
+<li><strong>主源</strong>：罗默《高级宏观经济学》第 5 版中文版第 1 章（书页 5—35，OCR 检索稿第 585—2215 行，对应可搜索 PDF 第 16—46 页）与第 4 章 4.1—4.2 节（书页 149—162，OCR 检索稿第 6021—6451 行）为底本。</li>
+<li><strong>公式核对</strong>：OCR 稿公式几乎全部为图片占位符（如关键方程被识别为"&amp; 一 SF) 一 (2 十 5 十 8)"之类的乱码），故本讲全部编号公式 (1.1)—(1.51)、(4.1)—(4.16) 均对照<strong>英文原版</strong>（Romer, <em>Advanced Macroeconomics</em>, 5th ed.，PDF 页 24—65、168—180）逐式核校。中文版书页与英文版 PDF 页的对应关系：英文 PDF 页 ≈ 中文书页 + 19（如英文 PDF 页 24 = 中文书页 5）。</li>
+<li><strong>自测题来源</strong>：第 1、4、5 题取自罗默第 5 版课后习题（1.5、1.13、4.1），详解由本讲自行分步推导后与《习题解答》（第 5 版英文版 Solutions Manual）逐题核对一致；第 2 题为浙江大学 2020 年考博宏观计算题（25 分原题，数据与设问按原卷录入）；第 3 题为南开大学 2008 年考博宏观计算题（10 分原题）。两校外校题均出自《外校考博宏观题难度校准》汇总报告（<code>work/1228外校复试难度校准/00_汇总与结论.md</code>），与本讲"索洛稳态＋黄金律＋数值计算"内容直接对口。</li>
+<li><strong>深度分级</strong>：凡标【了解即可，复试不要求手推】的段落（1.7 节收敛回归的计量细节、1.8 节环境模型的完整推导与污染政策、4.2 节人力资本与实物资本的扩展文献、习题 4.1 中 $n$ 的比较静态形式证明等），读结论与直觉即可；其余标注【核心推导·要求手推】的推导请务必能手推。</li>
+<li><strong>图</strong>：教材图 1.1—1.9（生产函数、实际/持平投资线、相图、储蓄率冲击的时间路径、黄金律三情形、收敛散点图等）本讲以文字描述其构造与读法，未复制图形；复习时建议对照教材原图手画一遍，尤其图 1.2（两条投资线）与图 1.5（冲击后各变量路径）。</li>
+<li><strong>版本</strong>：本讲为 v1（低坡度版），按与第二讲相同的体例写就。</li>
+</ul>
+<a class="backtop" href="#sectoc">↑ 目录</a>
+</body>
+</html>
