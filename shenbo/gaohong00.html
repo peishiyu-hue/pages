@@ -332,10 +332,18 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 </ul>
 <p>$$\dot k\simeq\left[\frac{\partial\dot k}{\partial k}\bigg|_{k=k^*}\right](k-k^*)$$</p>
 <ul>
-<li><strong>第 2 步</strong>（定义 $\lambda$ 为负号前的导数）：$\lambda\equiv-\left.\dfrac{\partial\dot k}{\partial k}\right|_{k^*}$。因为 $k$ 略低于 $k^*$ 时 $\dot k&gt;0$、略高于时 $\dot k&lt;0$，该导数为负，故 $\lambda&gt;0$。于是 $\dot k\simeq-\lambda(k-k^*)$——这是"$\dot x=ax$ 型"（$a=-\lambda$，作用对象是差距 $k-k^*$），由第四节四步法解出：</li>
+<li><strong>第 2 步</strong>（定义 $\lambda$ 为负号前的导数）：$\lambda\equiv-\left.\dfrac{\partial\dot k}{\partial k}\right|_{k^*}$。因为 $k$ 略低于 $k^*$ 时 $\dot k&gt;0$、略高于时 $\dot k&lt;0$，该导数为负，故 $\lambda&gt;0$。于是 $\dot k\simeq-\lambda(k-k^*)$。</li>
 </ul>
+<p>接下来解这个方程，<strong>一步步走第四节的四步法</strong>。先换元：令 $z(t)=k(t)-k^*$（$k$ 与稳态的差距）。$k^*$ 是常数，常数的导数为 0，所以 $\dot z=\dot k$，方程变成 $\dot z\simeq-\lambda z$——标准的 $\dot x=ax$ 型（$x=z$，$a=-\lambda$）。然后：</p>
+<ul>
+<li>① 两边除以 $z$：$\dfrac{\dot z}{z}=-\lambda$；</li>
+<li>② 认出左边是对数的导数（链式法则）：$\dfrac{d\ln z}{dt}=\dfrac{\dot z}{z}=-\lambda$；</li>
+<li>③ 两边从 0 到 $t$ 积分：$\ln z(t)-\ln z(0)=\displaystyle\int_0^t(-\lambda)\,ds=-\lambda t$；</li>
+<li>④ 两边取指数（$e^{\ln X}=X$，并用 $e^{a+b}=e^ae^b$）：$z(t)=z(0)\,e^{-\lambda t}$。</li>
+</ul>
+<p>最后把 $z=k-k^*$ 代回去：$k(t)-k^*\simeq e^{-\lambda t}\big[k(0)-k^*\big]$，两边加 $k^*$，得</p>
 <p>$$k(t)\simeq k^*+e^{-\lambda t}\big[k(0)-k^*\big]$$</p>
-<p><strong>读法：差距以速率 $\lambda$ 指数衰减。</strong></p>
+<p><strong>读法：差距以速率 $\lambda$ 指数衰减</strong>（$t$ 每过 $\dfrac{\ln 2}{\lambda}$ 年，差距减半）。</p>
 <ul>
 <li><strong>第 3 步</strong>（算 $\lambda$）：对 $\dot k=sf(k)-(n+g+\delta)k$ 关于 $k$ 求导（幂函数与常数倍规则），$\dfrac{\partial\dot k}{\partial k}=sf'(k)-(n+g+\delta)$，在 $k^*$ 处取值、加负号，再用 BGP 条件 $s=\dfrac{(n+g+\delta)k^*}{f(k^*)}$ 换掉 $s$：</li>
 </ul>
