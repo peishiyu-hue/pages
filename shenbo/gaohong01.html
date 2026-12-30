@@ -209,7 +209,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p><strong>本节大白话</strong>：定性结论不够，还要问"多大、多快"。两个答案：储蓄率对长期产出的影响相当<strong>温和</strong>（弹性约 $\frac{1}{2}$）；收敛也<strong>不快</strong>（每年走完剩余距离的约 4%，走完一半要约 17 年）。工具都是"在平衡增长路径附近做近似"。</p>
 <h3>5.1 储蓄率对长期产出的影响【核心推导·要求手推】</h3>
 <p><strong>（1）目标与第一步。</strong> 长期产出对储蓄率的导数 $\dfrac{\partial y^*}{\partial s}=f'(k^*)\dfrac{\partial k^*}{\partial s}$（链式法则），所以先求 $\dfrac{\partial k^*}{\partial s}$。</p>
-<p><strong>（2）隐函数求导。</strong> $k^*$ 由 $\dot k=0$ 定义，即对所有参数值都成立：</p>
+<p><strong>（2）隐函数求导（教材一般推法——适用于任意生产函数 $f$）。</strong> $k^*$ 由 $\dot k=0$ 定义，即对所有参数值都成立：</p>
 <p>$$s\,f\big(k^*(s,n,g,\delta)\big) = (n+g+\delta)\,k^*(s,n,g,\delta) \tag{1.23}$$</p>
 <p>等式对所有 $s$ 成立 ⇒ 两边对 $s$ 的导数相等（这叫<strong>隐函数求导</strong>）。左边用乘积法则＋链式法则，右边直接求导：</p>
 <p>$$s f'(k^*)\frac{\partial k^*}{\partial s} + f(k^*) = (n+g+\delta)\frac{\partial k^*}{\partial s} \tag{1.24}$$</p>
@@ -226,6 +226,17 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p><strong>（4）$\dfrac{k^*f'(k^*)}{f(k^*)}$ 是什么？</strong> 这正是<strong>产出对资本的弹性</strong>，记 $\alpha_K(k^*)$。于是</p>
 <p>$$\frac{s}{y^*}\frac{\partial y^*}{\partial s} = \frac{\alpha_K(k^*)}{1-\alpha_K(k^*)} \tag{1.28}$$</p>
 <p>若市场竞争且无外部性，资本按边际产出取酬：资本的边际产出 $\dfrac{\partial Y}{\partial K}=AL\cdot f'(k)\cdot\dfrac{1}{AL}=f'(k)$，单位有效劳动下资本总收入为 $k^*f'(k^*)$，占产出之比 $\dfrac{k^*f'(k^*)}{f(k^*)}=\alpha_K(k^*)$。<strong>所以可以用"资本收入份额"这个数据来估计 $\alpha_K$。</strong></p>
+<p><strong>【★简化推导·推荐掌握】（C–D 下三步出弹性）</strong> 上面是教材的一般推法，适用于任意生产函数 $f$；若考题指定 C–D（$f(k)=k^{\alpha}$），可以显式解出 $y^*$ 再取对数，三步即得。<strong>考试手推走这条简化主线，一般形式供理解结构</strong>（本讲此后几处"【★简化推导】"同此体例，不再重复说明）：</p>
+<ul>
+<li><strong>第 1 步</strong>（显式解 BGP）：$\dot k=0$ 即 $sk^{\alpha}=(n+g+\delta)k$，两边除以 $k^{\alpha}$ 得 $k^{1-\alpha}=\dfrac{s}{n+g+\delta}$，代入 $y=k^{\alpha}$：</li>
+</ul>
+<p>$$y^* = \left[\frac{s}{n+g+\delta}\right]^{\alpha/(1-\alpha)}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（取对数，把弹性变成系数）：$\ln y^*=\dfrac{\alpha}{1-\alpha}\big[\ln s-\ln(n+g+\delta)\big]$；</li>
+<li><strong>第 3 步</strong>（读出弹性）：$\ln y^*$ 对 $\ln s$ 的导数就是 $y^*$ 对 $s$ 的弹性，直接读出</li>
+</ul>
+<p>$$\frac{s}{y^*}\frac{\partial y^*}{\partial s} = \frac{\alpha}{1-\alpha} = \frac{\alpha_K}{1-\alpha_K}$$</p>
+<p>与一般形式 (1.28) 结构完全相同——C–D 下产出对资本的弹性是常数，$\alpha_K(k^*)=\alpha$。</p>
 <p><strong>（5）代数字。</strong> 多数国家资本收入份额约 $\dfrac{1}{3}$，代入 (1.28)：长期产出对储蓄率的弹性 $\approx\dfrac{1/3}{2/3}=\dfrac{1}{2}$。储蓄率提高 10%（如从 20% 提到 22%），长期人均产出只高约 5%；即使 $s$ 提高 50%，$y^*$ 也只高约 22%。<strong>储蓄率的大幅变动，对平衡增长路径上的产出水平只有温和影响。</strong></p>
 <p>直觉（为什么 $\alpha_K$ 小则影响小）：其一，$\alpha_K$ 小意味着 $sf(k)$ 弯得厉害，上移后与直线的交点挪动不多（$k^*$ 动得少）；其二，$\alpha_K$ 小意味着 $k^*$ 的变化对 $y^*$ 的影响小。</p>
 <h3>5.2 收敛速度【核心推导·要求手推】</h3>
@@ -236,13 +247,20 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p><strong>读法：在 BGP 附近，$k$ 向 $k^*$ 靠拢的速度近似与剩余距离成正比</strong>——$k(t)-k^*$ 的增长率恒为 $-\lambda$，故</p>
 <p>$$k(t) \simeq k^* + e^{-\lambda t}\big[k(0)-k^*\big] \tag{1.31}$$</p>
 <p>注意 (1.31) 只用了"系统稳定"＋"线性化"两条，还没用到模型的任何具体内容。</p>
-<p><strong>（3）求 $\lambda$（模型内容在这里进入）。</strong> 对 (1.19) 的 $\dot k(k)=sf(k)-(n+g+\delta)k$ 关于 $k$ 求导并在 $k=k^*$ 处取值：</p>
+<p><strong>（3）求 $\lambda$（模型内容在这里进入；教材一般推法）。</strong> 对 (1.19) 的 $\dot k(k)=sf(k)-(n+g+\delta)k$ 关于 $k$ 求导并在 $k=k^*$ 处取值：</p>
 <p>$$\lambda = -\Big[sf'(k^*)-(n+g+\delta)\Big] = (n+g+\delta) - sf'(k^*)$$</p>
 <ul>
 <li><strong>第 1 步</strong>（用 BGP 条件 $s=\dfrac{(n+g+\delta)k^*}{f(k^*)}$ 换掉 $s$）：$\lambda=(n+g+\delta)-(n+g+\delta)\dfrac{k^*f'(k^*)}{f(k^*)}$；</li>
 <li><strong>第 2 步</strong>（用 $\alpha_K$ 的定义）：</li>
 </ul>
 <p>$$\lambda = \big[1-\alpha_K(k^*)\big](n+g+\delta) \tag{1.32}$$</p>
+<p><strong>【★简化推导·推荐掌握】（C–D 下两步出 $\lambda$）</strong> 若考题指定 C–D（$f(k)=k^{\alpha}$），直接在关键方程上求导：</p>
+<ul>
+<li><strong>第 1 步</strong>（对 $\dot k(k)=sk^{\alpha}-(n+g+\delta)k$ 关于 $k$ 求导，在 $k^*$ 处取值）：$\lambda=-\left.\dfrac{\partial\dot k(k)}{\partial k}\right|_{k=k^*}=(n+g+\delta)-s\alpha k^{*\,\alpha-1}$；</li>
+<li><strong>第 2 步</strong>（用 BGP 条件 $sk^{*\alpha}=(n+g+\delta)k^*$，两边同除以 $k^*$ 得 $sk^{*\,\alpha-1}=n+g+\delta$，代入）：</li>
+</ul>
+<p>$$\lambda = (n+g+\delta)-\alpha(n+g+\delta) = (1-\alpha)(n+g+\delta)$$</p>
+<p>与 (1.32) 相同（C–D 下 $\alpha_K=\alpha$）。</p>
 <p><strong>（4）$y$ 的收敛速度一样。</strong> 可以证明（习题 1.13，即本讲自测第 4 题）$y$ 以同样的速率收敛：$y(t)-y^*\simeq e^{-\lambda t}[y(0)-y^*]$。</p>
 <p><strong>（5）代数字。</strong> 典型地 $n+g+\delta\approx6\%$/年（人口增长 1—2%＋人均产出增长 1—2%＋折旧 3—4%）；资本份额 $\alpha_K\approx\dfrac{1}{3}$ ⇒ $\lambda\approx4\%$。<strong>$k$ 和 $y$ 每年走完剩余距离的约 4%；差距减半约需 17 年</strong>（"70 法则"：减半期 $\approx$ 70 ÷ 年增长率百分数；精确地，$e^{-\lambda t^*}=0.5$ 解出 $t^*=\dfrac{\ln 2}{\lambda}\approx\dfrac{0.69}{\lambda}$）。于是储蓄率提高 10% 的例子：1 年后产出只比原路径高 $0.04\times5\%=0.2\%$，17 年后高 2.5%，渐近地趋向 5%。<strong>不仅总影响温和，而且来得并不快。</strong>（严谨性提醒：结论来自 BGP 附近的泰勒近似，形式上只在任意小邻域内可靠；对常规生产函数与中等参数变动，近似效果一般都很好。）</p>
 <hr />
@@ -263,7 +281,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <h2 id="sec8">七、实证应用（教材 1.7）</h2>
 <p><strong>本节大白话</strong>：两个工具性应用。<strong>增长核算</strong>：把人均产出的增长拆成"人均资本的贡献＋索洛残差"，能回答"增长靠什么"的直接层面问题；<strong>收敛检验</strong>：穷国是否比富国增长快？Baumol 说"几乎是完美收敛"，DeLong 指出样本选择与测量误差两个坑，结论大打折扣。</p>
 <h3>7.1 增长核算【核心推导·要求手推】</h3>
-<p><strong>（1）从生产函数到分解式。</strong></p>
+<p><strong>（1）从生产函数到分解式（教材一般推法——全微分，适用于任意 $F$）。</strong></p>
 <ul>
 <li><strong>第 1 步</strong>（对 $Y(t)=F(K(t),A(t)L(t))$ 求全微分，把 $\dot Y$ 写成三个投入的贡献之和；其中 $\dfrac{\partial Y}{\partial L}$、$\dfrac{\partial Y}{\partial A}$ 分别表示 $\left[\dfrac{\partial Y}{\partial(AL)}\right]A$ 与 $\left[\dfrac{\partial Y}{\partial(AL)}\right]L$）：</li>
 </ul>
@@ -275,6 +293,14 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>其中 $R(t)\equiv\dfrac{A}{Y}\dfrac{\partial Y}{\partial A}\cdot\dfrac{\dot A}{A}$ 是技术项的增长率贡献。
 - <strong>第 3 步</strong>（两边同减 $\dfrac{\dot L}{L}$，并用规模报酬不变下的 $\alpha_L+\alpha_K=1$（习题 1.9）把 $\alpha_L$ 换成 $1-\alpha_K$）：</p>
 <p>$$\frac{\dot Y}{Y}-\frac{\dot L}{L} = \alpha_K(t)\left[\frac{\dot K}{K}-\frac{\dot L}{L}\right] + R(t) \tag{1.36}$$</p>
+<p><strong>【★简化推导·推荐掌握】（C–D 下三步出分解式）</strong> 若考题指定 C–D（$Y=K^{\alpha}(AL)^{1-\alpha}$），不用全微分，取对数一步到位：</p>
+<ul>
+<li><strong>第 1 步</strong>（取对数）：$\ln Y=\alpha\ln K+(1-\alpha)\big(\ln A+\ln L\big)$；</li>
+<li><strong>第 2 步</strong>（两边对 $t$ 求导，用"对数的导数 = 增长率"）：$g_Y=\alpha\,g_K+(1-\alpha)\big(g_A+g_L\big)$；</li>
+<li><strong>第 3 步</strong>（两边同减 $g_L$，整理出人均口径）：$g_Y-g_L=\alpha\big(g_K-g_L\big)+(1-\alpha)\,g_A$。记 $R(t)\equiv(1-\alpha)\,g_A$（C–D 下 $\alpha_K=\alpha$），即</li>
+</ul>
+<p>$$\frac{\dot Y}{Y}-\frac{\dot L}{L} = \alpha\left[\frac{\dot K}{K}-\frac{\dot L}{L}\right] + R(t)$$</p>
+<p>与 (1.36) 相同，$R(t)$ 就是索洛残差。</p>
 <p><strong>读法：人均产出增长率 = 资本份额 × 人均资本增长率 + 索洛残差。</strong> 左端与人均资本增长率可直接测量；资本按边际产出取酬时 $\alpha_K$ 可用资本收入份额估计；$R(t)$ 作为 (1.36) 的<strong>残差</strong>反解出来——这就是<strong>索洛残差</strong>。</p>
 <p><strong>（2）索洛残差≠技术进步。</strong> 它常被解释成技术进步的度量，但推导显示它包含"除资本按其私人回报积累之外"的<strong>一切</strong>增长来源。还要注意增长核算只问增长的<strong>直接</strong>决定因素，不问更深的"为什么"：把一个处在 BGP 上的索洛经济拿去做增长核算，增长明明全部来自 $A$，核算却会把 $\alpha_K$ 的份额记给资本积累、只把 $1-\alpha_K$ 记给残差（习题 1.15）——因为资本跟着产出一起涨，核算分不出"谁是因谁是果"。</p>
 <p><strong>（3）应用举例（记住故事即可）。</strong> 东亚四小龙的超常增长：证据权重显示主要来自投资上升、劳动参与率提高、劳动力质量（教育）改善，而非"其他力量"（Young；Hsieh）——这意味着别国靠促进物质与人力资本积累、提高资源利用，就能在很大程度上复制其成功。再如 Hsieh–Klenow（2009）用企业层面数据估计：若把中国、印度制造业企业间边际产出的离散程度降到美国水平，全要素生产率可提高约 50%——<strong>投入错配</strong>是残差的重要来源（第 4 章还会回来）。</p>
@@ -326,7 +352,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>$$G(E) = e^{\phi E},\qquad \phi&gt;0 \tag{4.6}$$</p>
 <p>（把 $G(0)$ 标准化为 1。）不过大部分分析不预设这个形式。工人数量按外生速率增长：$\dot L(t)=nL(t)$（(4.5)）。</p>
 <h3>9.2 动态分析：和索洛一模一样【核心推导·要求手推】</h3>
-<p><strong>（1）定义 $k$ 并写下运动方程。</strong> 定义 $k\equiv\dfrac{K}{A\,G(E)\,L}$（单位有效劳动服务的实物资本）。做与第 1.3 节完全相同的推导（对 $k$ 用除法求导、代入 $\dot K$、用集约形式），得</p>
+<p><strong>（1）定义 $k$ 并写下运动方程。</strong> 定义 $k\equiv\dfrac{K}{A\,G(E)\,L}$（单位有效劳动服务的实物资本）。做与 3.1 节完全相同的推导（对数求导法：对 $k$ 两边取对数再对 $t$ 求导、代入 $\dot K$、用集约形式），得</p>
 <p>$$\dot k(t) = sf\big(k(t)\big) - (n+g+\delta)\,k(t) = s\,k(t)^{\alpha} - (n+g+\delta)\,k(t) \tag{4.7}$$</p>
 <p>与索洛模型的关键方程 (1.19) <strong>逐字相同</strong>。</p>
 <p><strong>（2）一切结论平移。</strong> $k$ 收敛到 $\dot k=0$ 的点 $k^*=\left[\dfrac{s}{n+g+\delta}\right]^{1/(1-\alpha)}$；之后经济在 BGP 上，工人人均产出以 $g$ 增长。由于运动方程相同，<strong>储蓄率变化的定性与定量效果与索洛模型完全一样</strong>：$s$ 对 $k$ 路径的影响相同 ⇒ 对 $y$（单位有效劳动服务产出）路径的影响相同；而工人人均产出 $=y\times$ 每工人有效劳动服务：</p>
@@ -451,7 +477,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p><strong>(1) 推导关键方程（三小步）。</strong></p>
 <ul>
 <li><strong>第 1 步</strong>（写资本积累与人均定义）：$\dot K=sY-\delta K$；无技术进步，$A$ 为常数，人均口径 $k\equiv\dfrac{K}{N}$ 即可；</li>
-<li><strong>第 2 步</strong>（对 $k=\dfrac{K}{N}$ 用除法求导，"分子导数除以分母 − $k$ × 分母增长率"）：$\dot k=\dfrac{\dot K}{N}-\dfrac{K}{N}\cdot\dfrac{\dot N}{N}=\dfrac{sY-\delta K}{N}-nk$；</li>
+<li><strong>第 2 步</strong>（对 $k=\dfrac{K}{N}$ 用对数求导，"$\dfrac{\dot k}{k}=\dfrac{\dot K}{K}-\dfrac{\dot N}{N}$，两边乘 $k$"）：$\dot k=\dfrac{\dot K}{N}-\dfrac{K}{N}\cdot\dfrac{\dot N}{N}=\dfrac{sY-\delta K}{N}-nk$；</li>
 <li><strong>第 3 步</strong>（代入集约生产函数 $\dfrac{Y}{N}=k^{0.5}$ 并合并同类项）：</li>
 </ul>
 <p>$$\dot k = s k^{0.5} - (n+\delta)\,k = s k^{0.5} - 0.1\,k$$</p>
@@ -484,7 +510,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>$$s_{GR} = (n+g+\delta)\times\frac{\alpha}{n+g+\delta} = \alpha = 0.3$$</p>
 <p>即 <strong>30%</strong>——又一次得到"C–D 下黄金律储蓄率=资本份额"。对照：美国实际储蓄率 17.5% &lt; 30%，稳态资本低于黄金律水平，提高储蓄率可以提高长期消费。</p>
 <h3>第 4 题详解（习题 1.13：$y$ 与 $k$ 同速收敛）</h3>
-<p><strong>(1) 搭框架（与正文平行，两小步）。</strong></p>
+<p><strong>(1) 搭框架（教材推法：直接对 $\dot y$ 线性化并算出 $\lambda$；与正文平行，两小步）。</strong></p>
 <ul>
 <li><strong>第 1 步</strong>（线性化）：$\dot y$ 由 $k$ 决定，而 $k=g(y)$（$g(\cdot)=f^{-1}(\cdot)$），故可写 $\dot y=\dot y(y)$，且 $y=y^*$ 时 $\dot y=0$。对 $\dot y(y)$ 在 $y=y^*$ 处一阶泰勒展开：$\dot y\simeq\left[\left.\dfrac{\partial \dot y}{\partial y}\right|_{y=y^*}\right](y-y^*)$；</li>
 <li><strong>第 2 步</strong>（定义 $\lambda\equiv-\left.\dfrac{\partial \dot y}{\partial y}\right|_{y=y^*}$）：得 $\dot y(t)\simeq-\lambda[y(t)-y^*]$ ⟹ $y(t)\simeq y^*+e^{-\lambda t}[y(0)-y^*]$。剩下要求 $\lambda$。</li>
@@ -503,6 +529,13 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <li><strong>第 2 步</strong>（用 $s=\dfrac{(n+g+\delta)k^*}{f(k^*)}$ 换掉 $s$，再用 $\alpha_K\equiv\dfrac{k^*f'(k^*)}{f(k^*)}$）：</li>
 </ul>
 <p>$$\lambda = \big[1-\alpha_K(k^*)\big](n+g+\delta) \quad\blacksquare$$</p>
+<p><strong>【★简化推导·推荐掌握】（一阶近似两步平移）</strong> 其实不必另起炉灶：$k$ 的收敛路径已知（正文 (1.31)），用 $y=f(k)$ 在 $k^*$ 处的一阶近似直接平移：</p>
+<ul>
+<li><strong>第 1 步</strong>（一阶近似）：BGP 附近 $y-y^*\approx f'(k^*)\,(k-k^*)$；</li>
+<li><strong>第 2 步</strong>（代入正文 $k(t)-k^*=e^{-\lambda t}\big[k(0)-k^*\big]$，两边同乘常数 $f'(k^*)$）：</li>
+</ul>
+<p>$$y(t)-y^*\;\approx\;e^{-\lambda t}\big[y(0)-y^*\big]$$</p>
+<p>$y$ 的收敛速率与 $k$ 完全相同，同为 $\lambda$。</p>
 <p><strong>与 $k$ 的收敛速率完全相同</strong>（正文 (1.32)）。直觉：BGP 附近 $y$ 与 $k$ 的关系近似线性（$y-y^*\approx f'(k^*)(k-k^*)$），比例缩放不改变指数收敛的速率。</p>
 <h3>第 5 题详解（习题 4.1：黄金律教育水平）</h3>
 <p><strong>(a) 求 $E^*$ 的表达式（五小步）。</strong></p>
@@ -538,7 +571,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <li><strong>自测题来源</strong>：第 1、4、5 题取自罗默第 5 版课后习题（1.5、1.13、4.1），详解由本讲自行分步推导后与《习题解答》（第 5 版英文版 Solutions Manual）逐题核对一致；第 2 题为浙江大学 2020 年考博宏观计算题（25 分原题，数据与设问按原卷录入）；第 3 题为南开大学 2008 年考博宏观计算题（10 分原题）。两校外校题均出自《外校考博宏观题难度校准》汇总报告（<code>work/1228外校复试难度校准/00_汇总与结论.md</code>），与本讲"索洛稳态＋黄金律＋数值计算"内容直接对口。</li>
 <li><strong>深度分级</strong>：凡标【了解即可，复试不要求手推】的段落（1.7 节收敛回归的计量细节、1.8 节环境模型的完整推导与污染政策、4.2 节人力资本与实物资本的扩展文献、习题 4.1 中 $n$ 的比较静态形式证明等），读结论与直觉即可；其余标注【核心推导·要求手推】的推导请务必能手推。</li>
 <li><strong>图</strong>：本讲插图三幅（图 15 索洛基本图、图 16 储蓄率与黄金律、图 16b 储蓄率变动的时间轨迹）借用旧讲《高级宏观》第 07 讲已绘制的同名图（源目录 <code>06_串讲讲义/01_宏观经济学/figs/</code>，本讲副本在 <code>figs/</code> 子目录），口径与本讲一致（有效劳动人均、含折旧 $\delta$）；教材其余各图（图 1.1 生产函数、图 1.3 相图、图 1.6 黄金律三情形、图 1.7—1.9 收敛散点图等）仍以文字描述其构造与读法，复习时建议对照教材原图手画一遍。</li>
-<li><strong>版本</strong>：本讲为 v3（v1 备份于同目录 <code>高级第一讲_索洛模型与人力资本扩展.v1.bak.md</code>）。v2 相对 v1 的改动：3.1 节 $k$ 的运动方程推导整体改为对数求导法（原除法求导版本不再保留），并新增上述三幅插图及读图指引。v3 相对 v2 的改动：4.2 节黄金律条件的推导由"链式法则对 $s$ 求导"改为"直接对 $k^*$ 求导"（与教材式 (1.21) 等价、路径更短，讲法与旧第七讲一致），三种情形相应改为按单峰曲线说明；其余内容未动。</li>
+<li><strong>版本</strong>：本讲为 v4（v1、v3 备份于同目录 <code>高级第一讲_索洛模型与人力资本扩展.v1.bak.md</code>、<code>高级第一讲_索洛模型与人力资本扩展.v3.bak.md</code>）。v2 相对 v1 的改动：3.1 节 $k$ 的运动方程推导整体改为对数求导法（原除法求导版本不再保留），并新增上述三幅插图及读图指引。v3 相对 v2 的改动：4.2 节黄金律条件的推导由"链式法则对 $s$ 求导"改为"直接对 $k^*$ 求导"（与教材式 (1.21) 等价、路径更短，讲法与旧第七讲一致），三种情形相应改为按单峰曲线说明。v4 相对 v3 的改动：5.1、5.2、7.1 节与自测第 4 题详解在保留教材一般推法（均已在原处标注）的基础上，各新增【★简化推导·推荐掌握】块（均为 C–D 特例：5.1 显式解 $y^*$ 取对数三步读出弹性、5.2 直接对关键方程求导两步出 $\lambda$、7.1 取对数三步出增长核算分解式、自测第 4 题用一阶近似两步平移），并在 5.1 首次出现处说明"考试手推走简化主线、一般形式供理解结构"；9.2 节 (1) 与自测第 2 题详解的"除法求导"表述统一为与 3.1 节一致的对数求导口径；其余内容未动。</li>
 </ul>
 <a class="backtop" href="#sectoc">↑ 目录</a>
 </body>

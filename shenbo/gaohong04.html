@@ -400,7 +400,8 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 </ul>
 <p><strong>(b)(i) 条件收敛下的路径（一步到位）。</strong> $y_i^*=a+bX_i$ 仍是常数，重复 (a)(i) 的三步，把 $y^*$ 换成 $y_i^*$：</p>
 <p>$$y_i(t)=(1-e^{-\lambda t})(a+bX_i)+e^{-\lambda t}y_i(0) \tag{5}$$</p>
-<p><strong>(b)(ii) 用错公式会低估 $\lambda$（四小步）。</strong></p>
+<p><strong>(b)(ii) 用错公式会低估 $\lambda$。</strong> 题目只问"正确、高估还是低估"，两条路都通：下面先给完整代数（可跳过），再给只需判断方向的简化推导。<strong>推荐掌握简化推导。</strong></p>
+<p><strong>完整代数（四小步，可跳过）。</strong></p>
 <ul>
 <li><strong>第 1 步</strong>（仍从 $\beta=\dfrac{\mathrm{cov}(y_i(t),y_i(0))}{\mathrm{var}(y_i(0))}-1$ 出发）：用 (5) 且 $e_i$ 与 $y_i(0)$ 不相关，</li>
 </ul>
@@ -416,6 +417,18 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>$$e^{-\lambda t}=1+\beta\,\frac{b^2\,\mathrm{var}(X_i)+\mathrm{var}(u_i)}{\mathrm{var}(u_i)}\quad\Longrightarrow\quad \lambda_{\text{真}}=-\frac{1}{t}\ln\!\left[1+\beta+\beta\,\frac{b^2\,\mathrm{var}(X_i)}{\mathrm{var}(u_i)}\right]$$</p>
 <ul>
 <li><strong>第 4 步</strong>（与 (a)(ii) 的公式比较）：若 $\lambda&gt;0$，由第 3 步知 $\beta&lt;0$，故修正项 $\beta\,b^2\mathrm{var}(X_i)/\mathrm{var}(u_i)&lt;0$，对数里的数比 $1+\beta$ <strong>小</strong>，$-\ln(\cdot)$ <strong>更大</strong>——即真值 $\lambda_{\text{真}}&gt;-\ln(1+\beta)/t$。<strong>沿用法 (a)(ii) 的公式将低估收敛速度 $\lambda$。</strong></li>
+</ul>
+<p><strong>【★简化推导·推荐掌握】（三步，只需判断方向）。</strong> 记 $s\equiv b^2\,\mathrm{var}(X_i)$、$r\equiv\mathrm{var}(u_i)$，两者均为正。</p>
+<ul>
+<li><strong>第 1 步</strong>（沿用完整代数第 1—3 步的结论，把 $1+\beta$ 写成 $s$、$r$ 的形式）：</li>
+</ul>
+<p>$$1+\beta=\frac{s+e^{-\lambda t}\,r}{s+r}=\frac{s}{s+r}\cdot 1+\frac{r}{s+r}\cdot e^{-\lambda t}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（识别加权平均）：右端是 $1$ 与 $e^{-\lambda t}$ 的<strong>加权平均</strong>，权重 $\dfrac{s}{s+r}$ 与 $\dfrac{r}{s+r}$ 都为正且合计为 1，故 $1+\beta$ 严格介于两者之间。$\lambda&gt;0$ 时 $e^{-\lambda t}&lt;1$，所以</li>
+</ul>
+<p>$$e^{-\lambda t}&lt;1+\beta&lt;1$$</p>
+<ul>
+<li><strong>第 3 步</strong>（取对数比大小）：由 $1+\beta&gt;e^{-\lambda t}$ 两边取对数（$\ln$ 单调递增），$\ln(1+\beta)&gt;-\lambda t$，即 $\lambda&gt;-\dfrac{\ln(1+\beta)}{t}$。<strong>结论：沿用 (a)(ii) 的公式 $\lambda=-\ln(1+\beta)/t$ 会低估收敛速度</strong>——与完整代数殊途同归，但全程没有那个丑对数式。</li>
 </ul>
 <p><strong>直觉</strong>：穷国增长慢，可能不是因为收敛慢，而是因为它<strong>长期路径本来就低</strong>（$X_i$ 小）。把路径差异误当位置差异，回归看到的"追赶"就变弱了。这正是实证上必须控制 $X$（储蓄率、教育等）、检验<strong>条件</strong>收敛的原因。</p>
 <p><strong>(b)(iii) 由 $\beta$、$\gamma$ 还原 $b$（三小步）。</strong></p>
@@ -442,8 +455,9 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <li><strong>主源</strong>：罗默《高级宏观经济学》第 5 版中文版第 4 章（书页 113—141，本讲范围 4.3—4.6 为书页 122—138），以 OCR 检索稿（<code>罗默_高级宏观经济学_第5版_中文版.md</code> 第 5979—7476 行，对应可搜索 PDF 第 125—156 页）为底本。</li>
 <li><strong>公式与事实核对</strong>：OCR 稿公式多为图片占位符、正文有大量错字（如"霍尔"误作"堆尔"、"琼斯"误作"了琉斯"），故本讲全部编号公式 (4.1)—(4.26) 及全部数字事实（31.7 倍与 3.5=0.6+0.8+2.1 的分解、相关系数 0.52/0.25/0.60、Hsieh–Klenow 的 1/4-0-3/4 分解、香港 15—20 倍、两德 2.5 倍、赤道 20 度内不足 1/6、西德 3/4→1/4→7%→3/4、Bils–Klenow 的 0.1 年×10%×2 上界等）均对照<strong>英文原版</strong>（Romer, <em>Advanced Macroeconomics</em>, 5th ed.，英文 PDF 第 161—200 页）逐项核校，未发现实质歧义。</li>
 <li><strong>自测题</strong>：第 1—3 题取自罗默第 5 版第 4 章课后习题（4.11、4.10、4.12），详解由本讲自行分步推导后与《课后习题答案》（第 5 版英文版 Solutions，第 4 章）逐题核对一致；第 4 题为<strong>南开大学 2020 年考博宏观经济学（3811 卷）简答题原题</strong>（15 分），详解按本讲 4.3—4.5 节内容自拟答题框架。习题 4.1—4.9 属 4.1—4.2 节范围，不在本讲自测之内。</li>
-<li><strong>深度分级</strong>：本章为实证与论述章节，仅两处标记【核心推导·要求手推】——(4.25) 的离散两期展开与自测第 3 题 (a)(i)(ii)（解收敛微分方程与 $\beta$–$\lambda$ 换算）；以下段落标记【了解即可，复试不要求手推】：IV 标准误与弱工具的技术脚注、(4.26) 连续时间解的推导、4.5 节全部前沿综述（含"十五分钟五篇论文"名单）、4.12 题 (b)(ii)(iii) 中协方差/方差代数（理解结论"忽略路径差异会低估 $\lambda$、$b=-\gamma/\beta$"即可，手推一遍更佳）。</li>
+<li><strong>深度分级</strong>：本章为实证与论述章节，仅两处标记【核心推导·要求手推】——(4.25) 的离散两期展开与自测第 3 题 (a)(i)(ii)（解收敛微分方程与 $\beta$–$\lambda$ 换算）；以下段落标记【了解即可，复试不要求手推】：IV 标准误与弱工具的技术脚注、(4.26) 连续时间解的推导、4.5 节全部前沿综述（含"十五分钟五篇论文"名单）。自测第 3 题 (b)(ii) 给两条路径：完整代数（显式反解 $\lambda_{\text{真}}$ 的对数式）标注"可跳过"，【★简化推导·推荐掌握】（把 $1+\beta$ 看作 $1$ 与 $e^{-\lambda t}$ 的加权平均，三步定方向）是主线；(b)(iii) 理解结论 "$b=-\gamma/\beta$" 即可，手推一遍更佳。</li>
 <li><strong>图</strong>：教材图 4.1（纬度与人均 GDP 散点，Bloom–Sachs 1998）以文字给出关键数字（赤道 20 度内平均收入不足南北纬 40 度以上的 1/6），未复制图形；复习时建议对照原图。</li>
+<li><strong>版本</strong>：本讲为 v2——按 Percy 批准的审查清单修订 1 处：自测第 3 题 (b)(ii) 保留完整代数（标注"可跳过"）并新增【★简化推导·推荐掌握】三步方向论证；v1 备份于同目录 <code>高级第四讲_跨国收入差距.v1.bak.md</code>。</li>
 <li><strong>版本说明</strong>：英文第 5 版第 4 章结构与中文版一致；南开 2021 年考博所标注"罗默第四版习题 4.8"在第 5 版中为同号习题（人力资本两部门模型），属 4.1—4.2 节范围。</li>
 </ul>
 <a class="backtop" href="#sectoc">↑ 目录</a>

@@ -296,10 +296,24 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <h3>5.3 求解：垄断定价 → 利润 → 利率 → 自由进入定 $L_A$【核心推导·要求手推】</h3>
 <p>策略：直接找 $L_A$、$L_Y$ 恒定的均衡——给定一个不变的 $L_A$，算出"发明利润的现值"与"发明成本"，两者相等钉住 $L_A$，再验证它确实不随时间变。</p>
 <ul>
-<li><strong>第 1 步（专利持有人的垄断定价）</strong>：微观经济学标准结论——垄断者的利润最大化价格 = $\dfrac{\eta}{\eta-1}\times$ 边际成本，$\eta$ 为需求弹性。这里 $\eta=\dfrac{1}{1-\phi}$（由 (3.32)），故加成因子 $\dfrac{\eta}{\eta-1}=\dfrac{1/(1-\phi)}{1/(1-\phi)-1}=\dfrac{1}{\phi}$；一单位劳动产出一单位投入品，边际成本 $=w(t)$。所以每个垄断者定价</li>
+<li><strong>第 1 步（专利持有人的垄断定价）【教材一般推法：Lerner 加成公式】</strong>：微观经济学标准结论——垄断者的利润最大化价格 = $\dfrac{\eta}{\eta-1}\times$ 边际成本，$\eta$ 为需求弹性。这里 $\eta=\dfrac{1}{1-\phi}$（由 (3.32)），故加成因子 $\dfrac{\eta}{\eta-1}=\dfrac{1/(1-\phi)}{1/(1-\phi)-1}=\dfrac{1}{\phi}$；一单位劳动产出一单位投入品，边际成本 $=w(t)$。所以每个垄断者定价</li>
 </ul>
 <p>$$p(t) = \frac{w(t)}{\phi}$$</p>
 <p>（高于边际成本——这就是为研发提供激励的利润来源。）</p>
+<p><strong>【★简化推导·推荐掌握：把需求直接代入利润函数】</strong> 不背 Lerner 公式，直接把需求曲线 (3.32) 代入利润、对定价求一阶条件，三步到位：</p>
+<ul>
+<li><strong>第 1 步（写利润函数）</strong>：由 (3.32)，投入品 $i$ 面临的需求是 $L(p)=\lambda^{1/(1-\phi)}\,p^{-1/(1-\phi)}$，其中 $\lambda$（最终产品厂商的边际成本）与工资 $w$ 都被垄断者视为给定，只有自己的定价 $p$ 是选择变量。利润 =（价格 − 单位成本）× 销量：</li>
+</ul>
+<p>$$\pi(p)=(p-w)\,L(p)=(p-w)\,\lambda^{1/(1-\phi)}\,p^{-1/(1-\phi)}$$</p>
+<ul>
+<li><strong>第 2 步（对 $p$ 求导，乘积法则 + 幂法则）</strong>：$\pi'(p)=L(p)+(p-w)L'(p)$；对 $p^{-1/(1-\phi)}$ 用幂法则（指数提到前面、幂次减 1）得 $L'(p)=-\dfrac{1}{1-\phi}\cdot\dfrac{L(p)}{p}$。代入并提取公因子 $L(p)$：</li>
+</ul>
+<p>$$\pi'(p)=L(p)\left[1-\frac{p-w}{(1-\phi)\,p}\right]$$</p>
+<ul>
+<li><strong>第 3 步（一阶条件 $\pi'(p)=0$）</strong>：销量 $L(p)&gt;0$，故方括号必须为零：$(1-\phi)p=p-w$，移项得 $w=\phi p$，即</li>
+</ul>
+<p>$$p=\frac{w}{\phi}$$</p>
+<p>两条推法殊途同归。<strong>直觉</strong>：加成因子 $1/\phi$ 随 $\phi\to1$ 而下降——投入品之间越可替代（$\phi$ 越接近 1），需求弹性越大，垄断者的市场势力越弱，能加的价越少。</p>
 <ul>
 <li><strong>第 2 步（每个专利持有人的瞬时利润）</strong>：所有投入品价格相同 ⇒ 使用量相同，$L(i)=(\bar L-L_A)/A(t)$（生产投入品的工人均摊到 $A$ 种投入品）。利润 =（价格 − 成本）× 数量：</li>
 </ul>
@@ -524,6 +538,15 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <li><strong>第 3 步</strong>（合并，提出公因子 $1/\rho$）：</li>
 </ul>
 <p>$$U=\frac{1}{\rho}\left[\ln\frac{\bar L-L_A}{\bar L}+\frac{1-\phi}{\phi}\ln A(0)+\frac{1-\phi}{\phi}\cdot\frac{BL_A}{\rho}\right] \tag{3.48}$$</p>
+<p><strong>【★简化推导·推荐掌握：两个标准积分直接代入】</strong> (a) 的积分不必每次分部重算，考场主线是直接引用两个标准结果：</p>
+<p>$$\int_0^\infty e^{-\rho t}dt=\frac{1}{\rho},\qquad \int_0^\infty t\,e^{-\rho t}dt=\frac{1}{\rho^2}$$</p>
+<p>（第一式即指数函数积分，直接算得；第二式可对第一式<strong>关于 $\rho$ 求导</strong>一步得到：左边 $\frac{d}{d\rho}\int_0^\infty e^{-\rho t}dt=\int_0^\infty(-t)e^{-\rho t}dt$，右边 $\frac{d}{d\rho}\frac{1}{\rho}=-\frac{1}{\rho^2}$，两边乘 $-1$ 即得——验证到此为止。）</p>
+<ul>
+<li><strong>第 1 步</strong>（拆 (3.47) 的被积函数）：与上面相同，用对数性质拆成"常数部分 + $t$ 的线性部分"两块；</li>
+<li><strong>第 2 步</strong>（两块分别套标准积分）：常数块 $=\left[\ln\dfrac{\bar L-L_A}{\bar L}+\dfrac{1-\phi}{\phi}\ln A(0)\right]\cdot\dfrac{1}{\rho}$；线性块 $=\dfrac{1-\phi}{\phi}BL_A\cdot\dfrac{1}{\rho^2}$；</li>
+<li><strong>第 3 步</strong>（提出公因子 $1/\rho$ 合并）：立即拼出 (3.48)。∎</li>
+</ul>
+<p>两条推法等价：一般推法展示"标准积分从哪来"，简化推法是考场上的推荐操作。</p>
 <p><strong>(b) 推导 (3.49)（三小步）。</strong></p>
 <ul>
 <li><strong>第 1 步</strong>（一阶条件）：(3.48) 中只有两项含 $L_A$。对 $L_A$ 求导（$\ln(\bar L-L_A)$ 的导数是 $\frac{-1}{\bar L-L_A}$，链式法则）：</li>
@@ -545,6 +568,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <li><strong>自测题</strong>：四题中第 1、2、4 题取自罗默第 5 版第 3 章课后习题（3.1、3.3、3.10），第 3 题为<strong>南开大学 2020 年考博宏观经济学原题</strong>（3811 卷计算题，20 分；与习题 3.4 (a)(b) 相同）。详解由本讲自行分步推导后与《题解指南》（第 5 版中文版，习题解答第 84—104 页）逐题核对一致。</li>
 <li><strong>深度分级</strong>：凡标【了解即可，复试不要求手推】的段落（$\theta&gt;1$ 的爆炸解验证、$\beta+\theta=1$ 且 $n=0$ 时 BGP 增长率的推导、罗默模型的三个扩展、3.6 节时间序列检验的计量细节、3.7 节克莱默模型的求解细节等），读结论与直觉即可；其余标注【核心推导·要求手推】的推导（(3.7)(3.9)、$g_A^*$、$a_L$ 冲击的水平效应论证、(3.13)—(3.21)、干中学 (3.24)(3.25)、罗默模型 (3.29)、定价–利润–利率–自由进入链 (3.39)—(3.44)、自测四题）请务必能手推。</li>
 <li><strong>图</strong>：教材图 3.1—3.9（$g_A$ 相图、$(g_A,g_K)$ 相图、$\ln A$ 路径、克莱默散点图等）本讲以文字描述其构造与读法，未复制图形；复习时建议对照教材原图手画一遍——南开 2020 原题的两问本质上就是"画对相图 + 说清箭头"。</li>
+<li><strong>版本</strong>：本讲为 v2。相对 v1 的两处增补（一般推法保留在上、简化推法在下，均标注推荐主线）：① 5.3 第 1 步垄断定价新增【★简化推导·推荐掌握】（需求代入利润函数求一阶条件，三步得 $p=w/\phi$），原 Lerner 加成推法保留并标注"教材一般推法"；② 自测第 4 题详解 (a) 新增【★简化推导·推荐掌握】（直接引用两个标准积分拼出 (3.48)），原分部积分推法保留。v1 备份于同目录 <code>高级第三讲_内生增长.v1.bak.md</code>。</li>
 </ul>
 <a class="backtop" href="#sectoc">↑ 目录</a>
 </body>

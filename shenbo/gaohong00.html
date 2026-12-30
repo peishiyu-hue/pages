@@ -131,20 +131,20 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 </table>
 <p><strong>两条组合规则</strong>：</p>
 <ul>
-<li><strong>乘积法则</strong>：$\big[u(t)v(t)\big]'=u'v+uv'$。第一讲 (1.17) 里分母 $AL$ 对时间求导就是用它：$(AL)\dot{\,}=\dot AL+A\dot L$；</li>
+<li><strong>乘积法则</strong>：$\big[u(t)v(t)\big]'=u'v+uv'$。例如分母 $AL$ 对时间求导：$(AL)\dot{\,}=\dot AL+A\dot L$（用在下面例 2 的等价路线里）；</li>
 <li><strong>链式法则</strong>：复合函数 $f\big(g(t)\big)$ 对 $t$ 求导 = "外层求导 × 内层求导"：$\dfrac{df}{dt}=f'\big(g(t)\big)\cdot g'(t)$。大白话：总变化率 = 各层变化率连乘。</li>
 </ul>
 <h3>2.3 四讲实例演算</h3>
 <p><strong>例 1（第一讲 (1.10)，链式法则证"增长率 = 对数的导数"）</strong>。$\ln X(t)$ 是"外层 $\ln$、内层 $X(t)$"的复合：</p>
 <p>$$\frac{d\ln X(t)}{dt}=\underbrace{\frac{1}{X(t)}}_{\text{外层导数}}\cdot\underbrace{\dot X(t)}_{\text{内层导数}}=\frac{\dot X(t)}{X(t)}$$</p>
 <p>这一步是全四讲被引用次数最多的等式（第三节就是它的展开）。</p>
-<p><strong>例 2（第一讲 (1.17)，除法求导推 $\dot k$）</strong>。$k=\dfrac{K}{AL}$，除法法则 $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$（可记"先导分子，减去分子乘分母导数，除以分母平方"）：</p>
-<p>$$\dot k=\frac{\dot K\cdot AL-K\cdot(\dot AL+A\dot L)}{(AL)^2}=\frac{\dot K}{AL}-\frac{K}{AL}\cdot\frac{\dot L}{L}-\frac{K}{AL}\cdot\frac{\dot A}{A}=\frac{\dot K}{AL}-nk-gk$$</p>
-<p>最后一步只是把每一项凑出 $\dfrac{K}{AL}=k$ 与增长率 $\dfrac{\dot L}{L}=n$、$\dfrac{\dot A}{A}=g$。（备选推法：先对 $k=K/(AL)$ 取对数得 $\ln k=\ln K-\ln A-\ln L$，两边对时间求导得 $\dfrac{\dot k}{k}=\dfrac{\dot K}{K}-g-n$，再乘 $k$——第二讲 (2.26) 的推导用的就是这条路，两种都要会。）</p>
+<p><strong>例 2（第一讲 3.1 节，对数求导推 $\dot k$）</strong>。第一讲 3.1 节的现行推法是<strong>先取对数再求导</strong>（与例 1 的 (1.10) 同一工具）：由 $k=\dfrac{K}{AL}$ 取对数得 $\ln k=\ln K-\ln A-\ln L$（商的对数 = 对数之差），两边对时间求导——左边用链式法则得 $\dfrac{\dot k}{k}$，右边逐项得 $\dfrac{\dot K}{K}$、$\dfrac{\dot A}{A}=g$、$\dfrac{\dot L}{L}=n$：</p>
+<p>$$\frac{\dot k}{k}=\frac{\dot K}{K}-g-n$$</p>
+<p>再两边乘 $k$、用 $\dfrac{k}{K}=\dfrac{1}{AL}$，即得 $\dot k=\dfrac{\dot K}{AL}-(n+g)k$。第二讲 (2.26) 的推导用的同一条路，<strong>这是要练熟的主线</strong>。（等价的另一条路：对 $k=\dfrac{K}{AL}$ 直接用除法求导法则 $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$，分母 $(AL)\dot{\,}=\dot AL+A\dot L$ 用乘积法则，整理后殊途同归——作参照了解即可。）</p>
 <p><strong>例 3（第一讲 2.2 节，偏导数读法）</strong>。$\dfrac{\partial F}{\partial K}$ 读作"$F$ 对 $K$ 的<strong>偏</strong>导数"：$F$ 有 $K$、$AL$ 两个自变量，求偏导时<strong>把另一个自变量当常数</strong>，只对 $K$ 求导。由 $F(K,AL)=AL\cdot f\!\left(\dfrac{K}{AL}\right)$（规模报酬不变取 $c=1/(AL)$ 得来），把 $AL$ 当常数、对 $K$ 用链式法则：</p>
 <p>$$\frac{\partial F}{\partial K}=AL\cdot f'\!\left(\frac{K}{AL}\right)\cdot\frac{1}{AL}=f'(k)$$</p>
 <p>（内层 $\dfrac{K}{AL}$ 对 $K$ 的导数是 $\dfrac{1}{AL}$，与外面的 $AL$ 约掉。）<strong>结论：资本的边际产出就是 $f'(k)$</strong>——第一讲黄金律、第二讲 $r(t)=f'(k(t))$ 都建立在这一步上。</p>
-<p><strong>例 4（第一讲 2.2 节，二阶导与凹凸）</strong>。对 $f(k)=k^{\alpha}$ 再求一次导：$f''(k)=\alpha(\alpha-1)k^{\alpha-2}$。因 $0&lt;\alpha&lt;1$，$(\alpha-1)&lt;0$ ⇒ $f''(k)&lt;0$。<strong>经济含义：资本的边际产出递减</strong>——曲线递增但越来越平（"凹函数"）。四讲里 "$f''&lt;0$" 出现在：保证实际投资线与持平投资线只相交一次（第一讲相图）、保证 $f'$ 递减从而 $k^*&lt;k_{GR}$ 的证明（第二讲修正黄金律）。</p>
+<p><strong>例 4（第一讲 2.2 节，二阶导与凹凸）</strong>。对 $f(k)=k^{\alpha}$ 再求一次导：$f''(k)=\alpha(\alpha-1)k^{\alpha-2}$。因 $0&lt;\alpha&lt;1$，$(\alpha-1)&lt;0$ ⇒ $f''(k)&lt;0$。<strong>经济含义：资本的边际产出递减</strong>——曲线递增但越来越平（"凹函数"）。四讲里 "$f''&lt;0$" 出现在：保证实际投资线与持平投资线只相交一次（第一讲相图）、保证 $f'$ 递减从而 $k^*&lt;k_{GR}$ 的证明（第二讲修正黄金律）。<strong>第一讲 5.2 的推荐主线推导正是这套求导规则的应用</strong>：C–D 下对 $\dot k=sk^{\alpha}-(n+g+\delta)k$ 用幂函数与常数倍规则直接求导，在 $k^*$ 处代入稳态条件，几步即得 $\lambda=(1-\alpha)(n+g+\delta)$（一般形式见第七节 7.1）。</p>
 <h3>2.4 易错提醒</h3>
 <ul>
 <li>$\dot k$ 与 $f'(k)$ 是两种导数：前者对<strong>时间</strong>、后者对<strong>资本</strong>，别混；</li>
@@ -166,6 +166,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <li><strong>幂</strong>：$Z=X^{\alpha}$ ⇒ $g_Z=\alpha\,g_X$（幂的增长率 = 幂次 × 底的增长率）。推导：$\ln Z=\alpha\ln X$。</li>
 </ul>
 <p>三条合起来就是"C–D 函数的增长率分解"：$Y=A\,K^{\alpha}L^{1-\alpha}$ ⇒ $g_Y=g_A+\alpha g_K+(1-\alpha)g_L$。</p>
+<p><strong>第一讲 5.1 的推荐主线推导正是这个工具的应用</strong>：C–D 下先显式解出 $k^*$、$y^*$，再取对数求导，"长期产出对储蓄率的弹性"直接读成幂指数（详见第八节）。</p>
 <h3>3.3 四讲实例演算</h3>
 <p><strong>例 1（第一讲 3.3 节，BGP 性质）</strong>。$K=ALk$，在 BGP 上 $k$ 恒为 $k^*$（增长率为 0），由乘积规则：</p>
 <p>$$g_K=g_A+g_L+g_k=g+n+0=n+g$$</p>
@@ -342,6 +343,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <ul>
 <li><strong>第 4 步</strong>（代数字）：$\alpha_K\approx\frac{1}{3}$、$n+g+\delta\approx6\%$ ⇒ $\lambda\approx4\%$/年。</li>
 </ul>
+<p><strong>与第一讲新结构的关系</strong>：第一讲 5.2 的推荐主线推导是同一工具的 C–D 显式版——对 $\dot k=sk^{\alpha}-(n+g+\delta)k$ 直接用幂函数求导，代入稳态条件 $sk^{*\alpha-1}=n+g+\delta$ 几步即得 $\lambda=(1-\alpha)(n+g+\delta)$；本节的一般形式第一讲保留作参照，两条路结论一致，先练 C–D 显式版再回看一般形式更省力。</p>
 <h3>7.2 隐函数求导【核心推导·要求手推】</h3>
 <p><strong>直观</strong>：$k^*$ 由方程 $sf(k^*)=(n+g+\delta)k^*$ <strong>隐式</strong>定义（解不出显式表达式也没关系）——等式对<strong>所有</strong> $s$ 值成立，所以两边对 $s$ 的导数必相等，由此解出 $\dfrac{\partial k^*}{\partial s}$。</p>
 <p><strong>完整还原（第一讲 (1.23) → (1.25)）</strong>：</p>
@@ -358,6 +360,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <li><strong>第 3 步</strong>（化成弹性，即第一讲 (1.26) → (1.28)）：代回 $\dfrac{\partial y^*}{\partial s}=f'(k^*)\dfrac{\partial k^*}{\partial s}$，两边乘 $\dfrac{s}{y^*}$，用 BGP 条件把 $s$ 换掉，整理得</li>
 </ul>
 <p>$$\frac{s}{y^*}\frac{\partial y^*}{\partial s}=\frac{k^*f'(k^*)/f(k^*)}{1-k^*f'(k^*)/f(k^*)}=\frac{\alpha_K}{1-\alpha_K}$$</p>
+<p><strong>与第一讲新结构的关系</strong>：第一讲 5.1 的推荐主线推导是 C–D 显式路线——显式解出 $k^*$、$y^*$，用"指数即弹性"直接读出 $\dfrac{\alpha}{1-\alpha}$（见第八节）；本节的隐函数一般形式第一讲保留作参照，它的价值在于不挑生产函数，C–D 之外也能用。</p>
 <h3>7.3 易错提醒</h3>
 <ul>
 <li>泰勒近似的"定义域"是 $x_0$ 附近：第一讲特意提醒，收敛速度结论形式上只在 BGP 的小邻域内严格成立；</li>
@@ -375,6 +378,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>对 $Y=AK^{\alpha}L^{1-\alpha}$：取对数 $\ln Y=\ln A+\alpha\ln K+(1-\alpha)\ln L$，故</p>
 <p>$$\frac{\partial\ln Y}{\partial\ln K}=\alpha,\qquad \frac{\partial\ln Y}{\partial\ln L}=1-\alpha$$</p>
 <p><strong>C–D 的指数 = 对应投入的产出弹性，且为常数</strong>——这是全四讲偏爱 C–D 的数学原因。第一讲中 $\alpha_K(k^*)\equiv\dfrac{k^*f'(k^*)}{f(k^*)}$ 正是按定义写的"产出对资本的弹性"：C–D 下 $f(k)=k^\alpha$ ⇒ $\dfrac{k\cdot\alpha k^{\alpha-1}}{k^\alpha}=\alpha$，常数。</p>
+<p><strong>第一讲 5.1 的推荐主线推导正是这个工具的应用</strong>：C–D 下显式解出 $y^*=\left[\dfrac{s}{n+g+\delta}\right]^{\alpha/(1-\alpha)}$，"长期产出对储蓄率的弹性"就是指数 $\dfrac{\alpha}{1-\alpha}$，一眼读出，无需隐函数求导（一般形式见第七节 7.2）。</p>
 <h3>8.3 四讲实例演算</h3>
 <p><strong>例 1（第一讲 (1.27)，把导数化成弹性）</strong>。已有 $\dfrac{\partial y^*}{\partial s}=\dfrac{f'(k^*)f(k^*)}{(n+g+\delta)-sf'(k^*)}$，要的是弹性 $\dfrac{s}{y^*}\dfrac{\partial y^*}{\partial s}$——两边乘 $\dfrac{s}{y^*}$（"百分比化"的标准动作），整理后用 BGP 条件把 $s$ 消掉，得到 $\dfrac{\alpha_K}{1-\alpha_K}$。代数字 $\alpha_K=\frac{1}{3}$：弹性 $=\frac{1/3}{2/3}=\frac{1}{2}$——储蓄率提高 10%，长期产出只高约 5%。</p>
 <p><strong>例 2（第二讲自测第 1 题，跨期替代弹性）</strong>。定义 $-\dfrac{\partial\ln(C_1/C_2)}{\partial\ln(P_1/P_2)}$：由最优条件 $\ln\dfrac{C_1}{C_2}=\dfrac{1}{\theta}\ln(1+\rho)-\dfrac{1}{\theta}\ln\dfrac{P_1}{P_2}$，右边第二项对 $\ln(P_1/P_2)$ 的导数是 $-\dfrac{1}{\theta}$，加负号得 $\dfrac{1}{\theta}$——CRRA 的替代弹性恒为 $1/\theta$。</p>
@@ -417,7 +421,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <tr>
 <td>导数</td>
 <td>幂、乘积、链式、偏导、$f''&lt;0$</td>
-<td>第一讲 (1.17) $\dot k$ 推导；$\partial F/\partial K=f'(k)$</td>
+<td>第一讲 3.1 节 $\dot k$ 推导（对数求导法）；$\partial F/\partial K=f'(k)$</td>
 </tr>
 <tr>
 <td>增长率</td>
@@ -542,10 +546,10 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <hr />
 <h2 id="sec14">来源与说明</h2>
 <ul>
-<li><strong>锚点来源</strong>：本讲全部实例取自同目录主线四讲（第一讲索洛模型与人力资本扩展、第二讲拉姆塞模型与戴蒙德模型、第三讲内生增长、第四讲跨国收入差距）中实际出现的公式与推导，编号 (1.2)、(1.10)、(1.17)、(1.23)—(1.32)、(2.12)、(2.17)—(2.22)、(2.49)、(2.51)(2.52)、(2.61)、(3.7)(3.8)、(4.23)—(4.25) 等均与主线讲义中的编号一致，便于对照查阅。</li>
+<li><strong>锚点来源</strong>：本讲全部实例取自同目录主线四讲（第一讲索洛模型与人力资本扩展、第二讲拉姆塞模型与戴蒙德模型、第三讲内生增长、第四讲跨国收入差距）中实际出现的公式与推导，编号 (1.2)、(1.10)、(1.19)、(1.23)—(1.32)、(2.12)、(2.17)—(2.22)、(2.49)、(2.51)(2.52)、(2.61)、(3.7)(3.8)、(4.23)—(4.25) 等均与主线讲义中的编号一致，便于对照查阅。主线四讲本轮修订（简化推导为推荐主线、一般形式保留作参照）后，本讲锚点相应同步：第一讲 3.1 节 $\dot k$ 推导的现行主线是对数求导法（除法求导版第一讲不再保留，本讲降为等价参照）；第一讲 5.1、5.2 节的推荐主线为 C–D 显式推导，本讲第二、三、七、八节已分别补注对应关系。</li>
 <li><strong>覆盖声明</strong>：四讲中出现的数学操作——指数对数运算、（偏）导数四则与链式法则、增长率分解、定积分与微积分基本定理、一阶线性微分方程、相图读法、无约束与约束最优化（拉格朗日）、几何级数与贴现、差分方程迭代与不动点、一阶泰勒近似、隐函数求导、弹性、极限——均已覆盖；横截条件证明、泰勒二阶以上、变分法、洛必达法则等超出复试要求的内容按【了解即可】处理或仅指出去处。</li>
 <li><strong>深度分级</strong>：标【核心推导·要求手推】的段落（$\dot x=ax$ 四步求解、拉格朗日五步法演示、隐函数求导、泰勒近似求 $\lambda$、第 3 题取对数推 $\dot k$）请务必能手推；其余只需读懂。</li>
-<li><strong>版本</strong>：本讲为 v1，按与主线四讲相同的低坡度体例写就。</li>
+<li><strong>版本</strong>：本讲为 v2（v1 备份于同目录 <code>高级第〇讲_数学基础补充.v1.bak.md</code>）。v2 相对 v1 的改动：配合主线四讲"简化推导为推荐主线、一般形式留作参考"的修订——第二节例 2 的 $\dot k$ 推导示例翻转为对数求导法主线（除法求导降为等价参照）、修正两处失效的 (1.17) 引用，并在第二、三、七、八节补注"第一讲 5.1/5.2 推荐主线推导正是本工具的应用"；结构与自测未动。</li>
 </ul>
 <a class="backtop" href="#sectoc">↑ 目录</a>
 </body>
