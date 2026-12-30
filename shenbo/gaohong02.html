@@ -41,7 +41,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <blockquote>
 <p>本讲对应教材：罗默《高级宏观经济学》第 5 版（中文版）第 2 章"无限期模型与世代交叠模型"——A 部分：拉姆塞–卡斯–库普曼斯（RCK）模型，2.1—2.7 节；B 部分：戴蒙德（Diamond）世代交叠模型，2.8—2.12 节；以及章末习题。
 定位：吃透型讲义。按教材逻辑主线组织——模型假设 → 推导 → 结论 → 经济含义与直觉 → 局限与评价；教材每一节（含福利分析、政府购买、动态无效率）全覆盖，不做考点分级。
-<strong>给读者的使用说明（重要）</strong>：本讲假设读者只有基础微积分与代数水平。所有关键推导都拆成编号小步，每步注明"这一步做了什么"。凡标 <strong>【核心推导·要求手推】</strong> 的段落，请务必合上书能自己推一遍；凡标 <strong>【了解即可，复试不要求手推】</strong> 的段落，只需读懂结论与直觉，不要死磕运算细节。
+<strong>给读者的使用说明（重要）</strong>：本讲假设读者只有基础微积分与代数水平。所有关键推导都拆成编号小步，每步注明"这一步做了什么"。凡标 <strong>【核心推导·要求手推】</strong> 的段落，请务必合上书能自己推一遍；凡标 <strong>【★简化推导·推荐掌握】</strong> 的段落，是最省力、复试最好用的推法，同样要求能独立复述；凡标 <strong>【了解即可，复试不要求手推】</strong> 的段落，只需读懂结论与直觉，不要死磕运算细节。
 符号约定：$K$、$Y$ 等为经济总量；$k=K/(AL)$、$y=Y/(AL)$、$c$ 为<strong>有效劳动人均</strong>口径（$A$ 是劳动效率/技术，$L$ 是人口，$AL$ 叫"有效劳动"——把整个经济的变量都除以 $AL$，就能把增长中的经济翻译成"不变"的语言）；$C$ 为工人人均消费（$C=c\cdot A$）；字母上加点表示对时间的导数（$\dot k$ 即 $k$ 随时间变化的速率）。$n$ 为人口增长率，$g$ 为技术进步率，$\rho$ 为贴现率，$\theta$ 为相对风险规避系数。
 <strong>折旧提醒：本章教材为简化假设资本无折旧（$\delta=0$），故正文中 $r=f'(k)$、修正黄金律写作 $f'(k^*)=\rho+\theta g$。</strong> 若你在别处看到 $r=f'(k)-\delta$、$f'(k^*)=\delta+\rho+\theta g$，那是同一模型加入折旧率 $\delta$ 的版本——把本讲每个 $f'(k)$ 换成 $f'(k)-\delta$、每个 $(n+g)$ 换成 $(n+g+\delta)$ 即可（习题 2.7(c)、2.8 就是让你做这个替换）。</p>
 </blockquote>
@@ -112,22 +112,20 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>$$\lim_{s\to\infty} e^{-R(s)}\frac{K(s)}{H} \;\ge\; 0 \tag{2.11}$$</p>
 <p><strong>读法：把极限时刻的资产折回 0 期，不能为负。</strong> 这就是<strong>禁止庞氏骗局条件</strong>——不许永远靠发新债还旧债，让一生消费的现值超过一生财富的现值。（一个伏笔：本模型家庭数量有限，这个条件自动合理；但到了有无穷多代人的戴蒙德模型里，庞氏式安排在某种情况下居然可以成立——这是 B 部分动态无效率的远亲，第 13 章再谈。）</p>
 <h3>1.3 家庭最优化：Euler 方程的两种推法（教材 2.2 后半）</h3>
-<p><strong>本节大白话</strong>：家庭最优化算出来的核心结论只有一条——<strong>Euler 方程：消费增长率的快慢 =（利率 − 贴现率）÷ $\theta$</strong>。利率比贴现率越高，推迟消费越划算，消费就增长得越快。下面先用拉格朗日法正式推（方法一），再用"省一单位消费"的直觉重推一遍（方法二）。<strong>【核心推导·要求手推】</strong></p>
+<p><strong>本节大白话</strong>：家庭最优化算出来的核心结论只有一条——<strong>Euler 方程：消费增长率的快慢 =（利率 − 贴现率）÷ $\theta$</strong>。利率比贴现率越高，推迟消费越划算，消费就增长得越快。下面先用拉格朗日法正式推（方法一，【核心推导·要求手推】），再用"省一单位消费"的直觉重推一遍（方法二，【★简化推导·推荐掌握】）。</p>
 <p><strong>准备：把问题换算成有效劳动人均口径。</strong> 总量会随人口和技术不断膨胀，除以 $AL$ 之后变量才可能"定住"（收敛到常数），分析才方便。令 $c(t)=C(t)/A(t)$（$C$ 是工人人均消费，$c$ 是有效劳动人均消费，两者差一个 $A$）。</p>
 <ul>
 <li><strong>第 1 步</strong>（把 $C=A(0)e^{gt}c$ 代入瞬时效用）：$A(t)=A(0)e^{gt}$ 是技术的外生增长路径，所以 $C(t)=A(0)e^{gt}c(t)$，代入 (2.3)：</li>
 </ul>
 <p>$$\frac{C(t)^{1-\theta}}{1-\theta} = \frac{[A(0)e^{gt}c(t)]^{1-\theta}}{1-\theta} = A(0)^{1-\theta}e^{(1-\theta)gt}\,\frac{c(t)^{1-\theta}}{1-\theta} \tag{2.12}$$</p>
-<p>（第二步只是幂的运算法则：$(ab)^m=a^mb^m$，$(e^{gt})^{1-\theta}=e^{(1-\theta)gt}$。）</p>
+<p>（第二个等号只是幂的运算法则：$(ab)^m=a^mb^m$，$(e^{gt})^{1-\theta}=e^{(1-\theta)gt}$。）</p>
 <ul>
-<li><strong>第 2 步</strong>（代入效用函数 (2.2)，并把 $L(t)=L(0)e^{nt}$ 也代入）：</li>
+<li><strong>第 2 步</strong>（把 (2.12) 和 $L(t)=L(0)e^{nt}$ 代入 (2.2)，合并含 $t$ 的指数）：代入后积分号里有三个含 $t$ 的指数因子，乘在一起（同底数幂相乘，指数相加）：</li>
 </ul>
-<p>$$U = \int_{0}^{\infty} e^{-\rho t}\cdot A(0)^{1-\theta}e^{(1-\theta)gt}\frac{c^{1-\theta}}{1-\theta}\cdot\frac{L(0)e^{nt}}{H}\,dt$$</p>
-<ul>
-<li><strong>第 3 步</strong>（把不含 $t$ 的常数提出积分号，把含 $t$ 的三个指数合并）：$e^{-\rho t}\cdot e^{(1-\theta)gt}\cdot e^{nt}=e^{-[\rho-n-(1-\theta)g]t}$。定义两个缩写：</li>
-</ul>
+<p>$$e^{-\rho t}\cdot e^{(1-\theta)gt}\cdot e^{nt}=e^{-[\rho-n-(1-\theta)g]t}$$</p>
+<p>把不含 $t$ 的常数提出积分号，定义两个缩写：</p>
 <p>$$B\equiv A(0)^{1-\theta}\frac{L(0)}{H}\ \text{（常数）},\qquad \beta\equiv \rho-n-(1-\theta)g\ \text{（有效贴现率）}$$</p>
-<p>得到干净的目标函数：</p>
+<p>直接得到干净的目标函数：</p>
 <p>$$U = B\int_{0}^{\infty} e^{-\beta t}\,\frac{c(t)^{1-\theta}}{1-\theta}\,dt \tag{2.13}$$</p>
 <p>形式与 (2.2) 一模一样，只是 $\rho$ 换成了 $\beta$——人口增长和技术进步的影响全收进 $\beta$ 里了。</p>
 <p>预算约束也做同样换算（<strong>这一步了解即可</strong>：把 (2.7) 中每项写成“人均量 × 有效劳动数量 $A(t)L(t)/H$”，利用 $A(t)L(t)=A(0)L(0)e^{(n+g)t}$，再两边同除以 $A(0)L(0)/H$ 化简）：</p>
@@ -164,31 +162,31 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 </ul>
 <p>$$\frac{\dot C(t)}{C(t)} = \frac{\dot c(t)}{c(t)} + g = \frac{r(t)-\rho-\theta g}{\theta}+g = \frac{r(t)-\rho}{\theta} \tag{2.22}$$</p>
 <p><strong>这就是 Euler 方程，全章的心脏。读法：（工人人均）消费增长率 =（实际利率 − 贴现率）÷ $\theta$。</strong> $r&gt;\rho$ 时推迟消费有赚头，消费增长；$r&lt;\rho$ 时消费下降；$\theta$ 越大（越不愿挪动消费），同样的利差只能带来越小的消费调整。</p>
-<p><strong>方法二：直觉推导（"省一单位消费"试验）。【核心推导·要求手推】</strong> 这个方法不依赖拉格朗日技巧，经济学直觉最浓，复试口头答题特别好用。</p>
-<p>设想家庭在时刻 $t$ 做一个微调实验：<strong>把 $c$ 减少无穷小量 $\Delta c$</strong>（即少消费一点点），把省下的钱存起来，过一小段时间 $\Delta t$ 后连本带利取出来吃掉，其余时刻的消费与资产一概不动。</p>
+<p><strong>方法二：直觉推导（"省一单位消费"试验）。【★简化推导·推荐掌握】</strong> 这个方法不依赖拉格朗日技巧，经济学直觉最浓，复试口头答题特别好用。下面直接在<strong>工人人均消费 $C$</strong> 口径做扰动——不用管技术增长 $g$，连人口稀释因子也会在两边自动抵消，4 步直达 Euler 方程。</p>
+<p>设想家庭在时刻 $t$ 做一个微调实验：<strong>把每个工人的人均消费减少无穷小量 $\Delta C$</strong>（全家共少消费 $\Delta C\cdot L(t)/H$），把省下的钱存进银行，过一小段时间 $\Delta t$ 后连本带利取出来吃掉，其余时刻一概不动。</p>
 <ul>
-<li><strong>第 1 步</strong>（算"失"）：$t$ 时刻少消费 $\Delta c$，损失的效用 = 边际效用 × 减少量。由 (2.13)，$c(t)$ 的边际效用是 $Be^{-\beta t}c(t)^{-\theta}$（被积函数对 $c(t)$ 求导），故</li>
+<li><strong>第 1 步</strong>（试验的收支流）：$t$ 时刻全家总消费减少 $\Delta C\cdot L(t)/H$，存入银行；到 $t+\Delta t$ 时连本带利变成 $e^{r\Delta t}\Delta C\cdot L(t)/H$。此时全家有 $L(t+\Delta t)/H$ 个成员，摊到人均，每个工人多得</li>
 </ul>
-<p>$$\text{效用成本} = Be^{-\beta t}c(t)^{-\theta}\,\Delta c$$</p>
+<p>$$e^{r\Delta t}\Delta C\cdot\frac{L(t)}{L(t+\Delta t)}=e^{(r-n)\Delta t}\,\Delta C$$</p>
+<p>（$L(t+\Delta t)=L(t)e^{n\Delta t}$，人口增长把利息摊薄了一层——这是本试验中唯一需要处理的"稀释"。）</p>
 <ul>
-<li><strong>第 2 步</strong>（算"得"之一：$t+\Delta t$ 时能多消费多少）：省下的 $\Delta c$（按有效劳动人均计）在这段时间按利率 $r(t)$ 生息。注意 $c$ 是<strong>人均</strong>量：总储蓄增值了，但家庭成员的有效劳动也在以 $n+g$ 增长，摊到人均要除以 $e^{(n+g)\Delta t}$。所以 $t+\Delta t$ 时人均可多消费</li>
+<li><strong>第 2 步</strong>（最优 ⇒ 成本 = 收益，人口因子两边恰好约掉）：如果成本小于收益，这个微调有利可图，说明原路径不是最优；反之亦然。最优路径上两者必相等。$t$ 时刻少消费 $\Delta C$，损失的效用 = 边际效用 × 减少量，按全家加总是 $e^{-\rho t}C(t)^{-\theta}\Delta C\cdot L(t)/H$（由 (2.2)，被积函数对 $C$ 求导得边际效用 $e^{-\rho t}C^{-\theta}$）；$t+\Delta t$ 时刻多得的效用 = 那时的边际效用 × 人均多得的消费 × 那时的人数。而 $C$ 本身在以速率 $\dot C/C$ 增长，$C(t+\Delta t)=C(t)e^{(\dot C/C)\Delta t}$。注意收益端乘上 $L(t+\Delta t)/H=L(t)e^{n\Delta t}/H$ 后，$e^{n\Delta t}$ 与第 1 步摊薄因子里的 $e^{-n\Delta t}$ 恰好抵消——于是 $n$ 消失，两边同除以 $L(t)/H$ 得</li>
 </ul>
-<p>$$e^{[r(t)-n-g]\Delta t}\,\Delta c$$</p>
+<p>$$e^{-\rho t}C(t)^{-\theta} = e^{-\rho(t+\Delta t)}\left[C(t)e^{(\dot C/C)\Delta t}\right]^{-\theta} e^{r\Delta t}$$</p>
 <ul>
-<li><strong>第 3 步</strong>（算"得"之二：这些多出来的消费值多少效用）：$t+\Delta t$ 时的边际效用是 $Be^{-\beta(t+\Delta t)}c(t+\Delta t)^{-\theta}$，而 $c$ 本身在以速率 $\dot c/c$ 增长，所以 $c(t+\Delta t)=c(t)e^{(\dot c/c)\Delta t}$。故</li>
+<li><strong>第 3 步</strong>（右边合并为一个指数，指数必为零）：两边同除以左边（$\ln 1=0$），右边三个指数因子合并，$e^{-\rho\Delta t}\cdot e^{-\theta(\dot C/C)\Delta t}\cdot e^{r\Delta t}=e^{[r-\rho-\theta\,\dot C/C]\Delta t}=1$，故指数为零：</li>
 </ul>
-<p>$$\text{效用收益} = Be^{-\beta(t+\Delta t)}\big[c(t)e^{(\dot c/c)\Delta t}\big]^{-\theta}\cdot e^{[r(t)-n-g]\Delta t}\,\Delta c$$</p>
+<p>$$\frac{\dot C(t)}{C(t)}=\frac{r(t)-\rho}{\theta}$$</p>
 <ul>
-<li><strong>第 4 步</strong>（最优 ⇒ 成本 = 收益）：如果成本小于收益，这个微调有利可图，说明原路径不是最优；反之亦然。最优路径上两者必相等：</li>
+<li><strong>第 4 步</strong>（换算口径，一句话）：$c=C/A$，两边取对数再对时间求导（除法的增长率 = 增长率相减），$\dot c/c=\dot C/C-g$，代入即得教材 (2.21)：</li>
 </ul>
+<p>$$\frac{\dot c(t)}{c(t)}=\frac{r(t)-\rho-\theta g}{\theta}$$</p>
+<p>与方法一殊途同归。（与教材 (2.13) 中 $\beta$ 框架的对应关系由方法一保留，见 (2.13)—(2.21)。）</p>
+<p><strong>原推法（在 $c$ 口径下做同一试验）。【了解即可，复试不要求手推】</strong> 同一试验也可直接对 $c$ 做：省下的 $\Delta c$ 生息后要摊给以 $n+g$ 增长的有效劳动，$t+\Delta t$ 时人均多得 $e^{[r(t)-n-g]\Delta t}\Delta c$；成本为 $Be^{-\beta t}c(t)^{-\theta}\Delta c$，收益为 $Be^{-\beta(t+\Delta t)}\big[c(t)e^{(\dot c/c)\Delta t}\big]^{-\theta}e^{[r(t)-n-g]\Delta t}\Delta c$。令成本 = 收益：</p>
 <p>$$Be^{-\beta t}c(t)^{-\theta}\Delta c = Be^{-\beta(t+\Delta t)}\big[c(t)e^{(\dot c/c)\Delta t}\big]^{-\theta} e^{[r(t)-n-g]\Delta t}\Delta c \tag{2.23}$$</p>
-<ul>
-<li><strong>第 5 步</strong>（两边同除以 $Be^{-\beta t}c(t)^{-\theta}\Delta c$，再取对数）：除完之后左边是 1、右边是三个指数项的乘积；取对数把乘法变加法（$\ln 1=0$），所以</li>
-</ul>
+<p>两边约去 $Be^{-\beta t}c(t)^{-\theta}\Delta c$ 再取对数（乘法变加法，$\ln 1=0$）：</p>
 <p>$$-\beta\,\Delta t - \theta\,\frac{\dot c(t)}{c(t)}\,\Delta t + [r(t)-n-g]\,\Delta t = 0 \tag{2.24}$$</p>
-<ul>
-<li><strong>第 6 步</strong>（两边除以 $\Delta t$）：$-\beta-\theta\,\dot c/c+[r(t)-n-g]=0$——这正是方法一第 5 步得到的 (2.20)，往下即得 Euler 方程 (2.21)。两条路殊途同归。</li>
-</ul>
+<p>除以 $\Delta t$ 即方法一第 5 步的 (2.20)。可见 $c$ 口径要同时处理 $\dot c/c$ 增长、$e^{-(n+g)\Delta t}$ 稀释、$e^{-\beta\Delta t}$ 贴现三个因子，而 $C$ 口径里前两类因子互相抵消——这就是上面推荐 $C$ 口径推法的原因。</p>
 <p><strong>Euler 方程管什么、不管什么</strong>：它只钉住消费路径的<strong>斜率</strong>（变化率），不钉住<strong>起点</strong> $c(0)$。起点由预算约束决定：$c(0)$ 定得太低，沿满足 Euler 方程的路径一辈子花不完家底（还能更好）；定得太高，路径走不下去（不可行）。只有恰好"收支相抵"的 $c(0)$ 才对——下一节的相图会把这个逻辑画出来。</p>
 <h3>1.4 经济的动态：相图与鞍点路径（教材 2.3）</h3>
 <p><strong>本节大白话</strong>：把 Euler 方程和资本积累方程画在同一张 $(k,c)$ 图上：一条竖线（$\dot c=0$）加一条倒 U 曲线（$\dot k=0$），交点就是长期均衡。但图上满足两个方程的轨道有无穷多条，<strong>只有一条能用</strong>——太能吃的路径会把资本吃成负数（不可行），太能省的路径会攒下永远花不完的财富（不最优）。剩下的那条叫<strong>鞍点路径</strong>。</p>
@@ -511,29 +509,29 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <hr />
 <h2 id="sec6">五、自测详解</h2>
 <h3>第 1 题详解（习题 2.2）</h3>
-<p><strong>(a) 求最优 $C_1$、$C_2$（五小步）。</strong></p>
+<p><strong>(a) 求最优 $C_1$、$C_2$（拉格朗日两式相除，四小步）。</strong> 用本讲 2.2(3) 教过的技巧：两个一阶条件相除，乘子 $\lambda$ 直接消掉。</p>
 <ul>
-<li><strong>第 1 步</strong>（用预算约束消去一个变量）：由 $P_1C_1+P_2C_2=W$ 解出 $C_2=\dfrac{W}{P_2}-\dfrac{P_1}{P_2}C_1$；</li>
-<li><strong>第 2 步</strong>（代入效用函数，化为单变量无约束最大化）：</li>
+<li><strong>第 1 步</strong>（写两个一阶条件）：设拉格朗日函数 $\mathcal{L}=\dfrac{C_1^{1-\theta}}{1-\theta}+\dfrac{1}{1+\rho}\cdot\dfrac{C_2^{1-\theta}}{1-\theta}+\lambda(W-P_1C_1-P_2C_2)$，对 $C_1$、$C_2$ 分别求导并令其为零（幂函数求导）：</li>
 </ul>
-<p>$$U = \frac{C_1^{1-\theta}}{1-\theta} + \frac{1}{1+\rho}\cdot\frac{\big(W/P_2-(P_1/P_2)C_1\big)^{1-\theta}}{1-\theta}$$</p>
+<p>$$C_1^{-\theta}=\lambda P_1, \qquad \frac{1}{1+\rho}\,C_2^{-\theta}=\lambda P_2$$</p>
 <ul>
-<li><strong>第 3 步</strong>（对 $C_1$ 求导并令其为零）：第一项导数为 $C_1^{-\theta}$；第二项用链式法则——外层幂函数求导得 $C_2^{-\theta}$，乘内层 $\big(\frac{W}{P_2}-\frac{P_1}{P_2}C_1\big)$ 对 $C_1$ 的导数 $-\frac{P_1}{P_2}$。一阶条件：</li>
+<li><strong>第 2 步</strong>（两式相除消 $\lambda$）：左边相除，系数 $\dfrac{1}{1+\rho}$ 在分母、翻上去变成 $(1+\rho)$，幂相除得 $\left(\dfrac{C_1}{C_2}\right)^{-\theta}$；右边相除得 $\dfrac{P_1}{P_2}$：</li>
 </ul>
-<p>$$C_1^{-\theta} - \frac{1}{1+\rho}\cdot\frac{P_1}{P_2}\,C_2^{-\theta} = 0$$</p>
+<p>$$(1+\rho)\left(\frac{C_1}{C_2}\right)^{-\theta}=\frac{P_1}{P_2}$$</p>
 <ul>
-<li><strong>第 4 步</strong>（整理出两期消费的最优比率）：移项得 $C_1^{-\theta}=\dfrac{1}{1+\rho}\cdot\dfrac{P_1}{P_2}\cdot C_2^{-\theta}$；两边取 $-\dfrac{1}{\theta}$ 次幂（$\big(x^{-\theta}\big)^{-1/\theta}=x$）：</li>
+<li><strong>第 3 步</strong>（整理出两期消费的最优比率）：两边同除以 $(1+\rho)$，再取 $-\dfrac{1}{\theta}$ 次幂（$\big(x^{-\theta}\big)^{-1/\theta}=x$）：</li>
 </ul>
-<p>$$C_1 = \left[(1+\rho)\,\frac{P_2}{P_1}\right]^{1/\theta} C_2$$</p>
+<p>$$\frac{C_1}{C_2}=\left[(1+\rho)\,\frac{P_2}{P_1}\right]^{1/\theta}$$</p>
 <p><strong>读法：相对价格越便宜的一期，消费越多；$\theta$ 越大，消费比对价格越迟钝。</strong></p>
 <ul>
-<li><strong>第 5 步</strong>（代回预算约束解出 $C_2$）：把第 4 步代入 $P_1C_1+P_2C_2=W$。注意化简 $P_1\big(\frac{P_2}{P_1}\big)^{1/\theta}=P_2\cdot\frac{P_1}{P_2}\cdot\big(\frac{P_2}{P_1}\big)^{1/\theta}=P_2\big(\frac{P_2}{P_1}\big)^{(1-\theta)/\theta}$（同底数幂相乘，指数相加：$1+\frac{1}{\theta}-1=\frac{1-\theta}{\theta}$ 的变形）。于是</li>
+<li><strong>第 4 步</strong>（代回预算约束解出 $C_2$）：把第 3 步代入 $P_1C_1+P_2C_2=W$。注意化简 $P_1\big(\frac{P_2}{P_1}\big)^{1/\theta}=P_2\cdot\frac{P_1}{P_2}\cdot\big(\frac{P_2}{P_1}\big)^{1/\theta}=P_2\big(\frac{P_2}{P_1}\big)^{(1-\theta)/\theta}$（同底数幂相乘，指数相加：$1+\frac{1}{\theta}-1=\frac{1-\theta}{\theta}$ 的变形）。于是</li>
 </ul>
 <p>$$P_2C_2\left[1+(1+\rho)^{1/\theta}\left(\frac{P_2}{P_1}\right)^{(1-\theta)/\theta}\right]=W$$</p>
 <p>$$C_2 = \frac{W/P_2}{1+(1+\rho)^{1/\theta}(P_2/P_1)^{(1-\theta)/\theta}}, \qquad C_1 = \left[(1+\rho)\frac{P_2}{P_1}\right]^{1/\theta}C_2$$</p>
+<p>（对照：也可用代入消元法——由预算约束解出 $C_2$ 代入效用函数化为单变量问题，对 $C_1$ 求导用链式法则，殊途同归得到同一比率式，但多绕一步。）</p>
 <p><strong>(b) 证明替代弹性 $=1/\theta$（两小步）。</strong></p>
 <ul>
-<li><strong>第 1 步</strong>（对第 4 步的比率式取对数）：$\ln\dfrac{C_1}{C_2}=\dfrac{1}{\theta}\ln(1+\rho)+\dfrac{1}{\theta}\ln\dfrac{P_2}{P_1}=\dfrac{1}{\theta}\ln(1+\rho)-\dfrac{1}{\theta}\ln\dfrac{P_1}{P_2}$（除法取对数变减法）；</li>
+<li><strong>第 1 步</strong>（对 (a) 第 3 步的比率式取对数）：$\ln\dfrac{C_1}{C_2}=\dfrac{1}{\theta}\ln(1+\rho)+\dfrac{1}{\theta}\ln\dfrac{P_2}{P_1}=\dfrac{1}{\theta}\ln(1+\rho)-\dfrac{1}{\theta}\ln\dfrac{P_1}{P_2}$（除法取对数变减法）；</li>
 <li><strong>第 2 步</strong>（按定义求导）：$\ln(1+\rho)$ 不含价格，导数为 0；$-\dfrac{1}{\theta}\ln\dfrac{P_1}{P_2}$ 对 $\ln\dfrac{P_1}{P_2}$ 的导数是 $-\dfrac{1}{\theta}$。故</li>
 </ul>
 <p>$$\text{替代弹性} = -\frac{\partial\ln(C_1/C_2)}{\partial\ln(P_1/P_2)} = \frac{1}{\theta} \quad\blacksquare$$</p>
@@ -565,17 +563,15 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>$$k_{t+1} = \frac{1}{(1+n)(1+g)}\cdot\frac{1}{2+\rho}\cdot(1-\alpha)\,k_t^\alpha$$</p>
 <p><strong>(a) $n$ 上升：曲线整体下移。</strong> $n$ 只在分母。直觉分两步：给定 $k_t$，$t$ 期的产出、工资、储蓄都不变（储蓄份额 $\frac{1}{2+\rho}$ 与 $n$ 无关），所以 $t+1$ 期的<strong>资本总量</strong>不变；但 $t$ 到 $t+1$ 期人口增长得更多，同样的资本要摊给更多工人 ⇒ 人均 $k_{t+1}$ 变小。</p>
 <p><strong>(b) $B$ 下降（$f(k)=Bk^\alpha$）：曲线整体下移。</strong> 方程变为 $k_{t+1}=\dfrac{(1-\alpha)Bk_t^\alpha}{(1+n)(1+g)(2+\rho)}$。直觉：给定 $k_t$，$B$ 下降使产出与工资同比例缩水；储蓄份额不依赖 $B$，故总储蓄同比例减少，$k_{t+1}$ 下降。</p>
-<p><strong>(c) $\alpha$ 上升：曲线发生"扭转"，方向取决于 $k_t$（三小步）。</strong></p>
+<p><strong>(c) $\alpha$ 上升：曲线发生"扭转"，方向取决于 $k_t$（两小步）。</strong></p>
 <ul>
-<li><strong>第 1 步</strong>（对 $\alpha$ 求导，注意两处含 $\alpha$）：用乘积法则，</li>
+<li><strong>第 1 步</strong>（对数求导一次到位）：对 (2.61) 两边取对数（乘积取对数变加法），把与 $\alpha$ 无关的因子并成"常数"：</li>
 </ul>
-<p>$$\frac{\partial k_{t+1}}{\partial\alpha} = \frac{1}{(1+n)(1+g)(2+\rho)}\left[\frac{d(1-\alpha)}{d\alpha}\cdot k_t^\alpha + (1-\alpha)\cdot\frac{d\,k_t^\alpha}{d\alpha}\right]$$</p>
+<p>$$\ln k_{t+1} = \ln(1-\alpha) + \alpha\ln k_t + \text{常数}$$</p>
+<p>两边对 $\alpha$ 求导（"对数的导数 = 自变量的导数 ÷ 自变量"：左边是 $\dfrac{1}{k_{t+1}}\cdot\dfrac{\partial k_{t+1}}{\partial\alpha}$；$\ln(1-\alpha)$ 的导数是 $-\dfrac{1}{1-\alpha}$；$\alpha\ln k_t$ 的导数是 $\ln k_t$）：</p>
+<p>$$\frac{1}{k_{t+1}}\cdot\frac{\partial k_{t+1}}{\partial\alpha} = \ln k_t - \frac{1}{1-\alpha}$$</p>
 <ul>
-<li><strong>第 2 步</strong>（算 $\frac{d\,k_t^\alpha}{d\alpha}$）：把 $k_t^\alpha$ 改写成 $e^{\alpha\ln k_t}$（指数对数恒等式），对 $\alpha$ 求导用链式法则：$e^{\alpha\ln k_t}\cdot\ln k_t = k_t^\alpha\ln k_t$。代入第 1 步并提取公因子 $k_t^\alpha$：</li>
-</ul>
-<p>$$\frac{\partial k_{t+1}}{\partial\alpha} = \frac{k_t^\alpha\big[(1-\alpha)\ln k_t - 1\big]}{(1+n)(1+g)(2+\rho)}$$</p>
-<ul>
-<li><strong>第 3 步</strong>（看符号）：分母与 $k_t^\alpha$ 都为正，符号由 $(1-\alpha)\ln k_t-1$ 决定：</li>
+<li><strong>第 2 步</strong>（看符号）：左边因子 $k_{t+1}&gt;0$，故导数的符号由 $\ln k_t-\dfrac{1}{1-\alpha}$ 决定：</li>
 <li>$\ln k_t&gt;\dfrac{1}{1-\alpha}$：导数为正，$\alpha$ 上升使 $k_{t+1}$ <strong>变大</strong>（曲线上移）；</li>
 <li>$\ln k_t&lt;\dfrac{1}{1-\alpha}$：导数为负，曲线下移；</li>
 <li>$\ln k_t=\dfrac{1}{1-\alpha}$：新旧曲线恰好在此相交。</li>
@@ -599,12 +595,12 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 </ul>
 <p>$$s_t = Aw_t - T - \frac{1+\rho}{2+\rho}\left[Aw_t-\frac{r_{t+1}-n}{1+r_{t+1}}T\right] = \frac{1}{2+\rho}Aw_t - Z_t\,T$$</p>
 <p>其中把 $T$ 的系数记作</p>
-<p>$$Z_t = 1-\frac{1+\rho}{2+\rho}\cdot\frac{r_{t+1}-n}{1+r_{t+1}} = \frac{(2+\rho)(1+r_{t+1})-(1+\rho)(r_{t+1}-n)}{(2+\rho)(1+r_{t+1})}$$</p>
+<p>$$Z_t = 1-\frac{1+\rho}{2+\rho}\cdot\frac{r_{t+1}-n}{1+r_{t+1}}$$</p>
 <ul>
-<li><strong>第 3 步</strong>（化简 $Z_t$ 的分子，判断符号）：展开分子 $(2+\rho)+(2+\rho)r_{t+1}-(1+\rho)r_{t+1}+(1+\rho)n$，合并 $r_{t+1}$ 项（$(2+\rho)-(1+\rho)=1$）：</li>
+<li><strong>第 3 步</strong>（判断 $Z_t$ 的符号，一步不等式）：$Z_t$ 是"1 减去两个因子的乘积"，而两个因子各自都小于 1——$\dfrac{1+\rho}{2+\rho}\in(0,1)$；$\dfrac{r_{t+1}-n}{1+r_{t+1}}&lt;1$，因为分子与分母相比只是 $-n&lt;1$（若 $r_{t+1}&lt;n$，第二因子干脆是负的，$Z_t$ 只会更大）。乘积小于 1，故</li>
 </ul>
-<p>$$Z_t = \frac{(1+r_{t+1})+(1+\rho)(1+n)}{(2+\rho)(1+r_{t+1})} &gt; 0$$</p>
-<p>（分子分母每项都为正。顺带验证一个特例：$r_{t+1}=n$ 时 $Z_t=1$，储蓄恰好减少 $T$。）</p>
+<p>$$Z_t &gt; 0$$</p>
+<p>（特例：$r_{t+1}=n$ 时第二因子为 0，$Z_t=1$，储蓄恰好减少 $T$。）</p>
 <ul>
 <li><strong>第 4 步</strong>（加总成资本方程）：$K_{t+1}=s_tL_t$，两边除以 $AL_{t+1}=(1+n)AL_t$（$g=0$），并代入 $w_t=(1-\alpha)k_t^\alpha$：</li>
 </ul>
