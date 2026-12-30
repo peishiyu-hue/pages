@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高级第四讲_跨国收入差距_精简版</title>
+<script>
+MathJax = {tex: {inlineMath: [['$','$']], displayMath: [['$$','$$']]}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+
+body { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+       max-width: 860px; margin: 2em auto; padding: 0 1.2em; line-height: 1.85; color: #222; }
+h1 { font-size: 1.5em; border-bottom: 2px solid #333; padding-bottom: .3em; }
+h2 { font-size: 1.25em; border-bottom: 1px solid #ccc; padding-bottom: .2em; margin-top: 1.8em; }
+h3 { font-size: 1.1em; margin-top: 1.5em; }
+blockquote { border-left: 4px solid #4a7ebb; margin: 1em 0; padding: .4em 1em;
+             background: #f4f8fc; color: #333; }
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #bbb; padding: .4em .7em; }
+th { background: #eef2f7; }
+img { max-width: 100%; display: block; margin: 1em auto; }
+code { background: #f2f2f2; padding: .1em .3em; border-radius: 3px; }
+hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
+h2[id] { scroll-margin-top: .6em; }
+div.doctoc { background: #f4f8fc; border: 1px solid #d5e0ee; border-radius: 8px;
+             padding: .7em 1em; margin: 1.2em 0; font-size: .95em; }
+div.doctoc ol { margin: .3em 0 0; padding-left: 1.6em; }
+div.doctoc li { margin: .15em 0; }
+div.doctoc a { color: #2c5f9e; text-decoration: none; }
+a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
+            background: rgba(44,62,80,.85); color: #fff; text-decoration: none;
+            padding: .5em .8em; border-radius: 2em; font-size: .9em;
+            box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+
+</style>
+</head>
+<body>
+<h1 id="top">高级宏观 · 第四讲（精简版）：跨国收入差距——考题导向版</h1>
+<blockquote>
+<p>本讲是完整版（同目录《高级第四讲_跨国收入差距.md》，v2）的<strong>考题导向精简版</strong>：按"考不考"倒推取舍，只保留外校考博题库中出现的主干考点。外校证据显示本章题目以<strong>论述</strong>为主，故本版保留四条主线——"实物资本能解释多少差距"的 C–D 判决计算（含 $X^{1/\alpha_K}$）、人力资本的角色、制度与社会基础结构、增长率的收敛框架；§4.5 前沿综述（地理—殖民争议、"十五分钟五篇论文"名单）、连续时间收敛公式 (4.26)、习题 4.10 及一切【了解即可】段落，本版一律不录，需要时回查完整版。
+对应教材：罗默《高级宏观经济学》第 5 版第 4 章 4.3—4.6（社会基础结构、证据、增长率的差异），外加第 1 章 1.6 节"中心判决"（本讲的问题设定）与 4.1—4.2 节结论（人力资本与核算分解，本讲的逻辑起点）。
+使用说明：本版假设读者只有基础微积分与代数水平。所有要考的推导都拆成编号小步、每步注明"这一步做了什么"；凡标【要求手推】的段落请合上书能自己推一遍——外校证据显示试题就是教材课后题难度，会做就能拿分。
+符号约定：$Y/L$ 为劳均产出；$K/Y$ 为资本—产出比；$\alpha_K$ 为产出对资本的弹性（C–D 下即 $\alpha$，竞争下≈资本收入份额）；$H$ 为劳动服务总量，$E$ 为人均受教育年限，$G(E)$ 为每工人人力资本；$A$ 为劳动效率（核算分解中以残差出现）；$SI$ 为<strong>社会基础结构</strong>（social infrastructure，考题中又译"社会基本结构"）；$k\equiv K/(AL)$；$\lambda$ 为收敛速度；$\dot X$ 为 $X$ 对时间的导数，$\Delta X_{t+1}\equiv X_{t+1}-X_t$。中文版术语：diversion＝"<strong>转移</strong>"（即寻租、rent-seeking）。</p>
+</blockquote>
+<hr id="sectoc" />
+<div class="doctoc"><b>本讲目录</b><ol><li><a href="#sec1">〇、本讲怎么考</a></li><li><a href="#sec2">一、中心问题：实物资本差异能解释多少收入差距（教材 1.6）</a></li><li><a href="#sec3">二、人力资本的角色（教材 4.1—4.2 结论）</a></li><li><a href="#sec4">三、制度：社会基础结构（教材 4.3—4.4）</a></li><li><a href="#sec5">四、增长率的差异与收敛（教材 4.6）</a></li><li><a href="#sec6">五、收束：前四章主线一句话（收官）</a></li><li><a href="#sec7">六、小结：必背清单</a></li><li><a href="#sec8">七、自测</a></li><li><a href="#sec9">八、自测详解</a></li><li><a href="#sec10">来源与说明</a></li></ol></div>
+<h2 id="sec1">〇、本讲怎么考</h2>
+<p>外校证据（《外校考博宏观题难度校准》汇总，样本 93 道与罗默前四章直接相关的考博题）：<strong>跨国收入差距占外校题约一成，几乎全是论述题</strong>——制度与增长、收敛判断、联系中国现实；难度为"正文概念 + 一句话框架"，不要求复杂推导。唯一计算型是南开 2021 标注的"罗默第四版习题 4.8 原题"（人力资本两部门模型，属 4.1—4.2 节，已归入第一讲）。罗默课后题中与考试最对口的是 4.10—4.12（回归判断与收敛回归）。</p>
+<table>
+<thead>
+<tr>
+<th>常考题型</th>
+<th>题例（出处）</th>
+<th>对应本讲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>社会基础结构的内容与作用（简答/论述）</td>
+<td>南开 2020（简答，15 分）</td>
+<td>§三，自测第 3 题</td>
+</tr>
+<tr>
+<td>收敛判断论述（穷国是否更快、条件收敛）</td>
+<td>南开 2010；南大 2017；北大 2014(3)</td>
+<td>§四，自测第 2 题</td>
+</tr>
+<tr>
+<td>人力资本与跨国差距（论述/模型化）</td>
+<td>人大 2007；北大 2015</td>
+<td>§二</td>
+</tr>
+<tr>
+<td>增长源泉与赶超（联系中国大论述）</td>
+<td>南开 2018(7)；南大 2023；南开 2015(8) 东西部差距</td>
+<td>§五</td>
+</tr>
+<tr>
+<td>回归与识别判断（OLS/IV/测量误差）</td>
+<td>罗默习题 4.10—4.12（教材题型）</td>
+<td>§三，自测第 1、2 题</td>
+</tr>
+<tr>
+<td>计算型（低频）</td>
+<td>南开 2021（罗默习题 4.8，属第一讲范围）</td>
+<td>不在本讲</td>
+</tr>
+</tbody>
+</table>
+<p>备考含义：把 §一 的判决计算与 §三 的制度框架练到能默写复述、自测 3 题限时做完，即覆盖本章主流考法。</p>
+<hr />
+<h2 id="sec2">一、中心问题：实物资本差异能解释多少收入差距（教材 1.6）</h2>
+<p><strong>本节要点</strong>：两条路算同一笔账——直接算"全靠资本解释需要多大的资本差距"（$X^{1/\alpha_K}$），间接算"这意味着多大的回报率差距"（Lucas）；两个答案都离谱，于是判决成立：资本解释不了，必须另找原因。这是全章的问题设定，也是论述题的标准开场。</p>
+<h3>1.1 直接算法：$X^{1/\alpha_K}$【要求手推，三步】</h3>
+<ul>
+<li><strong>第 1 步</strong>（设定）：两国劳均产出相差 $X$ 倍，要求<strong>全靠</strong>劳均资本差异解释。劳均产出对劳均资本的弹性是 $\alpha_K$（C–D 下 $y=Ak^{\alpha}$，弹性就是 $\alpha$）；</li>
+<li><strong>第 2 步</strong>（对数换算）：劳均产出的对数差是 $\ln X$；弹性的定义是"产出对数差 ÷ 资本对数差"，故劳均资本的对数差必须为 $\dfrac{\ln X}{\alpha_K}$；两边取指数（$e^{\ln X}=X$），劳均资本须相差</li>
+</ul>
+<p>$$e^{(\ln X)/\alpha_K}=X^{1/\alpha_K}\ \text{倍}$$</p>
+<ul>
+<li><strong>第 3 步</strong>（代数字）：今日主要工业国劳均产出约为 100 年前的 10 倍、也约为今日穷国的 10 倍（$X\approx 10$）。$\alpha_K=\dfrac{1}{3}$ ⟹ 需要劳均资本差 $10^{3}=1000$ 倍；即使 $\alpha_K=\dfrac{1}{2}$（远超资本收入数据），也要 $10^2=100$ 倍。</li>
+</ul>
+<p><strong>事实对不上</strong>：资本—产出比大致稳定，工业国劳均资本只约为百年前的 10 倍（不是 100 或 1000 倍）；跨国资本—产出比差 2—3 倍，劳均资本"只"差 20—30 倍。<strong>所需资本差距比实际大一个数量级以上。</strong></p>
+<h3>1.2 间接算法：Lucas 的回报率检验【要求手推，两步】</h3>
+<ul>
+<li><strong>第 1 步</strong>（C–D 直接求导）：$f(k)=k^{\alpha}$，边际产出 $f'(k)=\alpha k^{\alpha-1}$；用 $y=k^{\alpha}$ 把 $k$ 换成 $y$（$k=y^{1/\alpha}$，代入指数 $\alpha-1$ 得 $y^{(\alpha-1)/\alpha}$）：</li>
+</ul>
+<p>$$f'(k)=\alpha k^{\alpha-1}=\alpha\,y^{(\alpha-1)/\alpha} \tag{1.33}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（读出弹性）：$f'$ 对 $y$ 的弹性为 $-\dfrac{1-\alpha}{\alpha}$。$\alpha=\dfrac{1}{3}$ 时，劳均产出差 10 倍 ⟹ 资本边际产出差 $10^{(1-\alpha)/\alpha}=10^2=100$ 倍；资本回报率 $f'(k)-\delta$ 差得<strong>更多</strong>。</li>
+</ul>
+<p><strong>同样对不上事实</strong>：穷国回报率若高出几十倍，税收、征用风险、资本市场不完善都挡不住资本从富国涌向穷国——现实中没有这种洪流。<strong>判决（必背）：只要资本按其私人回报取酬，实物资本积累的差异就解释不了人均产出随时间和跨国界的巨大差异。</strong></p>
+<h3>1.3 判决之后：核算显示残差是大头（数字必背）</h3>
+<p>霍尔与琼斯把各国生产函数设为同一 C–D，把劳均产出差距分解为"资本密度 + 教育 + 残差"：</p>
+<p>$$\ln\frac{Y_i}{L_i}=\frac{\alpha}{1-\alpha}\ln\frac{K_i}{Y_i}+\ln\frac{H_i}{L_i}+\ln A_i \tag{4.15}$$</p>
+<p>（第一项用资本—产出比 $K/Y$ 而非 $K/L$，是为了把"$A$ 提高诱导资本积累"的那部分长期影响归还给 $A$ 自己——完整版第〇节有推导，本版只记形式。）样本中最富 5 国与最穷 5 国劳均产出差 <strong>31.7 倍</strong>（对数差 $3.5$）：资本密度项差 <strong>0.6</strong>（约 $1/6$）、教育项差 <strong>0.8</strong>（不到 $1/4$）、残差 $\ln A$ 差 <strong>2.1</strong>（约 $3/5$）。<strong>差距的大头在"既定投入下的产出"，不在要素积累本身——这正指向 §三 的制度解释。</strong></p>
+<hr />
+<h2 id="sec3">二、人力资本的角色（教材 4.1—4.2 结论）</h2>
+<p><strong>本节要点</strong>：给索洛模型加第二种资本——人力资本，动态学<strong>一字不改</strong>；定量上人力资本比实物资本重要（解释不到 $1/4$），但仍不是主角。</p>
+<p><strong>（1）模型一句话。</strong> C–D 生产 $Y=K^{\alpha}(AH)^{1-\alpha}$ (4.1)，$H$ 是劳动服务总量（原始劳动 + 人力资本）；每个工人的人力资本只取决于受教育年限：$H(t)=L(t)\,G(E)$ (4.4)，微观证据支持 $G(E)=e^{\phi E}$。定义 $k\equiv\dfrac{K}{A\,G(E)\,L}$，运动方程与索洛<strong>逐字相同</strong>：</p>
+<p>$$\dot k(t)=s\,k(t)^{\alpha}-(n+g+\delta)\,k(t) \tag{4.7}$$</p>
+<p>一切索洛结论平移（稳态、水平效应、黄金律、收敛速度）；教育 $E$ 使平衡增长路径上劳均产出按 $G(E)$ 的同比例上升——但对<strong>人均</strong>产出还有"上学的人不工作、劳动人口占比下降"的抵消效应，方向可正可负。</p>
+<p><strong>（2）定量角色。</strong> 教育项解释不到 $1/4$ 的差距（§1.3 的分解）；考虑教育<strong>质量</strong>（用美国移民工资比较各国工人）后人力资本的作用上调、残差相应缩小，但共识是<strong>残差仍为大头</strong>。</p>
+<p><strong>（3）答题三层。</strong> 被问"人力资本与跨国收入差距"：机制（教育提高 $G(E)$，运动方程不变）→ 定量（不到 $1/4$，修正方向上移）→ 边界（解释不了残差，必须继续找深层原因）。</p>
+<hr />
+<h2 id="sec4">三、制度：社会基础结构（教材 4.3—4.4）</h2>
+<p><strong>本节要点</strong>：残差背后的领军假说——<strong>制度决定"干正事"与"干歪事"的相对回报</strong>。考法以简答/论述为主（南开 2020 原题即出自本节），另加一组 OLS/IV 判断（习题 4.10—4.11 题型）。</p>
+<h3>3.1 定义与内容（必背）</h3>
+<p><strong>社会基础结构</strong>＝使各种经济活动的<strong>私人回报与社会回报相一致</strong>的制度与政策。两类活动的两种回报会脱节：</p>
+<ul>
+<li><strong>投资活动</strong>（储蓄、教育、研发）：税收、充公、犯罪、外部性使私人回报低于社会回报；</li>
+<li><strong>当期利益活动</strong>：分<strong>生产</strong>（做大总产出）与<strong>转移/寻租</strong>（只重新分配既定产出，社会回报为零）。寻租远不止犯罪与游说——价格歧视、员工准备绩效材料、消费者剪优惠券都含寻租成分；欠发达国家投入寻租的资源份额很可能高得多。</li>
+</ul>
+<p><strong>三组构成（答题清单，背全）</strong>：</p>
+<ol>
+<li><strong>政府财政政策特征</strong>：投资的税收待遇、劳动收入边际税率；高税率还诱发逃税与地下经济；</li>
+<li><strong>私人决策环境的决定因素</strong>：治安与内外战争、合同执行与司法可预期性、自由贸易与限制垄断带来的竞争；</li>
+<li><strong>政府自身的寻租程度</strong>：征收充公、索贿、按游说或利益输送派发好处。</li>
+</ol>
+<p><strong>劣质形态三例</strong>：斯大林式中央计划、"窃国者治"（kleptocracy，寡头/独裁者以自肥保权为纲）、近乎无政府状态。</p>
+<p><strong>作用机制一句话（论述题主线）</strong>：制度 → 私人回报结构（激励）→ 积累与配置（生产 vs 转移）→ 收入水平与增长速度。</p>
+<h3>3.2 证据 I：回归与两个偏误（判断题题型）</h3>
+<p>回归框架：</p>
+<p>$$\ln\frac{Y_i}{L_i}=a+b\,SI_i+e_i \tag{4.17}$$</p>
+<p>$e_i$ 是影响收入的其他一切力量。用 OLS 估它有<strong>两个麻烦</strong>：</p>
+<ul>
+<li><strong>遗漏变量偏误（方向通常向上）</strong>：$SI$ 与残差中的力量相关——例如崇尚勤俭重教的宗教既直接提高收入、又促使一国采纳好制度；恶劣气候既直接压低收入、又使一国建不起好制度。OLS 把别人的作用记在 $SI$ 头上；</li>
+<li><strong>测量误差（衰减偏误，方向向下）</strong>：$SI$ 的任何度量都不完美，经典测量误差把系数拉向零。</li>
+</ul>
+<p><strong>补救：工具变量（IV）</strong>。找与 $SI$ 相关、与残差不相关的变量，两阶段最小二乘：第一阶段把 $SI$ 对工具变量回归取拟合值 $\widehat{SI}$（只保留与残差无关的变异），第二阶段把收入对 $\widehat{SI}$ 回归。霍尔–琼斯用"<strong>政府反转移政策</strong>"指数 + 开放度指数度量 $SI$，以英语/欧洲语言人口比例、距赤道距离、地理决定的贸易开放度四个变量作工具。<strong>结果</strong>：$SI$ 影响大且高度显著、能解释收入差异的很大比例；IV 估计明显大于 OLS（良性解读：测量误差主导；棘手解读：工具变量本身与遗漏因素正相关、向上偏）。<strong>工具有效性存疑——这正是判断题的考点（自测第 1 题）。</strong></p>
+<h3>3.3 证据 II：自然实验（更有说服力，数字必背）</h3>
+<p><strong>分裂的国家</strong>：东西德、南北朝鲜、中国大陆与香港、台湾。这些地区在气候、自然资源、初始实物与人力资本、勤劳节俭的文化态度上原本高度相似，<strong>唯独制度天壤之别</strong>（一侧计划经济、一侧市场导向）——相当于历史替经济学家做的随机分组实验。结果一边倒：</p>
+<ul>
+<li>1980 年前后<strong>香港</strong>人均收入约为大陆的 <strong>15—20 倍</strong>，<strong>台湾</strong>约为 <strong>5—10 倍</strong>；</li>
+<li>1990 年两德统一时，<strong>西德</strong>人均收入约为东德的 <strong>2.5 倍</strong>；</li>
+<li>朝鲜无可靠数据，但证据显示<strong>南北差距更大</strong>。</li>
+</ul>
+<p><strong>方法论点睛</strong>：自然实验可理解为一种 IV——只用解释变量中一小段、但精心挑选的变异（资本主义一侧 $+1$、共产主义一侧 $-1$），比动用全部变异的大样本回归更可信。<strong>结论：社会基础结构对收入有巨大影响。</strong></p>
+<hr />
+<h2 id="sec5">四、增长率的差异与收敛（教材 4.6）</h2>
+<p><strong>本节要点</strong>：从收入<strong>水平</strong>转向<strong>增长率</strong>。一句话框架（必背）：<strong>增长率差异 = 各国相对自身平衡增长路径的位置差异（收敛项）+ 各国平衡增长路径本身的移动（基本面变化项）</strong>。考法是收敛方向的论述判断。</p>
+<p><strong>（1）收敛动态。</strong> 设各国差异只来自劳均实物资本，$\dfrac{Y_i}{L_i}=A\,f(k_i)$ (4.21)；索洛与拉姆塞模型中 $k$ 近似按</p>
+<p>$$\dot k_i(t)=\lambda\left[k_i^*-k_i(t)\right],\qquad \lambda&gt;0 \tag{4.22}$$</p>
+<p>回归自己的平衡增长路径值 $k_i^*$，$\lambda$ 为收敛速度。</p>
+<p><strong>（2）无条件收敛</strong>：各国 $k^*$ 相同 ⟹ <strong>越穷增长越快</strong>。对战后<strong>工业化国家</strong>群组成立——日、德因二战破坏，初始收入远低于美、加，随后几十年增长最快。</p>
+<p><strong>（3）条件收敛</strong>：各国 $k^*$ 因储蓄率、教育、制度而异 ⟹ <strong>控制长期路径的决定因素之后</strong>，越穷才越快；因基本面差而穷的国家<strong>没有</strong>自动追赶的趋势。</p>
+<p><strong>（4）基本面变化项。</strong> 允许 $k^*$ 移动，离散两期版的结果为</p>
+<p>$$\Delta k_{i\,t+1}+\Delta k_{i\,t+2}=\left[\lambda+\lambda(1-\lambda)\right]\left(k_{i\,t}^{*}-k_{i\,t}\right)+\lambda\,\Delta k_{i\,t+1}^{*} \tag{4.25}$$</p>
+<p><strong>读法：总增长 = 收敛项（取决于期初位置）+ 基本面变化项（$\lambda\,\Delta k^*$）</strong>；且 $k^*$ 的上移发生得越早，对区间总增长的贡献越大（推导四小步见完整版，考试低频，本版不录）。</p>
+<p><strong>（5）证据与含义（论述判断用）</strong>。诱人推断"穷国总能追赶"<strong>不成立</strong>：战后穷国平均并不比富国增长快——穷国并非位于路径下方（二战反而把富国推得更低），且基本面有改善也有恶化；几百年尺度上更是<strong>强发散</strong>（1800 年略微工业化的国家今天遥遥领先，因为它们大幅改善了基本面）。<strong>增长奇迹与灾难</strong>（西德：1946 年人均收入跌到美国的 $1/4$ → 随后 20 年年均增长超 <strong>7%</strong> → 1966 年重回 $3/4$；中国约 1980 年 vs"文化大革命"）大多源于<strong>社会基础结构的骤变</strong>，而非冲击本身。</p>
+<hr />
+<h2 id="sec6">五、收束：前四章主线一句话（收官）</h2>
+<p><strong>索洛给骨架（资本机制）→ RCK/戴蒙德给微观基础（储蓄内生）→ 内生增长给引擎（知识 $A$）→ 第 4 章给差异的制度解释。</strong> 资本与知识都回答不了"为什么有的国家穷"：资本差异太小（§一 的判决），知识有<strong>非竞争性</strong>——一国使用不妨碍他国同时使用，知识差距难成差距之源（技术的结论，第三讲）。核算把问题逼到残差，社会基础结构把残差逼到激励。<strong>穷国追赶的充分条件不是穷，而是基本面好、或基本面在改善。</strong></p>
+<hr />
+<h2 id="sec7">六、小结：必背清单</h2>
+<ol>
+<li>$X^{1/\alpha_K}$ 判决：$\alpha_K=\dfrac{1}{3}$、$X\approx10$ ⟹ 需 <strong>1000 倍</strong>资本差距；Lucas：隐含 <strong>100 倍</strong>资本边际产出差距——均与事实不符；</li>
+<li>Hall–Jones 数字：<strong>31.7 倍</strong>（对数差 3.5）＝资本密度 <strong>0.6</strong> ＋教育 <strong>0.8</strong> ＋残差 <strong>2.1</strong>；</li>
+<li>人力资本：运动方程与索洛逐字相同；解释不到 $1/4$，修正方向上移；</li>
+<li>社会基础结构：定义（私人回报对齐社会回报）、生产 vs 转移、<strong>三组构成</strong>、劣质三形态；机制链"制度→激励→积累与配置→收入"；</li>
+<li>证据：OLS 两个偏误（遗漏变量向上、测量误差向下）、IV 两阶段思想、分裂国家自然实验（香港 15—20 倍、两德 2.5 倍）；</li>
+<li>收敛：无条件（战后工业化国家）vs 条件（控制基本面后）；增长率差异＝位置项＋基本面变化项；穷国无自动追赶趋势；</li>
+<li>前四章主线一句（§五），论述题收尾用。</li>
+</ol>
+<hr />
+<h2 id="sec8">七、自测</h2>
+<p>第 1、2 题为罗默第 5 版课后原题，第 3 题为外校考博原题；限时完成后对 §八 详解。</p>
+<p><strong>第 1 题（罗默习题 4.11：关于跨国回归的三个判断）。</strong> 判断下列关于"收入对某种社会基础结构度量的跨国回归"的说法正误，并简要说明理由：
+(a) "若用 OLS 估计该回归，它就显示了社会基础结构对人均收入的影响。"
+(b) "若用<strong>不受社会基础结构影响</strong>的变量作工具变量、以 IV 估计该回归，它就显示了社会基础结构对人均收入的影响。"
+(c) "若用 OLS 估计且 $R^2$ 很高，就说明没有遗漏对人均收入有重要影响的因素，故系数估计很可能接近社会基础结构对人均收入的真实影响。"</p>
+<p><strong>第 2 题（罗默习题 4.12：收敛回归——本章唯一成体系的计算题）。</strong> 记 $y_i$ 为 $i$ 国对数劳均产出。
+(a) <strong>无条件收敛。</strong> 设各国平衡增长路径上的对数劳均收入同为常数 $y^*$，且 $y_i$ 按 $\dfrac{dy_i(t)}{dt}=-\lambda\left[y_i(t)-y^*\right]$ 演化。
+(i) 把 $y_i(t)$ 表示为 $y_i(0)$、$y^*$、$\lambda$、$t$ 的函数；
+(ii) 设 $y_i(t)$ 实际等于 (i) 的结果加上一个均值为零、与 $y_i(0)$ 不相关的随机扰动。考虑跨国增长回归 $y_i(t)-y_i(0)=\alpha+\beta\,y_i(0)+\varepsilon_i$。回归系数 $\beta$ 与收敛速度 $\lambda$ 是什么关系？如何由 $\beta$ 的估计值估计 $\lambda$？（提示：一元 OLS 中，解释变量的系数 = 解释变量与被解释变量的协方差 ÷ 解释变量的方差。）
+(iii) 若 (ii) 中 $\beta&lt;0$，是否必然有 $\mathrm{Var}\left(y_i(t)\right)&lt;\mathrm{Var}\left(y_i(0)\right)$？若 $\beta&gt;0$ 呢？说明理由。
+(b) <strong>条件收敛。</strong> 设 $y_i^*=a+bX_i$，且 $\dfrac{dy_i(t)}{dt}=-\lambda\left[y_i(t)-y_i^*\right]$。
+(i) 把 $y_i(t)$ 表示为 $y_i(0)$、$X_i$、$\lambda$、$t$ 的函数；
+(ii) 设 $y_i(0)=y_i^*+u_i$，$y_i(t)$ 等于 (i) 的结果加均值为零的扰动 $e_i$，且 $X_i$、$u_i$、$e_i$ 两两不相关。若仍做 (a)(ii) 的回归并用那里的公式反推 $\lambda$，会得到正确估计、高估还是低估？（只问方向。）
+(iii) 若改做回归 $y_i(t)-y_i(0)=\alpha+\beta\,y_i(0)+\gamma X_i+\varepsilon_i$，如何由 $\beta$、$\gamma$ 的估计值估计 $b$？</p>
+<p><strong>第 3 题（南开大学 2020 年博士研究生入学考试，宏观经济学简答题，15 分；外校考博原题）。</strong> "为了解释世界各国在收入上存在的巨大差异，而且这种差异还长期存在，一个思路就是从社会基本结构（Social Infrastructure）入手。请你简述社会基本结构的主要内容和作用。"</p>
+<hr />
+<h2 id="sec9">八、自测详解</h2>
+<h3>第 1 题详解（习题 4.11）</h3>
+<p><strong>(a) 错误。</strong> OLS 无偏要求解释变量 $SI$ 与残差 $e$ 不相关；而社会基础结构很可能与影响收入的其他力量（文化、地理）相关——崇尚勤俭的宗教既直接提高收入又促进好制度，恶劣气候既直接压低收入又妨碍制度建设。相关 ⟹ 系数把遗漏因素的作用也背上，估计有偏（方向通常向上），不能等同于"社会基础结构对人均收入的影响"。</p>
+<p><strong>(b) 错误。</strong> 工具变量的有效条件是<strong>与残差不相关</strong>（同时与 $SI$ 相关）。"工具变量不受社会基础结构影响"只保证因果链条一个方向干净，<strong>不能保证它与残差中其他力量不相关</strong>——例如距赤道距离不受任何一国制度影响，但它经由气候直接进入 $e$。条件一旦被违反，IV 估计同样有偏。</p>
+<p><strong>(c) 错误。</strong> $R^2$ 只度量<strong>拟合优度</strong>（变量间的相关程度），不回答模型是否反映了真实因果结构。$R^2$ 再高，只要 $SI$ 与遗漏因素相关（遗漏变量偏误、测量误差），系数就可以系统偏离真值。<strong>拟合好 ≠ 识别对。</strong></p>
+<p><strong>三问一条线</strong>：估计方法与拟合优度都不能替代对"解释变量与残差是否相关"这一识别条件的论证。</p>
+<h3>第 2 题详解（习题 4.12：收敛回归）</h3>
+<p><strong>(a)(i) 求解收敛路径（三小步）。【要求手推】</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（改写成"差距"的方程）：$y^*$ 是常数，故 $y_i(t)-y^*$ 对时间的导数与 $y_i(t)$ 相同：</li>
+</ul>
+<p>$$\frac{d\left[y_i(t)-y^*\right]}{dt}=-\lambda\left[y_i(t)-y^*\right]$$</p>
+<ul>
+<li><strong>第 2 步</strong>（识别方程类型）："变化率 = 常数 × 自身"的一阶线性方程，解为指数函数——差距以速率 $-\lambda$ 指数衰减：</li>
+</ul>
+<p>$$y_i(t)-y^*=e^{-\lambda t}\left[y_i(0)-y^*\right]$$</p>
+<ul>
+<li><strong>第 3 步</strong>（解出 $y_i(t)$，合并 $y^*$ 项）：</li>
+</ul>
+<p>$$y_i(t)=\left(1-e^{-\lambda t}\right)y^*+e^{-\lambda t}\,y_i(0)$$</p>
+<p><strong>读法</strong>：任意时点收入 = 长期路径与起点的加权平均，起点权重 $e^{-\lambda t}$ 随时间指数衰减。</p>
+<p><strong>(a)(ii) $\beta$ 与 $\lambda$ 的关系（四小步）。【要求手推】</strong> 在上式加扰动 $u_i(t)$：$y_i(t)=\left(1-e^{-\lambda t}\right)y^*+e^{-\lambda t}y_i(0)+u_i(t)$。</p>
+<ul>
+<li><strong>第 1 步</strong>（用提示写 $\beta$）：回归 $y_i(t)-y_i(0)=\alpha+\beta y_i(0)+\varepsilon_i$ 中，$\beta=\dfrac{\mathrm{cov}\left(y_i(t)-y_i(0),\,y_i(0)\right)}{\mathrm{var}\left(y_i(0)\right)}$；</li>
+<li><strong>第 2 步</strong>（用协方差性质 $\mathrm{cov}(X-Y,Y)=\mathrm{cov}(X,Y)-\mathrm{var}(Y)$）：$\beta=\dfrac{\mathrm{cov}\left(y_i(t),y_i(0)\right)}{\mathrm{var}\left(y_i(0)\right)}-1$；</li>
+<li><strong>第 3 步</strong>（算分子）：常数 $y^*$ 与任何变量协方差为 0，题设 $u_i(t)$ 与 $y_i(0)$ 不相关，故 $\mathrm{cov}\left(y_i(t),y_i(0)\right)=e^{-\lambda t}\,\mathrm{var}\left(y_i(0)\right)$；</li>
+<li><strong>第 4 步</strong>（合并、反解 $\lambda$）：</li>
+</ul>
+<p>$$\beta=e^{-\lambda t}-1\quad\Longrightarrow\quad e^{-\lambda t}=1+\beta\quad\Longrightarrow\quad \lambda=-\frac{\ln(1+\beta)}{t}$$</p>
+<p><strong>读法</strong>：估计出 $\beta$ 即可还原收敛速度；$\beta&lt;0$（穷国追赶）对应 $\lambda&gt;0$，$\beta=0$ 对应不收敛。这是"收敛回归"文献估计收敛速度的标准做法。</p>
+<p><strong>(a)(iii) 方差是否缩小（两小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（写 $y_i(t)$ 的方差）：常数不影响方差、扰动与 $y_i(0)$ 不相关，故</li>
+</ul>
+<p>$$\mathrm{var}\left(y_i(t)\right)=e^{-2\lambda t}\,\mathrm{var}\left(y_i(0)\right)+\mathrm{var}\left(u_i(t)\right)$$</p>
+<ul>
+<li><strong>第 2 步</strong>（分两种情形）：$\beta&lt;0$（$\lambda&gt;0$）：收敛效应 $e^{-2\lambda t}&lt;1$ 把方差往下压，但新冲击 $\mathrm{var}(u_i(t))$ 往上抬，谁大不知道——<strong>不必然</strong>缩小（平均追赶 ≠ 离散度必降）；$\beta&gt;0$（$\lambda&lt;0$）：$e^{-2\lambda t}&gt;1$，发散效应与冲击同向，方差<strong>必然</strong>上升。</li>
+</ul>
+<p><strong>(b)(i) 条件收敛下的路径（一步）。</strong> $y_i^*=a+bX_i$ 仍是常数，把 (a)(i) 中的 $y^*$ 换成 $y_i^*$：</p>
+<p>$$y_i(t)=\left(1-e^{-\lambda t}\right)(a+bX_i)+e^{-\lambda t}\,y_i(0)$$</p>
+<p><strong>(b)(ii) 用错公式会低估 $\lambda$（三步，只需判断方向）。【要求手推】</strong> 记 $s\equiv b^2\,\mathrm{var}(X_i)$、$r\equiv\mathrm{var}(u_i)$，两者均为正。</p>
+<ul>
+<li><strong>第 1 步</strong>（把 $1+\beta$ 写成 $s$、$r$ 的形式——沿用 (a)(ii) 的算法，$\mathrm{var}(y_i(0))=s+r$、$\mathrm{cov}(y_i(t),y_i(0))=s+e^{-\lambda t}r$，相减得）：</li>
+</ul>
+<p>$$1+\beta=\frac{s+e^{-\lambda t}\,r}{s+r}=\frac{s}{s+r}\cdot 1+\frac{r}{s+r}\cdot e^{-\lambda t}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（识别加权平均）：右端是 $1$ 与 $e^{-\lambda t}$ 的加权平均，权重都为正且合计为 1，故 $1+\beta$ 严格介于两者之间；$\lambda&gt;0$ 时 $e^{-\lambda t}&lt;1$，所以 $e^{-\lambda t}&lt;1+\beta&lt;1$；</li>
+<li><strong>第 3 步</strong>（取对数比大小）：由 $1+\beta&gt;e^{-\lambda t}$ 得 $\ln(1+\beta)&gt;-\lambda t$，即 $\lambda&gt;-\dfrac{\ln(1+\beta)}{t}$。<strong>结论：沿用 (a)(ii) 的公式会低估收敛速度</strong>——穷国增长慢，可能不是因为收敛慢，而是它<strong>长期路径本来就低</strong>；把路径差异误当位置差异，"追赶"看起来就变弱了。</li>
+</ul>
+<p><strong>(b)(iii) 由 $\beta$、$\gamma$ 还原 $b$（两小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（把 (b)(i) 改写为增长的形式）：两边减 $y_i(0)$ 并加扰动，用 $y_i(0)=y_i^*+u_i$：</li>
+</ul>
+<p>$$y_i(t)-y_i(0)=\left(1-e^{-\lambda t}\right)\left[y_i^*-y_i(0)\right]+e_i=-Q\,u_i+e_i,\qquad Q\equiv 1-e^{-\lambda t}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（把 $u_i$ 用可观测变量表示并比对系数）：由 $y_i(0)=a+bX_i+u_i$ 解出 $u_i=-a+y_i(0)-bX_i$，代入得 $y_i(t)-y_i(0)=-Qa+Q\,y_i(0)-Qb\,X_i+e_i$；与回归式对比，$\beta$ 估计 $Q$、$\gamma$ 估计 $-Qb$，两式相除消去 $Q$：</li>
+</ul>
+<p>$$b=-\frac{\gamma}{\beta}$$</p>
+<p><strong>读法</strong>：条件收敛回归里，$X_i$ 系数与初始收入系数之比（取负）就是 $X$ 对<strong>平衡增长路径收入</strong>的影响。</p>
+<h3>第 3 题详解（南开 2020 原题：社会基本结构的主要内容与作用）</h3>
+<p><strong>参考答题框架（15 分简答，按"定义 → 内容 → 作用 → 证据"四层组织，对应本讲 §三）。</strong></p>
+<p><strong>（1）定义。</strong> 社会基本结构（social infrastructure）由霍尔与琼斯提出，指<strong>使各种活动的私人回报与社会回报相一致</strong>的制度与政策。两种回报会脱节的活动有两类：投资活动（储蓄、教育、研发，受税收、充公、犯罪、外部性侵蚀）；当期利益活动——分<strong>生产</strong>（做大总产出）与<strong>转移/寻租</strong>（仅重新分配，社会回报为零；价格歧视、绩效材料、优惠券等日常活动都含寻租成分）。</p>
+<p><strong>（2）主要内容（三组）。</strong> ① 政府财政政策特征：投资的税收待遇与劳动边际税率，高税率诱发逃税与地下经济；② 私人决策环境的决定因素：治安与内外战争、合同执行与司法可预期性、自由贸易与反垄断带来的竞争；③ 政府自身的寻租程度：充公、索贿、按游说派发利益。劣质形态：斯大林式中央计划、"窃国者治"（kleptocracy）、近乎无政府状态。</p>
+<p><strong>（3）作用机制。</strong> 社会基本结构 → 生产与转移的相对回报（激励结构）→ 实物资本、人力资本的积累与资源配置 → 劳均收入水平与增长速度。霍尔–琼斯核算（最富最穷 5 国劳均产出差 31.7 倍，残差解释约 $3/5$）表明差距主要不在要素积累本身，而在"既定投入下的产出"，制度正是残差背后最主要的候选解释。</p>
+<p><strong>（4）证据。</strong> 回归证据（Hall–Jones 以"政府反转移政策"指数与开放度度量 $SI$、以语言与地理变量作工具变量）显示制度影响大且显著；更有说服力的是<strong>分裂国家的自然实验</strong>（1990 年西德人均收入约为东德 2.5 倍；1980 年前后香港约为大陆 15—20 倍、台湾 5—10 倍）：初始条件高度相似、仅制度迥异，市场一侧全面胜出——社会基本结构对收入有巨大影响。</p>
+<hr />
+<h2 id="sec10">来源与说明</h2>
+<ul>
+<li><strong>本版性质</strong>：完整版（同目录《高级第四讲_跨国收入差距.md》，v2）的考题导向精简版。取舍依据：《外校考博宏观题难度校准》汇总报告（<code>work/1228外校复试难度校准/00_汇总与结论.md</code>，样本 93 道 A 类题）——跨国收入差距占外校题约一成、以论述为主，唯一计算型（南开 2021，罗默习题 4.8）属 4.1—4.2 节、已归第一讲。</li>
+<li><strong>相对完整版删除</strong>：§4.5"超越社会基础结构"全节（制度内部成分、制度决定因素、文化与地理直接作用、资本外部性、殖民主义实证应用、"十五分钟五篇论文"名单）；连续时间收敛公式 (4.26) 及其推导；(4.25) 的四小步推导（结论保留）；习题 4.10（与习题 4.11 同型的测量误差题）；自测第 3 题 (b)(ii) 的完整代数（只留加权平均三步）；一切【了解即可】段落与低频细节（Hsieh–Klenow 三分解、移民工资研究人名、Albouy 争议等）。</li>
+<li><strong>新增</strong>：§一"中心问题"（教材 1.6 节的 $X^{1/\alpha_K}$ 判决与 Lucas 回报率检验）——本章的问题设定，完整版置于第〇节一笔带过，本版按 Percy 要求展开为可手推的 C–D 计算。</li>
+<li><strong>公式编号</strong>：沿用教材编号（与完整版一致），被删推导的编号（如 (4.16)—(4.20)、(4.26)）在本版空缺，不影响阅读。</li>
+<li><strong>自测</strong>：保留 3 题——罗默习题 4.11（回归三判断，最高频概念题型）、罗默习题 4.12（收敛回归，本章唯一成体系计算题）、南开 2020 考博原题（社会基本结构论述，直接命中题型）；删除原第 2 题（习题 4.10，与第 1 题同型且更低频）。</li>
+</ul>
+<a class="backtop" href="#sectoc">↑ 目录</a>
+</body>
+</html>

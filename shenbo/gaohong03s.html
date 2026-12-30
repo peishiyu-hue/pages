@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高级第三讲_内生增长_精简版</title>
+<script>
+MathJax = {tex: {inlineMath: [['$','$']], displayMath: [['$$','$$']]}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+
+body { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+       max-width: 860px; margin: 2em auto; padding: 0 1.2em; line-height: 1.85; color: #222; }
+h1 { font-size: 1.5em; border-bottom: 2px solid #333; padding-bottom: .3em; }
+h2 { font-size: 1.25em; border-bottom: 1px solid #ccc; padding-bottom: .2em; margin-top: 1.8em; }
+h3 { font-size: 1.1em; margin-top: 1.5em; }
+blockquote { border-left: 4px solid #4a7ebb; margin: 1em 0; padding: .4em 1em;
+             background: #f4f8fc; color: #333; }
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #bbb; padding: .4em .7em; }
+th { background: #eef2f7; }
+img { max-width: 100%; display: block; margin: 1em auto; }
+code { background: #f2f2f2; padding: .1em .3em; border-radius: 3px; }
+hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
+h2[id] { scroll-margin-top: .6em; }
+div.doctoc { background: #f4f8fc; border: 1px solid #d5e0ee; border-radius: 8px;
+             padding: .7em 1em; margin: 1.2em 0; font-size: .95em; }
+div.doctoc ol { margin: .3em 0 0; padding-left: 1.6em; }
+div.doctoc li { margin: .15em 0; }
+div.doctoc a { color: #2c5f9e; text-decoration: none; }
+a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
+            background: rgba(44,62,80,.85); color: #fff; text-decoration: none;
+            padding: .5em .8em; border-radius: 2em; font-size: .9em;
+            box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+
+</style>
+</head>
+<body>
+<h1 id="top">高级宏观 · 第三讲（精简版）：内生增长——考题导向版</h1>
+<blockquote>
+<p>本讲是完整版（同目录《高级第三讲_内生增长.md》，v2）的<strong>考题导向精简版</strong>：按"考不考"倒推取舍，只保留央财复试与外校考博题库（北大/人大/浙大/南大/南开）中的主干考点；推导只走考试实际要求的 C–D 显式、对数求导与直接求导的最短路径——完整版中一般形式证法、前沿综述、经验细节、变体证明及一切【了解即可】段落，本版一律不录，需要时回查完整版。
+对应教材：罗默《高级宏观经济学》第 5 版第 3 章主干（3.1—3.5；3.6 琼斯检验、3.7 克莱默模型、3.8 盘点只留结论，见 §六）。
+使用说明：本版假设读者只有基础微积分与代数水平。所有要考的推导都拆成编号小步、每步注明"这一步做了什么"；凡标【要求手推】的段落请合上书能自己推一遍——外校证据显示最难样本（南开 2020）就是教材课后原题，会做就能拿分。
+符号约定：$Y$、$K$、$L$、$A$ 为产出、资本、劳动（人口）、知识存量；字母上加点表示对时间的导数；$g_X\equiv\dot X/X$ 为变量 $X$ 的增长率。$s$ 为储蓄率（外生），$n$ 为人口增长率，$a_L$、$a_K$ 为投入研发部门的劳动、资本比例；$B$ 为知识生产函数的转换参数（"研发效率"）；$\alpha$ 为产品生产中资本的产出弹性；$\beta$、$\gamma$ 为知识生产中资本、劳动的指数；$\theta$ 为知识生产中现有知识存量的指数（<strong>全章最关键的参数</strong>）。
+<strong>折旧提醒：本章教材正文假设资本无折旧（$\delta=0$），故 $\dot K=sY$；唯 §四的 $Y=AK$ 模型按考题常见设定把折旧写回来（$\dot K=sY-\delta K$）。</strong></p>
+</blockquote>
+<hr id="sectoc" />
+<div class="doctoc"><b>本讲目录</b><ol><li><a href="#sec1">〇、本讲怎么考</a></li><li><a href="#sec2">一、理论框架与假设（教材 3.1）</a></li><li><a href="#sec3">二、没有资本的模型（教材 3.2）</a></li><li><a href="#sec4">三、一般情形：把资本加回来（教材 3.3）</a></li><li><a href="#sec5">四、知识的性质、研发的外部性与干中学（教材 3.4）</a></li><li><a href="#sec6">五、罗默模型：研发的微观基础（教材 3.5）</a></li><li><a href="#sec7">六、本章在增长理论中的位置：三模型对照</a></li><li><a href="#sec8">七、小结：必背清单</a></li><li><a href="#sec9">八、自测</a></li><li><a href="#sec10">九、自测详解</a></li><li><a href="#sec11">来源与说明</a></li></ol></div>
+<h2 id="sec1">〇、本讲怎么考</h2>
+<p>外校证据（《外校考博宏观题难度校准》汇总，样本 93 道与罗默前四章直接相关的考博题）：<strong>内生增长约占外校考博宏观题一成半，是第四高频考点</strong>；三块题型——AK 模型性质、R&amp;D 两部门模型相图分析、"内生增长理论及政策主张"论述。难度上限 = 罗默课后习题中等偏上；最难样本是南开 2020 的 R&amp;D 相图计算（20 分），即罗默习题 3.4 原题（本版自测第 2 题）。</p>
+<table>
+<thead>
+<tr>
+<th>常考题型</th>
+<th>题例（出处）</th>
+<th>对应本讲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无资本 R&amp;D 模型：BGP、$g_A^*$、最优研发比例 $a_L^*$</td>
+<td>罗默习题 3.1（多校题库同源）；北大 2013(1)</td>
+<td>§二，自测第 1 题</td>
+</tr>
+<tr>
+<td>一般 R&amp;D 模型 $(g_A,g_K)$ 相图与比较静态</td>
+<td>南开 2020（$s$ 永久上升，20 分原题）；北大 2013(3)（$\theta$、$s_R$ 的影响）</td>
+<td>§三，自测第 2 题</td>
+</tr>
+<tr>
+<td>AK 模型的增长率与性质</td>
+<td>南大 2009（$Y=AK$ 增长率＋帕累托最优性）；南大 2012（证 $Y=K^\alpha H^{1-\alpha}$ 本质是 AK 型）；南大 2022（AK 有无转移动态）</td>
+<td>§四</td>
+</tr>
+<tr>
+<td>干中学 / 知识积累方程 $\dot A=\varphi Y$</td>
+<td>人大 802 2019（稳态增长率计算）</td>
+<td>§四</td>
+</tr>
+<tr>
+<td>罗默模型微观基础（垄断定价、自由进入、研发不足）</td>
+<td>南大 2011（罗默知识驱动模型＋中国意义）</td>
+<td>§五，自测第 3 题</td>
+</tr>
+<tr>
+<td>论述：内生增长理论及政策主张、三种外部性</td>
+<td>人大 2010（30 分）；南开 2018（新古典增长缺陷）</td>
+<td>§四、§五、§六</td>
+</tr>
+</tbody>
+</table>
+<p>备考含义：把 §二—§五 的推导练到能默写、自测 3 题限时做完，即覆盖内生增长的主流考法；"半内生 vs 完全内生"两大家族的分界与研发的三种外部性，是简答与论述的现成弹药。</p>
+<hr />
+<h2 id="sec2">一、理论框架与假设（教材 3.1）</h2>
+<p><strong>本节要点</strong>：在经济里单设一个"研发部门"，给它一个生产函数：投入一部分劳动和资本，产出"新知识"。整个模型就是四个方程。考试从不单独考假设，但每个推导都从它们出发。</p>
+<p><strong>（1）产品生产函数</strong>：</p>
+<p>$$Y(t) = \big[(1-a_K)K(t)\big]^\alpha\,\big[A(t)(1-a_L)L(t)\big]^{1-\alpha}, \qquad 0\le\alpha&lt;1 \tag{3.1}$$</p>
+<p>$a_K$、$a_L$ 是资本和劳动中<strong>投入研发部门的比例</strong>（3.1—3.3 节外生）；知识是<strong>非竞争品</strong>（一个厂商用它不妨碍别人同时用），所以两个部门都能使用<strong>全部</strong>知识存量 $A$——$A$ 前面不乘任何比例系数。除去两个 $(1-a)$ 项，这就是对资本和劳动规模报酬不变的标准 C–D。</p>
+<p><strong>（2）知识生产函数（本章的灵魂）</strong>：</p>
+<p>$$\dot A(t) = B\big[a_KK(t)\big]^\beta\,\big[a_LL(t)\big]^\gamma\, A(t)^\theta, \qquad B&gt;0,\ \beta\ge0,\ \gamma\ge0 \tag{3.2}$$</p>
+<p>$\dot A$ 是单位时间新生产的知识；$B&gt;0$ 衡量研发部门整体效率；$A(t)^\theta$ 是现有知识存量对研发效率的影响。<strong>$\theta$ 可正可负、没有限制</strong>：一方面"站在巨人肩膀上"（倾向 $\theta&gt;0$），另一方面"低垂的果实先被摘完"（倾向 $\theta&lt;0$）。产品生产规模报酬不变的依据是<strong>复制论</strong>（投入翻倍照原样做一遍，产出翻倍）；知识生产不能套这个逻辑——研发人员翻倍只会把<strong>同样的发现做两遍</strong>——所以对指数之和 $\beta+\gamma+\theta$ 不加任何限制。这正是后面一切"分情形讨论"的根源。</p>
+<p><strong>（3）资本积累与（4）人口增长</strong>：与索洛模型相同，储蓄率 $s$ 外生、无折旧，人口增长率 $n$ 外生且非负：</p>
+<p>$$\dot K(t) = sY(t),\quad 0&lt;s&lt;1 \qquad\qquad \dot L(t) = nL(t),\quad n\ge0 \tag{3.3,3.4}$$</p>
+<p>初始值 $A(0)$、$K(0)$、$L(0)$ 给定且严格为正。模型描述完毕。（定位注脚：若 $\beta=\gamma=a_K=a_L=0$ 且 $\theta=1$，(3.2) 变成 $\dot A=BA$，全模型退化为索洛模型——本章模型是"索洛模型的广义化"。）<strong>分析策略</strong>：先令 $\alpha=\beta=0$ 把资本拿掉（§二），抓住核心思想；再把资本加回来（§三）。</p>
+<hr />
+<h2 id="sec3">二、没有资本的模型（教材 3.2）</h2>
+<p><strong>本节要点</strong>：拿掉资本后，人均产出与 $A$ 成比例，一切问题归结为"$A$ 的增长率怎么变"。结论按 $\theta$ 与 1 的大小分三种情形：$\theta&lt;1$ 时收敛到平衡增长路径，长期增长率为 $\dfrac{\gamma n}{1-\theta}$——<strong>增长由人口增长驱动</strong>（半内生增长）；$\theta&gt;1$ 时增长率不断上升、走向爆炸；$\theta=1$ 且 $n=0$ 时增长率为常数、$a_L$ 能永久提高增长率（完全内生增长，线性增长模型）。</p>
+<h3>2.1 知识积累的动力学【要求手推】</h3>
+<p><strong>（1）简化后的两个方程。</strong> 令 $\alpha=\beta=0$，(3.1)(3.2) 变为：</p>
+<p>$$Y(t) = A(t)(1-a_L)L(t) \qquad\qquad \dot A(t) = B\big[a_LL(t)\big]^\gamma A(t)^\theta \tag{3.5,3.6}$$</p>
+<p>(3.5) 表明：<strong>工人平均产出</strong> $Y/L=(1-a_L)A$ <strong>与 $A$ 成比例</strong>，人均产出增长率 = $A$ 的增长率。盯住 $A$ 就够了。</p>
+<p><strong>（2）求 $A$ 的增长率 $g_A$（四步）。</strong> 定义 $g_A(t)\equiv\dot A(t)/A(t)$。</p>
+<ul>
+<li><strong>第 1 步</strong>（(3.6) 两边同除以 $A(t)$；同底数幂相除指数相减，$A^\theta/A=A^{\theta-1}$）：</li>
+</ul>
+<p>$$g_A(t) \equiv \frac{\dot A(t)}{A(t)} = B\,a_L^\gamma\, L(t)^\gamma\, A(t)^{\theta-1} \tag{3.7}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（两边取对数，把乘除乘方变加减乘）：$\ln g_A=\ln(Ba_L^\gamma)+\gamma\ln L(t)+(\theta-1)\ln A(t)$；</li>
+<li><strong>第 3 步</strong>（两边对 $t$ 求导，用"对数的导数 = 增长率"）：左边 $\dfrac{d\ln g_A}{dt}=\dfrac{\dot g_A}{g_A}$；右边常数项导数为 0，$\gamma\ln L$ 的导数是 $\gamma\dfrac{\dot L}{L}=\gamma n$（代入 (3.4)），$(\theta-1)\ln A$ 的导数是 $(\theta-1)g_A$。得到：</li>
+</ul>
+<p>$$\frac{\dot g_A(t)}{g_A(t)} = \gamma n + (\theta-1)g_A(t) \tag{3.8}$$</p>
+<ul>
+<li><strong>第 4 步</strong>（两边同乘 $g_A(t)$）：</li>
+</ul>
+<p>$$\dot g_A(t) = \gamma n\, g_A(t) + (\theta-1)\big[g_A(t)\big]^2 \tag{3.9}$$</p>
+<p><strong>(3.9) 是本节的工作母机</strong>：$\dot g_A$ 是 $g_A$ 的二次函数（过原点的抛物线），分析它的符号就能画相图。下面按 $\theta$ 分三种情形。</p>
+<h3>2.2 情形 1：$\theta&lt;1$ —— 收敛到平衡增长路径，增长由人口驱动</h3>
+<p><strong>（1）相图与 BGP。</strong> $\theta&lt;1$ 时 (3.9) 的二次项系数为负：$\dot g_A$ 是 $g_A$ 的<strong>开口向下的抛物线</strong>，过原点，与横轴的另一个交点满足 $\gamma n+(\theta-1)g_A^*=0$，即</p>
+<p>$$g_A^* = \frac{\gamma}{1-\theta}\,n \tag{3.10}$$</p>
+<p>$g_A&lt;g_A^*$ 时 $\dot g_A&gt;0$（箭头向右）；$g_A&gt;g_A^*$ 时 $\dot g_A&lt;0$（箭头向左）。<strong>无论初始条件如何，$g_A$ 都收敛到 $g_A^*$</strong>；到达后 $A$ 与 $Y/L$ 都以常速率 $g_A^*$ 增长——经济处于<strong>平衡增长路径</strong>（BGP）。<strong>这是第一个内生增长模型</strong>：工人平均产出的长期增长率由模型内部的参数决定，不再外生。</p>
+<p><strong>（2）两个必背结论。</strong></p>
+<ul>
+<li><strong>结论一：长期增长率是人口增长率 $n$ 的增函数，$n=0$ 时增长为零。</strong> 干研发的是人，人越多发现越多；$\theta&lt;1$ 时知识自我繁殖能力不够强，没有不断增长的人口往研发里"添柴"，增长就会熄火——<strong>人口增长是长期增长所必需的</strong>。重新解读可避免与常识冲突：$A$ 应理解为<strong>全世界可用的知识</strong>——模型说的是世界范围的人口增长提高全世界的收入增长率。</li>
+<li><strong>结论二：研发人员比例 $a_L$ 不影响长期增长率【要求手推，三步】。</strong> 设经济本来在 BGP 上，$a_L$ 永久性上升：</li>
+<li><strong>第 1 步</strong>（看 $a_L$ 进不进 (3.9)）：不进——抛物线不动，$g_A^*$ 不动；</li>
+<li><strong>第 2 步</strong>（看 $a_L$ 进不进 (3.7)）：进——$a_L$ 上升使 $g_A$ <strong>立刻向上跳</strong>到 $g_A^*$ 上方；</li>
+<li><strong>第 3 步</strong>（看动力学）：$g_A&gt;g_A^*$ 的区间里 $\dot g_A&lt;0$，$g_A$ 逐渐回落到 $g_A^*$。</li>
+</ul>
+<p>净效果：<strong>$a_L$ 上升对 $A$ 的路径只有水平效应、没有增长效应</strong>（$\ln A$ 先变陡、再回到原斜率，永久抬高水平）。直觉：$\theta&lt;1$ 意味着新增知识对生产新知识的贡献不足以自我维持，暂时的加速注定耗尽。<strong>与索洛模型中储蓄率上升只有水平效应完全同构。</strong> 这类模型叫<strong>半内生增长</strong>（semi-endogenous growth）：长期增长是内生的，但只取决于 $n$ 与知识生产函数参数 $\gamma$、$\theta$——政策能影响的变量（$a_L$、$s$）一概碰不到它，所以增长只是"半"内生。</p>
+<h3>2.3 情形 2、3：$\theta&gt;1$ 爆炸；$\theta=1$ 线性增长模型</h3>
+<p><strong>$\theta&gt;1$</strong> 时 (3.9) 的二次项系数为正：$\dot g_A$ 对所有 $g_A&gt;0$ 都为正且是 $g_A$ 的增函数——经济<strong>不再收敛</strong>，走上增长率不断上升的路径（知识"自己滚大自己"的加速轨道）。<strong>$\theta=1$</strong> 时 (3.7)(3.9) 简化为：</p>
+<p>$$g_A(t) = B\,a_L^\gamma\,L(t)^\gamma \qquad\qquad \dot g_A(t) = \gamma n\, g_A(t) \tag{3.11,3.12}$$</p>
+<p><strong>若 $n&gt;0$</strong>，$g_A$ 随时间增长，动态与 $\theta&gt;1$ 类似；<strong>若 $n=0$</strong>，$g_A$ 恒为常数 $Ba_L^\gamma L^\gamma$——<strong>没有调整过程，经济从任何起点立即进入稳定增长</strong>，知识、产出、工人平均产出都以该速率增长。关键差别：<strong>此时 $a_L$ 影响长期增长率</strong>——这个经济里没有资本、产出全部用于消费，$a_L$ 是资源中用于生产"对未来有用的知识"的比例，<strong>相当于这个经济的"储蓄率"</strong>；"$\theta=1$、$n=0$"因而是<strong>储蓄率影响长期增长</strong>的第一个例子。这类模型叫<strong>线性增长模型</strong>，也叫 <strong>$Y=AK$ 模型</strong>（来历见 §四干中学）。</p>
+<p><strong>统一的理解</strong>：$\theta$ 与 1 的关系 = 内生要素（知识）的规模报酬——$\theta=1$ 时新知识恰好与存量成比例、知识能"自己滚大自己"；$\theta&lt;1$ 报酬递减故收敛，$\theta&gt;1$ 报酬递增故爆炸。</p>
+<hr />
+<h2 id="sec4">三、一般情形：把资本加回来（教材 3.3）</h2>
+<p><strong>本节要点</strong>：现在模型由全部四个方程 (3.1)—(3.4) 描述，有 $A$、$K$ 两个内生状态变量。办法与 §二平行：盯住两个<strong>增长率</strong> $g_A$、$g_K$ 的动态。结论是 §二的推广——$\theta$ 与 1 的比较换成 <strong>$\theta+\beta$ 与 1</strong> 的比较：$\beta+\theta&lt;1$ 时收敛到 BGP，长期增长率为 $\dfrac{(\beta+\gamma)n}{1-\theta-\beta}$，$s$、$a_L$、$a_K$ 都只有水平效应（半内生）；$\beta+\theta=1$ 且 $n=0$ 时收敛到唯一 BGP，储蓄率能永久提高增长率（完全内生）。</p>
+<h3>3.1 两个增长率的动态方程【要求手推】</h3>
+<p><strong>（1）资本增长率 $g_K$ 的方程（三步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（把生产函数 (3.1) 代入资本积累式 (3.3)，提出常数因子）：</li>
+</ul>
+<p>$$\dot K(t) = s(1-a_K)^\alpha(1-a_L)^{1-\alpha}\,K(t)^\alpha A(t)^{1-\alpha}L(t)^{1-\alpha} \tag{3.13}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（两边同除以 $K(t)$，常数打包为 $c_K\equiv s(1-a_K)^\alpha(1-a_L)^{1-\alpha}$；用 $K^\alpha/K=1/K^{1-\alpha}$）：</li>
+</ul>
+<p>$$g_K(t)\equiv\frac{\dot K(t)}{K(t)} = c_K\left[\frac{A(t)L(t)}{K(t)}\right]^{1-\alpha} \tag{3.14}$$</p>
+<ul>
+<li><strong>第 3 步</strong>（取对数再对 $t$ 求导）：$\ln g_K=\ln c_K+(1-\alpha)(\ln A+\ln L-\ln K)$，求导并代入 $\dot L/L=n$：</li>
+</ul>
+<p>$$\frac{\dot g_K(t)}{g_K(t)} = (1-\alpha)\big[g_A(t) + n - g_K(t)\big] \tag{3.15}$$</p>
+<p><strong>读法</strong>：$g_K$ 恒正，故 $g_A+n-g_K$ 为正时 $g_K$ 上升、为负时下降。<strong>$\dot g_K=0$ 线就是 $g_K=g_A+n$：截距 $n$、斜率 1 的直线</strong>；线上方 $g_K$ 下降，线下方 $g_K$ 上升。</p>
+<p><strong>（2）知识增长率 $g_A$ 的方程（两步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（(3.2) 两边同除以 $A(t)$，常数打包为 $c_A\equiv Ba_K^\beta a_L^\gamma$）：</li>
+</ul>
+<p>$$g_A(t) = c_A\,K(t)^\beta L(t)^\gamma A(t)^{\theta-1} \tag{3.16}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（取对数再对 $t$ 求导）：</li>
+</ul>
+<p>$$\frac{\dot g_A(t)}{g_A(t)} = \beta g_K(t) + \gamma n + (\theta-1)g_A(t) \tag{3.17}$$</p>
+<p>除多了 $\beta g_K$ 一项外，与简化模型的 (3.8) 完全相同。<strong>$\dot g_A=0$ 线</strong>：解出 $g_K=\dfrac{1-\theta}{\beta}g_A-\dfrac{\gamma n}{\beta}$——<strong>斜率 $(1-\theta)/\beta$、截距 $-\gamma n/\beta$</strong> 的直线（设 $\theta&lt;1$，斜率为正）；线上方 $g_A$ 上升，线下方下降。</p>
+<p><strong>（3）为什么判定条件从 $\theta$ 变成 $\theta+\beta$。</strong> 产品生产 (3.1) 对两种内生要素 $K$、$A$ 规模报酬不变，故经济的报酬状况取决于 $K$、$A$ 在<strong>知识生产函数</strong> (3.2) 中的规模报酬：$K$、$A$ 都扩大 $X$ 倍，$\dot A$ 扩大 $X^{\beta+\theta}$ 倍——决定性因素是 <strong>$\beta+\theta$ 与 1</strong> 的相对大小。</p>
+<h3>3.2 情形 1：$\beta+\theta&lt;1$ —— 半内生增长的一般版【要求手推】</h3>
+<p><strong>（1）相图与收敛。</strong> $\beta+\theta&lt;1$ ⟹ $(1-\theta)/\beta&gt;1$：$\dot g_A=0$ 线比 $\dot g_K=0$ 线<strong>更陡</strong>，两条线有唯一交点 $E$。从平面上任何起点出发按箭头方向推演，$g_A$ 与 $g_K$ 都收敛到 $E$。</p>
+<p><strong>（2）求 BGP 上的增长率（三步）。</strong> $E$ 点处同时满足两个"零变化"条件：</p>
+<p>$$g_A^* + n - g_K^* = 0 \qquad\qquad \beta g_K^* + \gamma n + (\theta-1)g_A^* = 0 \tag{3.18,3.19}$$</p>
+<ul>
+<li><strong>第 1 步</strong>（由 (3.18) 解出 $g_K^*=g_A^*+n$，代入 (3.19) 并合并同类项）：</li>
+</ul>
+<p>$$(\beta+\theta-1)g_A^* + (\beta+\gamma)n = 0 \tag{3.20}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（解出 $g_A^*$，注意 $\beta+\theta-1&lt;0$，移项变号）：</li>
+</ul>
+<p>$$g_A^* = \frac{\beta+\gamma}{1-(\theta+\beta)}\,n \tag{3.21}$$</p>
+<ul>
+<li><strong>第 3 步</strong>（算人均产出增长率）：对 (3.1) 取对数求导得 $g_Y=\alpha g_K+(1-\alpha)(g_A+n)$（C–D 的增长率分解：各投入增长率按其弹性加权）；BGP 上 $g_A+n=g_K^*$，代入得 $g_Y=g_K^*$。故<strong>人均产出增长率</strong> $=g_Y-n=g_A^*$。</li>
+</ul>
+<p><strong>（3）结论（必背）。</strong> 与 §二 $\theta&lt;1$ 完全平行：长期增长率内生，是 $n$ 的增函数，$n=0$ 时为零；<strong>$a_L$、$a_K$、$s$ 都不影响长期增长</strong>——它们不进 (3.18)(3.19) 两条线，只通过 $c_K$、$c_A$ 影响增长率的<strong>瞬时值</strong>，造成暂时偏离后再收敛回去（$s$ 上升的完整相图分析 = 南开 2020 原题，见自测第 2 题）。这类模型统称<strong>半内生增长模型</strong>：政策只能改变水平、不能改变增长率。</p>
+<h3>3.3 情形 2：$\beta+\theta=1$ 且 $n=0$ —— 完全内生增长</h3>
+<p>$n=0$ 时 $\dot g_K=0$ 线是 $g_K=g_A$；$\beta+\theta=1$ 时 $(1-\theta)/\beta=1$，$\dot g_A=0$ 线也是 $g_K=g_A$——<strong>两条线重合为 45° 线</strong>。无论起点在哪，动态都把 $(g_A,g_K)$ 推到 45° 线上，到达后两者恒定，经济处于 BGP。可以证明：给定参数，经济有<strong>唯一</strong>的 BGP；<strong>储蓄率 $s$ 与人口规模 $L$ 的上升会提高长期增长率</strong>（此时不存在报酬递减把增长拉回的力量）。这类模型（以及 $\theta\ge1$、$\beta+\theta\ge1$ 的各情形）统称<strong>完全内生增长模型</strong>。<strong>两大家族的分界（必背）：半内生——增长由人口驱动，政策只有水平效应；完全内生——政策有增长效应。</strong></p>
+<hr />
+<h2 id="sec5">四、知识的性质、研发的外部性与干中学（教材 3.4）</h2>
+<p><strong>本节要点</strong>：3.1—3.3 节把 $a_L$、$a_K$ 当外生，现在问"多少资源该投给研发由什么决定"。先看知识的特殊性质（非竞争、部分排他），再看研发的三种外部性（简答高频）与干中学（直接给出 $Y=AK$ 模型，计算高频）。</p>
+<h3>4.1 知识的两个维度（概念，简答用）</h3>
+<p><strong>（1）非竞争性（nonrival）</strong>：一个人使用某项知识，不妨碍别人同时使用。直接推论：<strong>知识的生产和配置不可能完全由竞争性市场决定</strong>——多供给一个使用者的边际成本是零，竞争性市场中的租金就是零，没人愿意为赚钱去创造知识。所以只有两条路：要么知识以高于边际成本的价格出售（需要市场势力），要么开发根本不靠市场力量（政府、慈善、名誉）。<strong>（2）排他性（excludability）各不相同</strong>：能否阻止他人使用，取决于知识自身的性质＋产权制度（专利法、版权法、可口可乐配方式的自然保密）；<strong>完全非排他的知识（如基础科学）必须靠市场之外的力量；可排他的知识可以授权收费、由利润驱动研发。</strong></p>
+<h3>4.2 驱动知识积累的四种力量与研发的三种外部性</h3>
+<p>四种力量（各一句话）：<strong>① 资助基础科研</strong>——正外部性 ⟹ 应当补贴；<strong>② 民间研发的利润动机</strong>——知识须有一定排他性，开发者拥有市场势力，均衡一般不是最优；<strong>③ 高才能者的职业选择</strong>（创新 vs 寻租，受市场规模、报酬递减程度、产权保护引导）；<strong>④ 干中学</strong>——知识积累是常规经济活动的副产品（见 4.3）。</p>
+<p><strong>研发的三种外部性（必须记住，简答高频）：</strong></p>
+<ul>
+<li><strong>消费者剩余效应（正）</strong>：创新者无法完全价格歧视，购买授权的企业得到一部分剩余；</li>
+<li><strong>偷生意效应（负）</strong>：新技术使现有技术吸引力下降，损害现有技术所有者的利益（business-stealing）；</li>
+<li><strong>研发效应（正）</strong>：新知识免费抬高后来研发者的生产率，而创新者的收益只来自其知识在产品生产中的使用，无法就此收费。 <strong>净效应方向不确定</strong>（可构造偷生意效应主导、研发投入过多的例子），但一般认为常态是总外部性为正——<strong>均衡研发水平过低、补贴研发能提高福利</strong>（§五罗默模型给出干净的定量版本）。</li>
+</ul>
+<h3>4.3 干中学与 $Y=AK$ 模型【要求手推】</h3>
+<p><strong>（1）设定。</strong> 干中学是技术进步的来源时，知识积累取决于常规经济活动的规模，不再有独立的研发部门。最简单的干中学是<strong>生产新资本时的学习</strong>：知识存量是资本存量的函数，模型只剩一个状态变量：</p>
+<p>$$Y(t) = K(t)^\alpha\big[A(t)L(t)\big]^{1-\alpha} \qquad\qquad A(t) = BK(t)^\phi,\quad B&gt;0,\ \phi&gt;0 \tag{3.22,3.23}$$</p>
+<p>再配上 $\dot K=sY$ 与 $\dot L=nL$，经济描述完毕。</p>
+<p><strong>（2）化为单变量动态（三步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（把 (3.23) 代入 (3.22)，注意 $A^{1-\alpha}=B^{1-\alpha}K^{\phi(1-\alpha)}$，合并 $K$ 的幂次）：</li>
+</ul>
+<p>$$Y(t) = K(t)^\alpha\, B^{1-\alpha}K(t)^{\phi(1-\alpha)}\,L(t)^{1-\alpha} \tag{3.24}$$</p>
+<ul>
+<li><strong>第 2 步</strong>（代入 $\dot K=sY$）：</li>
+</ul>
+<p>$$\dot K(t) = sB^{1-\alpha}\,K(t)^{\alpha+\phi(1-\alpha)}\,L(t)^{1-\alpha} \tag{3.25}$$</p>
+<ul>
+<li><strong>第 3 步</strong>（与 §二 (3.6) 对照）：结构完全相同——那里唯一的生产性投入是知识（指数 $\theta$），这里是资本（指数 $\alpha+\phi(1-\alpha)$）。<strong>§二的结论直接搬过来</strong>，判定条件中的 $\theta$ 换成 $\alpha+\phi(1-\alpha)$（它与 1 的比较等价于 $\phi$ 与 1 的比较：$\alpha+\phi(1-\alpha)-1=(\phi-1)(1-\alpha)$）：$\phi&lt;1$ 半内生；$\phi&gt;1$ 爆炸；$\phi=1$ 时 $n&gt;0$ 爆炸、$n=0$ 稳定增长。</li>
+</ul>
+<p><strong>（3）焦点情形 $\phi=1$、$n=0$：$Y=AK$ 模型。</strong> 此时 (3.24) 中 $K$ 的总指数恰好为 1，产出与资本成比例：</p>
+<p>$$Y(t) = bK(t), \qquad b\equiv B^{1-\alpha}L^{1-\alpha} \qquad\qquad \dot K(t) = sbK(t) \tag{3.26,3.27}$$</p>
+<p><strong>$K$ 以常速率 $sb$ 稳定增长；产出与 $K$ 成比例，也以 $sb$ 增长。</strong> 又一个"长期增长内生、且取决于储蓄率"的例子。</p>
+<p><strong>（4）含折旧的直接推导（考题常见设定，两步）。</strong> 把折旧写回来：$Y=AK$（$A$ 为常数）、$\dot K=sY-\delta K$。</p>
+<ul>
+<li><strong>第 1 步</strong>（积累方程两边同除以 $K$）：</li>
+</ul>
+<p>$$\frac{\dot K}{K} = s\,\frac{Y}{K} - \delta = sA - \delta$$</p>
+<ul>
+<li><strong>第 2 步</strong>（读结论）：$K$ 以常速率 $sA-\delta$ 增长；$Y=AK$ ⟹ $Y$ 与 $K$ 同速，<strong>长期增长率 $=sA-\delta$</strong>（有劳动增长时人均口径再减 $n$）。储蓄率 $s$ 与资本–产出比的倒数 $A$ 都进入长期增长率——<strong>这是 AK 模型最核心的考点</strong>（南大 2009 考过增长率表达式与帕累托最优性：储蓄决策不内化资本的知识外溢，均衡增长低于社会最优）。</li>
+</ul>
+<p><strong>（5）为什么这里储蓄率有增长效应（直觉，必背）。</strong> 资本不仅直接提高产出（(3.24) 的 $K^\alpha$ 项），还通过推动知识发展、提高所有资本的生产力（$K^{\phi(1-\alpha)}$ 项）——<strong>资本在总量上不再递减，"资本"这个概念被知识外溢拓宽了</strong>。这类生产函数习惯用 $A$ 作系数符号，故称 <strong>$Y=AK$ 模型</strong>。</p>
+<hr />
+<h2 id="sec6">五、罗默模型：研发的微观基础（教材 3.5）</h2>
+<p><strong>本节要点</strong>：罗默（P. Romer 1990）模型第一次让研发由<strong>追求利润的私人部门</strong>内生决定：每种新思想对应一种专门投入品；投入品之间不完全替代，发明者能垄断定价、赚取利润——利润就是研发的胡萝卜；研发多少由"发明的成本 = 未来利润的现值"这个自由进入条件钉死。结论分两层：长期增长由 $\rho$、$\phi$、$B$、$\bar L$ 四个深层参数决定；均衡研发<strong>总是少于</strong>社会最优，增长总是无效率地偏低。</p>
+<h3>5.1 思想、投入品与 Ethier 生产函数</h3>
+<p><strong>（1）设定。</strong> 当前可用的思想是区间 $[0,A]$，每种思想对应一种专门投入品；已发现的思想可以用 <strong>1 单位劳动换 1 单位投入品</strong>的技术生产。投入品结合成最终产品：</p>
+<p>$$Y = \left[\int_{i=0}^{A} L(i)^\phi\,di\right]^{1/\phi}, \qquad 0&lt;\phi&lt;1 \tag{3.28}$$</p>
+<p>（$\phi&lt;1$ 使各种投入品<strong>不完全替代</strong>。）</p>
+<p><strong>（2）对称情形下的产出【要求手推，两步】。</strong> 令 $L_Y$ 为生产投入品的工人总数，设每种投入品使用相同数量的劳动，$L(i)=L_Y/A$。</p>
+<ul>
+<li><strong>第 1 步</strong>（代入 (3.28)）：被积函数变成常数 $\big(L_Y/A\big)^\phi$，积分 = 常数 × 区间长度 $=A\cdot\big(L_Y/A\big)^\phi=A^{1-\phi}L_Y^{\phi}$；</li>
+<li><strong>第 2 步</strong>（取 $1/\phi$ 次幂）：$\big(A^{1-\phi}L_Y^\phi\big)^{1/\phi}=A^{(1-\phi)/\phi}L_Y$，即</li>
+</ul>
+<p>$$Y = A^{(1-\phi)/\phi}\,L_Y \tag{3.29}$$</p>
+<p><strong>两个关键含义</strong>：给定 $A$，产出与 $L_Y$ 成比例；给定 $L_Y$，产出随 $A$ 递增——<strong>新思想创造价值</strong>，发明者有东西可卖。</p>
+<p><strong>（3）市场结构与需求弹性。</strong> 每种思想的专有使用权由一个垄断者（专利持有人）持有：在竞争性劳动市场雇工人、生产投入品、以固定单价卖给完全竞争的最终产品厂商。最终产品厂商成本最小化给出投入品 $i$ 的需求曲线</p>
+<p>$$L(i) = \left(\frac{\lambda}{p(i)}\right)^{1/(1-\phi)} \tag{3.32}$$</p>
+<p>其中 $p(i)$ 是垄断定价，$\lambda$ 是拉格朗日乘子（边际成本）。<strong>读法</strong>：垄断者面临向右下方倾斜的需求曲线，需求弹性恒为 $\dfrac{1}{1-\phi}$；$\phi$ 越接近 1，投入品间替代性越强、需求弹性越大。</p>
+<h3>5.2 模型的其余假设</h3>
+<ul>
+<li><strong>人口</strong>：固定为 $\bar L&gt;0$（对应 §二 $n=0$ 的设定）。工人生产投入品或搞研发，$L_A(t)+L_Y(t)=\bar L$；</li>
+<li><strong>新思想的生产函数</strong>：对研发人数线性、与知识存量成比例——</li>
+</ul>
+<p>$$\dot A(t) = BL_A(t)A(t), \qquad B&gt;0 \tag{3.34}$$</p>
+<p>（即"$\theta=1$ 版"的知识生产函数。）若研发人数占比不变，$A$ 以常速率增长——模型在总量上是<strong>线性增长模型</strong>：<strong>没有转移动态，受冲击后经济立即跳到新 BGP</strong>；
+- <strong>家庭</strong>：无限期，对数瞬时效用，贴现率 $\rho$：$U=\int_0^\infty e^{-\rho t}\ln C(t)\,dt$；预算约束同 RCK；产出唯一用途是消费，$C(t)\bar L=Y(t)$（(3.38)）；
+- <strong>研发的微观基础</strong>：创造新思想<strong>自由进入</strong>——任何人都可按现行工资雇用 $\dfrac{1}{BA(t)}$ 单位劳动生产一种新思想（发明成本 $=w(t)/[BA(t)]$）；发明者拥有<strong>永久专利权</strong>；自由进入条件：<strong>出售投入品的利润现值 = 发明成本</strong>。</p>
+<h3>5.3 求解：垄断定价 → 利润 → 利率 → 自由进入定 $L_A$【要求手推】</h3>
+<p>策略：直接找 $L_A$、$L_Y$ 恒定的均衡——给定不变的 $L_A$，算"发明利润的现值"与"发明成本"，两者相等钉住 $L_A$。<strong>第 1 步（专利持有人的垄断定价：需求代入利润函数，直接 FOC，三步）。</strong> 由 (3.32)，垄断者面临的需求是 $L(p)=\lambda^{1/(1-\phi)}\,p^{-1/(1-\phi)}$，$\lambda$ 与工资 $w$ 都被视为给定，只有定价 $p$ 是选择变量。</p>
+<ul>
+<li><strong>(i) 写利润函数</strong>（利润 =（价格 − 单位成本）× 销量；一单位劳动产出一单位投入品，单位成本 $=w$）：</li>
+</ul>
+<p>$$\pi(p)=(p-w)\,L(p)=(p-w)\,\lambda^{1/(1-\phi)}\,p^{-1/(1-\phi)}$$</p>
+<ul>
+<li><strong>(ii) 对 $p$ 求导（乘积法则 + 幂法则）</strong>：$\pi'(p)=L(p)+(p-w)L'(p)$；对 $p^{-1/(1-\phi)}$ 用幂法则得 $L'(p)=-\dfrac{1}{1-\phi}\cdot\dfrac{L(p)}{p}$，代入并提取公因子 $L(p)$：</li>
+</ul>
+<p>$$\pi'(p)=L(p)\left[1-\frac{p-w}{(1-\phi)\,p}\right]$$</p>
+<ul>
+<li><strong>(iii) 一阶条件 $\pi'(p)=0$</strong>：销量 $L(p)&gt;0$，故方括号为零：$(1-\phi)p=p-w$，移项得 $w=\phi p$，即</li>
+</ul>
+<p>$$p=\frac{w}{\phi}$$</p>
+<p>（高于边际成本——这就是为研发提供激励的利润来源。$\phi$ 越接近 1，投入品越可替代、需求弹性越大，能加的价越少。）</p>
+<p><strong>第 2 步（每个专利持有人的瞬时利润）。</strong> 所有投入品价格相同 ⇒ 使用量相同，$L(i)=(\bar L-L_A)/A(t)$。利润 =（价格 − 成本）× 数量：</p>
+<p>$$\pi(t) = \frac{\bar L-L_A}{A(t)}\left(\frac{w(t)}{\phi}-w(t)\right) = \frac{1-\phi}{\phi}\cdot\frac{\bar L-L_A}{A(t)}\cdot w(t) \tag{3.39}$$</p>
+<p><strong>第 3 步（各变量的增长率）。</strong> $L_A$ 不变时：由 (3.34)，$\dot A/A=BL_A$；由 (3.29)，产出增长率 $=\dfrac{1-\phi}{\phi}BL_A$；消费、工资与产出同速。</p>
+<p><strong>第 4 步（实际利率）。</strong> 第 2 章的 Euler 方程 $\dot C/C=r-\rho$（对数效用），代入消费增长率：</p>
+<p>$$r = \rho + \frac{1-\phi}{\phi}BL_A \tag{3.40}$$</p>
+<p>$L_A$ 不变 ⇒ $r$ 为常数。（Euler 方程中的 $\theta$ 是第 2 章的风险规避系数，对数效用下等于 1，与本章的 $\theta$ 同名不同义。）</p>
+<p><strong>第 5 步（发明的利润现值）。</strong> 由 (3.39)，$\pi$ 与 $w/A$ 成比例，利润增长率 $=g_w-g_A=\dfrac{1-2\phi}{\phi}BL_A$。以常利率 $r$ 对按常速率增长的永续利润流贴现，现值 $=\pi(t)/(r-g_\pi)$；代入 $r$ 与 $g_\pi$，分母 $=\rho+BL_A$，故</p>
+<p>$$\Pi(t) = \frac{1-\phi}{\phi}\cdot\frac{\bar L-L_A}{\rho+BL_A}\cdot\frac{w(t)}{A(t)} \tag{3.41}$$</p>
+<p><strong>第 6 步（自由进入条件钉住 $L_A$）。</strong> 令现值 (3.41) = 发明成本 $w(t)/[BA(t)]$：</p>
+<p>$$\frac{1-\phi}{\phi}\cdot\frac{\bar L-L_A}{\rho+BL_A}\cdot\frac{w(t)}{A(t)} = \frac{w(t)}{BA(t)} \tag{3.42}$$</p>
+<p>两边约去 $w(t)/A(t)$（时间变量全部消掉——"$L_A$ 恒定"由此自洽），整理合并 $L_A$ 项，解得</p>
+<p>$$L_A = (1-\phi)\bar L - \frac{\phi\rho}{B} \tag{3.43}$$</p>
+<p><strong>第 7 步（角点解修正）。</strong> (3.43) 为负时连第一项发明都抵不上成本，研发为 0，故</p>
+<p>$$L_A=\max\left\{(1-\phi)\bar L-\frac{\phi\rho}{B},\ 0\right\} \tag{3.44}$$</p>
+<p>代入第 3 步的产出增长率：</p>
+<p>$$\frac{\dot Y(t)}{Y(t)} = \max\left\{\frac{(1-\phi)^2}{\phi}B\bar L-(1-\phi)\rho,\ 0\right\} \tag{3.45}$$</p>
+<p>至此，<strong>长期增长完全由微观经济环境决定</strong>。</p>
+<h3>5.4 模型的两方面含义</h3>
+<p><strong>（1）长期增长的四个决定因素</strong>（设参数使 $L_A&gt;0$）：<strong>$\rho$ 越高</strong>（越不耐烦），研发工人越少、增长越慢（研发是投资）；<strong>$\phi$ 越高</strong>（投入品越可替代），专利持有人的市场势力越弱、每种新思想对产出的贡献越小，增长越慢；<strong>$B$ 越高</strong>（研发部门生产率），增长越快；<strong>$\bar L$ 越大</strong>（人口规模），知识的非竞争性拓宽发明者可及的市场，增长越快。四个参数都至少部分地通过<strong>改变研发工人占比</strong>影响增长——这正是 3.1—3.3 节外生化模型所没有的机制，也是罗默模型的主要贡献。</p>
+<p><strong>（2）均衡研发总是低于社会最优（必背）。</strong> 经济不是完全竞争的，分散均衡没有理由是社会最优。计划者选恒定 $L_A$ 使代表性个体终生效用最大：个体消费 $C(0)=(\bar L-L_A)A(0)^{(1-\phi)/\phi}/\bar L$（(3.46)），消费以速率 $\frac{1-\phi}{\phi}BL_A$ 增长，代入效用函数：</p>
+<p>$$U = \int_{0}^{\infty} e^{-\rho t}\ln\left[\frac{\bar L-L_A}{\bar L}A(0)^{(1-\phi)/\phi}\,e^{[(1-\phi)/\phi]BL_A t}\right]dt \tag{3.47}$$</p>
+<p>算出积分（自测第 3 题详解给出完整分步推导）：</p>
+<p>$$U = \frac{1}{\rho}\left[\ln\frac{\bar L-L_A}{\bar L} + \frac{1-\phi}{\phi}\ln A(0) + \frac{1-\phi}{\phi}\cdot\frac{BL_A}{\rho}\right] \tag{3.48}$$</p>
+<p>对 $L_A$ 最大化：</p>
+<p>$$L_A^{OPT} = \max\left\{\bar L - \frac{\phi}{1-\phi}\cdot\frac{\rho}{B},\ 0\right\} \tag{3.49}$$</p>
+<p>与均衡值 (3.44) 比较，得到一个干净的关系：</p>
+<p>$$L_A^{EQ} = (1-\phi)\,L_A^{OPT} \tag{3.50}$$</p>
+<p>（验证：$(1-\phi)\times$(3.49) 括号内 $=(1-\phi)\bar L-\phi\rho/B$，正是 (3.43)。）因 $0&lt;\phi&lt;1$，<strong>只要最优研发为正，均衡研发就严格小于最优研发</strong>——增长总是无效率地偏低；而且<strong>相对差距只取决于一个参数 $\phi$</strong>：投入品间差异越小（$\phi$ 越大），差距越大。</p>
+<hr />
+<h2 id="sec7">六、本章在增长理论中的位置：三模型对照</h2>
+<p><strong>一两句盘点</strong>：知识积累模型对"世界范围的增长为何发生"提供了合理而有趣的解释（人是知识生产的基本投入）；<strong>对跨国收入差距帮不上忙</strong>——知识是非竞争品，"不让穷国用富国的知识"在逻辑上站不住，问题被推向第 4 章（使用知识的能力、制度与社会基础设施）。<strong>三模型对照</strong>：第 1 章 $s$、$g$ 都外生；第 2 章用跨期最优化把 $s$ 内生；本章把 $g$ 内生（知识生产函数 / 研发利润动机），且 3.5 节里 $s$ 也由 $\rho$ 等深层参数决定。政策效应：索洛与 RCK 只有水平效应；本章半内生模型只有水平效应，完全内生模型<strong>有增长效应</strong>。三个模型都解释不了跨国收入差距——第 4 章转向制度等因素。</p>
+<hr />
+<h2 id="sec8">七、小结：必背清单</h2>
+<ol>
+<li>四个方程 (3.1)—(3.4)；$\theta$ 是全章最关键的参数，决定内生要素的规模报酬；</li>
+<li>无资本模型：$g_A$ 动力学 (3.7)(3.9) 的对数求导推导（四步）；</li>
+<li>$\theta$ 三情形：$\theta&lt;1$ 时 $g_A^*=\dfrac{\gamma n}{1-\theta}$，增长由人口驱动、$a_L$ 只有水平效应（三步论证）——<strong>半内生</strong>；$\theta&gt;1$ 爆炸；$\theta=1$、$n=0$ 线性增长模型，$a_L$ 相当于储蓄率——<strong>完全内生</strong>；</li>
+<li>一般情形：$g_K$、$g_A$ 方程 (3.14)—(3.17) 的推导；两条零线 $g_K=g_A+n$ 与 $g_K=\dfrac{1-\theta}{\beta}g_A-\dfrac{\gamma n}{\beta}$；$\beta+\theta&lt;1$ 时 $g_A^*=\dfrac{(\beta+\gamma)n}{1-\theta-\beta}$，$s$、$a_L$、$a_K$ 只有水平效应（相图分析见自测第 2 题）；</li>
+<li>两大家族分界：<strong>半内生——增长由人口驱动、政策只有水平效应；完全内生——政策有增长效应</strong>；知识的非竞争性 ⟹ 知识生产不可能完全交给竞争市场；研发的<strong>三种外部性</strong>（消费者剩余＋、偷生意−、研发效应＋）；</li>
+<li>干中学 (3.22)—(3.25) 的推导；$\phi=1$、$n=0$ 时化为 $Y=AK$，长期增长率 $=sA-\delta$（含折旧口径），$s$ 有增长效应——资本概念被知识外溢拓宽；</li>
+<li>罗默模型求解链：垄断定价 $p=w/\phi$（直接 FOC 三步）→ 利润 (3.39) → 利率 (3.40) → 利润现值 (3.41) → 自由进入定 $L_A$ (3.43)(3.44)；效率判决 $L_A^{EQ}=(1-\phi)L_A^{OPT}$——<strong>均衡研发总是低于社会最优</strong>。</li>
+</ol>
+<hr />
+<h2 id="sec9">八、自测</h2>
+<p>第 1、3 题为罗默第 5 版课后原题，第 2 题为外校考博原题；限时完成后对 §九 详解。<strong>第 1 题（罗默习题 3.1：平衡增长路径上的 $A$ 与最优研发比例）。</strong> 考虑 3.2 节 $\theta&lt;1$ 的模型。
+(a) 在平衡增长路径上，$\dot A(t)=g_A^*A(t)$，其中 $g_A^*$ 是 BGP 上的 $g_A$ 值。利用这一事实与 (3.6)，推导 BGP 上 $A(t)$ 的表达式（用 $B$、$a_L$、$\gamma$、$\theta$、$n$、$L(t)$ 表示）。
+(b) 利用 (a) 与生产函数 (3.5)，推导 BGP 上 $Y(t)$ 的表达式；求使 BGP 产量最大化的 $a_L$ 值，并直观解释它为何随 $\theta$、$\gamma$ 递增。</p>
+<p><strong>第 2 题（南开大学 2020 年考博宏观经济学原题，计算题 20 分，即罗默习题 3.4 (a)(b)）。</strong> 考虑如下 R&amp;D 模型：$Y(t)=[(1-a_K)K(t)]^\alpha[A(t)(1-a_L)L(t)]^{1-\alpha}$；$\dot A(t)=B[a_KK(t)]^\beta[a_LL(t)]^\gamma A(t)^\theta$；$\dot K(t)=sY(t)$；$\dot L(t)=nL(t)$，其中 $\alpha\in(0,1)$，$B&gt;0$，$\beta,\gamma&gt;0$。假设 $\beta+\theta&lt;1$ 且 $n&gt;0$，经济最初处于平衡增长路径，现在储蓄率 $s$ 永久性增加：
+(1) 它如何影响 $\dot g_A=0$ 和 $\dot g_K=0$ 曲线？$s$ 增加后，经济在 $(g_A,g_K)$ 空间中的位置随时间如何变化？（10 分）
+(2) $s$ 增加后，$g_A$ 与 $g_K$ 的动态过程是什么？画出工人平均产出的对数值的路径。（10 分）</p>
+<p><strong>第 3 题（罗默习题 3.10：罗默模型的最优研发）。</strong> 考虑 3.5 节的罗默模型。
+(a) 证明由 (3.47) 可以推出 (3.48)（即算出那个积分）。
+(b) 推导 (3.49)：求社会最优的 $L_A$，并验证它与均衡值满足 $L_A^{EQ}=(1-\phi)L_A^{OPT}$。</p>
+<hr />
+<h2 id="sec10">九、自测详解</h2>
+<h3>第 1 题详解（习题 3.1）</h3>
+<p>模型方程：$Y(t)=A(t)(1-a_L)L(t)$（(3.5)）；$\dot A(t)=B[a_LL(t)]^\gamma A(t)^\theta$（(3.6)），$\theta&lt;1$。<strong>(a) 求 BGP 上的 $A(t)$（三小步）。</strong> BGP 条件：$A$ 以常速率增长，$\dfrac{\dot A(t)}{A(t)}=g_A^*$，由 (3.10) 知 $g_A^*=\dfrac{\gamma n}{1-\theta}$。</p>
+<ul>
+<li><strong>第 1 步</strong>（(3.6) 两边同除以 $A(t)$）：$\dfrac{\dot A(t)}{A(t)}=Ba_L^\gamma L(t)^\gamma A(t)^{\theta-1}$（这就是 (3.7)）；</li>
+<li><strong>第 2 步</strong>（与 BGP 条件联立，解出 $A^{\theta-1}$）：$A(t)^{\theta-1}=\dfrac{\gamma n}{(1-\theta)Ba_L^\gamma L(t)^\gamma}$；</li>
+<li><strong>第 3 步</strong>（两边取 $\dfrac{1}{\theta-1}$ 次幂，注意 $\theta-1&lt;0$，即先取倒数再开 $1-\theta$ 次方）：</li>
+</ul>
+<p>$$A(t) = \left[\frac{(1-\theta)\,B\,a_L^\gamma\,L(t)^\gamma}{\gamma n}\right]^{1/(1-\theta)}$$</p>
+<p><strong>读法</strong>：BGP 上 $A$ 与 $L^{\gamma/(1-\theta)}$ 成比例，恰好自洽。</p>
+<p><strong>(b) BGP 上的 $Y(t)$ 与最优 $a_L$（三小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（把 (a) 代入 (3.5)）：$Y(t)=\left[\dfrac{(1-\theta)B}{\gamma n}\right]^{1/(1-\theta)}a_L^{\gamma/(1-\theta)}(1-a_L)\,L(t)^{\gamma/(1-\theta)+1}$；</li>
+<li><strong>第 2 步</strong>（最大化 $Y$ ⟺ 最大化 $\ln Y$；含 $a_L$ 的项只有两处）：最大化 $\dfrac{\gamma}{1-\theta}\ln a_L+\ln(1-a_L)$。一阶条件：$\dfrac{\gamma}{1-\theta}\cdot\dfrac{1}{a_L}-\dfrac{1}{1-a_L}=0$；</li>
+<li><strong>第 3 步</strong>（求解）：$\gamma(1-a_L)=(1-\theta)a_L$ ⟹ $\gamma=a_L\big[(1-\theta)+\gamma\big]$，故</li>
+</ul>
+<p>$$a_L^*=\frac{\gamma}{(1-\theta)+\gamma}$$</p>
+<p><strong>直觉</strong>：$\theta$ 越大知识在知识生产中越重要、$\gamma$ 越大劳动越重要，两者都使更多劳动该进研发部门。</p>
+<h3>第 2 题详解（南开 2020 原题 = 习题 3.4）</h3>
+<p><strong>(1) 对两条线与经济位置的影响（三小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（看 $s$ 进不进两条线）：两条线由 (3.15)(3.17) 决定——$\dot g_K=0$ ⟺ $g_K=g_A+n$，$\dot g_A=0$ ⟺ $g_K=\frac{1-\theta}{\beta}g_A-\frac{\gamma n}{\beta}$——<strong>两式都不含 $s$，两条线都不动</strong>，$E$ 点不动；</li>
+<li><strong>第 2 步</strong>（看 $s$ 进不进瞬时增长率）：$g_A=c_AK^\beta L^\gamma A^{\theta-1}$ 不含 $s$ ⇒ <strong>$g_A$ 不跳</strong>；$g_K=c_K[AL/K]^{1-\alpha}$ 中 $c_K=s(1-a_K)^\alpha(1-a_L)^{1-\alpha}$ ⇒ <strong>$g_K$ 向上跳</strong>（$s$ 上升，储蓄转化为资本的速度立刻加快）；</li>
+<li><strong>第 3 步</strong>（定位）：相图横轴是 $g_A$、纵轴是 $g_K$——$g_A$ 不变、$g_K$ 升高意味着经济从 $E$ <strong>垂直向上</strong>跳到 $F$ 点。$F$ 在 $\dot g_A=0$ 线上方（$g_K$ 高 ⇒ 投入知识生产的资本多 ⇒ $g_A$ 上升）且在 $\dot g_K=0$ 线上方（$g_K&gt;g_A+n$ ⇒ $g_K$ 下降）。</li>
+</ul>
+<p><strong>(2) 动态过程与人均产出对数路径（三小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（$F$ 点之后）：$g_A$ 上升、$g_K$ 下降——合成<strong>向右下方</strong>移动；穿过 $\dot g_A=0$ 线后 $g_A$ 转为下降（左下方向），最终 $g_A$、$g_K$ <strong>都回到 $E$</strong>（$\beta+\theta&lt;1$，知识生产中资本与知识规模报酬递减，$s$ 的冲击不可能自我维持）；</li>
+<li><strong>第 2 步</strong>（人均产出增长率的瞬时式）：对生产函数取对数求导，$g_Y=\alpha g_K+(1-\alpha)(g_A+n)$，故 $Y/L$ 的增长率 $=g_Y-n=\alpha(g_K-n)+(1-\alpha)g_A$。原 BGP 上（$g_K=g_A^*+n$）它等于 $g_A^*$；而过渡期内 $g_K$ 与 $g_A$ 都<strong>不低于</strong>各自原 BGP 值（$g_K$ 从高往回落、$g_A$ 先升后降），故人均产出增长率在整个过渡期都<strong>高于</strong> $g_A^*$；</li>
+<li><strong>第 3 步</strong>（画 $\ln(Y/L)$ 路径）：原 BGP 上 $\ln(Y/L)$ 是斜率 $g_A^*$ 的直线；冲击后曲线变陡，随后逐渐放缓，渐近地回到一条斜率仍为 $g_A^*$ 的直线——<strong>整体永久抬高，斜率不变：纯粹的水平效应，无增长效应</strong>（附：与索洛模型性质相同——$s$ 上升只有水平效应；但<strong>定量上本模型影响更大</strong>，过渡期内 $A$ 也加速积累）。</li>
+</ul>
+<h3>第 3 题详解（习题 3.10）</h3>
+<p><strong>(a) 由 (3.47) 推 (3.48)（三小步）。</strong> 考场主线是直接引用两个标准积分：</p>
+<p>$$\int_0^\infty e^{-\rho t}dt=\frac{1}{\rho},\qquad \int_0^\infty t\,e^{-\rho t}dt=\frac{1}{\rho^2}$$</p>
+<p>（第一式即指数函数积分，直接算得；第二式可对第一式<strong>关于 $\rho$ 求导</strong>一步得到：左边 $\frac{d}{d\rho}\int_0^\infty e^{-\rho t}dt=\int_0^\infty(-t)e^{-\rho t}dt$，右边 $\frac{d}{d\rho}\frac{1}{\rho}=-\frac{1}{\rho^2}$，两边乘 $-1$ 即得。）</p>
+<ul>
+<li><strong>第 1 步</strong>（拆 (3.47) 的被积函数）：用对数性质 $\ln(xy)=\ln x+\ln y$、$\ln e^z=z$，拆成"常数部分 + $t$ 的线性部分"两块：</li>
+</ul>
+<p>$$U=\int_0^\infty e^{-\rho t}\left[\ln\frac{\bar L-L_A}{\bar L}+\frac{1-\phi}{\phi}\ln A(0)\right]dt+\frac{1-\phi}{\phi}BL_A\int_0^\infty t\,e^{-\rho t}dt$$</p>
+<ul>
+<li><strong>第 2 步</strong>（两块分别套标准积分）：常数块 $=\left[\ln\dfrac{\bar L-L_A}{\bar L}+\dfrac{1-\phi}{\phi}\ln A(0)\right]\cdot\dfrac{1}{\rho}$；线性块 $=\dfrac{1-\phi}{\phi}BL_A\cdot\dfrac{1}{\rho^2}$；</li>
+<li><strong>第 3 步</strong>（提出公因子 $1/\rho$ 合并）：</li>
+</ul>
+<p>$$U=\frac{1}{\rho}\left[\ln\frac{\bar L-L_A}{\bar L}+\frac{1-\phi}{\phi}\ln A(0)+\frac{1-\phi}{\phi}\cdot\frac{BL_A}{\rho}\right] \tag{3.48}$$</p>
+<p><strong>(b) 推导 (3.49)（三小步）。</strong></p>
+<ul>
+<li><strong>第 1 步</strong>（一阶条件）：(3.48) 中只有两项含 $L_A$。对 $L_A$ 求导（链式法则，$\ln(\bar L-L_A)$ 的导数是 $\frac{-1}{\bar L-L_A}$）：</li>
+</ul>
+<p>$$\frac{\partial U}{\partial L_A}=\frac{1}{\rho}\cdot\frac{-1}{\bar L-L_A}+\frac{1}{\rho^2}\cdot\frac{1-\phi}{\phi}B=0$$</p>
+<ul>
+<li><strong>第 2 步</strong>（解出 $L_A$ 并加角点修正）：$\dfrac{1}{\bar L-L_A}=\dfrac{(1-\phi)B}{\phi\rho}$ ⟹ $\bar L-L_A=\dfrac{\phi\rho}{(1-\phi)B}$，即 $L_A=\bar L-\dfrac{\phi}{1-\phi}\cdot\dfrac{\rho}{B}$；研发人数不能为负，故</li>
+</ul>
+<p>$$L_A^{OPT}=\max\left\{\bar L-\frac{\phi}{1-\phi}\cdot\frac{\rho}{B},\ 0\right\} \tag{3.49}$$</p>
+<ul>
+<li><strong>第 3 步</strong>（验证最大 + 与均衡的关系）：二阶导数 $\dfrac{\partial^2U}{\partial L_A^2}=-\dfrac{1}{\rho(\bar L-L_A)^2}&lt;0$，确是最大。比较 (3.49) 与均衡值 (3.43)：$(1-\phi)\times L_A^{OPT}=(1-\phi)\bar L-\dfrac{\phi\rho}{B}=L_A^{EQ}$，即 (3.50)。∎ <strong>读法</strong>：最优研发权衡"现在少消费"与"未来消费增长更快"；市场只给发明者"利润"这块胡萝卜，拿不到全部社会收益，故均衡研发只有最优的 $1-\phi$ 倍。</li>
+</ul>
+<hr />
+<h2 id="sec11">来源与说明</h2>
+<ul>
+<li><strong>本版性质</strong>：完整版（同目录《高级第三讲_内生增长.md》，v2）的考题导向精简版。取舍依据：《外校考博宏观题难度校准》汇总报告（<code>work/1228外校复试难度校准/00_汇总与结论.md</code>，样本 93 道 A 类题）——内生增长占外校题约一成半，三块题型为 AK 模型性质、R&amp;D 两部门相图分析、"内生增长理论及政策主张"论述，难度上限为罗默课后习题中等偏上（最难样本 = 南开 2020 R&amp;D 相图 20 分，即习题 3.4 原题）。</li>
+<li><strong>相对完整版删除</strong>：3.6 琼斯时间序列检验、3.7 克莱默人口模型两节全删；3.8 节只留一句结论（并入 §六）；5.4(3) 罗默模型三个扩展；5.3 的 Lerner 加成一般推法（只留直接 FOC）；$\theta&gt;1$ 爆炸解验证、$\beta+\theta=1$ 且 $n=0$ 时 BGP 增长率的繁琐推导等一切【了解即可】内容；4.1—4.2 压缩为概念要点（三种外部性保留清单）；"1% 试验"缩为 §2.3 末一句；自测删习题 3.3（相图比较静态技能与南开 2020 原题重叠，正文 §3.2 已覆盖其方法）。</li>
+<li><strong>相对完整版调整</strong>：§4.3 新增含折旧的 $Y=AK$ 直接推导（$\dot K/K=sA-\delta$，两步）——外校考题（南大 2009 等）常见含折旧设定，完整版该式散见于 3.6 节，本版移入正文。公式编号沿用教材编号（与完整版一致），被删内容的编号（如 (3.30)(3.31)、(3.36)(3.37)、(3.46)、(3.51)—(3.63)）在本版空缺，不影响阅读。<strong>自测</strong>：保留 3 题——罗默习题 3.1（无资本模型 BGP 与最优 $a_L^*$）、南开 2020 原题（= 习题 3.4，$s$ 永久上升的相图分析）、习题 3.10（罗默模型最优研发与 $L_A^{EQ}=(1-\phi)L_A^{OPT}$）；详解与完整版一致，均已经《题解指南》核对。</li>
+</ul>
+<a class="backtop" href="#sectoc">↑ 目录</a>
+</body>
+</html>
