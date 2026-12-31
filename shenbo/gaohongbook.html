@@ -780,13 +780,27 @@ div.booktoc .grp { color: #888; font-size: .85em; }
 <li><strong>第 2 步</strong>（用 BGP 条件 $sk^{*\alpha}=(n+g+\delta)k^*$，两边同除以 $k^*$ 得 $sk^{*\,\alpha-1}=n+g+\delta$，代入）：</li>
 </ul>
 <p>$$\lambda = (n+g+\delta)-\alpha(n+g+\delta) = (1-\alpha)(n+g+\delta) \tag{1.32}$$</p>
-<p><strong>（4）$y$ 的收敛速度一样【要求手推，两步】。</strong> 不必另起炉灶：$k$ 的收敛路径已知，用 $y=f(k)$ 在 $k^*$ 处的一阶近似直接平移：</p>
+<p><strong>（4）$y$ 的收敛速度：和 $k$ 完全一样【要求手推，四步】。</strong> 不必另起炉灶：$k$ 的收敛路径已知，$y$ 和 $k$ 只差一个生产函数 $f$，把 $f$ 也在 $k^*$ 处线性化，就能把 $k$ 的结论平移过来。</p>
 <ul>
-<li><strong>第 1 步</strong>（一阶近似）：BGP 附近 $y-y^*\approx f'(k^*)\,(k-k^*)$；</li>
-<li><strong>第 2 步</strong>（两边同乘常数 $f'(k^*)$，代入 (1.31)）：</li>
+<li><strong>第 1 步</strong>（把 $y=f(k)$ 在 $k^*$ 处线性化）：注意 $y^*=f(k^*)$（稳态定义）。对 $f$ 在 $k=k^*$ 处作一阶泰勒展开——和（1）对 $\dot k(k)$ 展开是同一件工具，这次作用在 $f$ 上：</li>
 </ul>
-<p>$$y(t)-y^* \approx e^{-\lambda t}\big[y(0)-y^*\big]$$</p>
-<p>乘常数不改变指数收敛的速率——$y$ 与 $k$ 同速（习题 1.13，即自测第 4 题）。</p>
+<p>$$y-y^* \simeq f'(k^*)\,\big(k-k^*\big)$$</p>
+<p><strong>读法：BGP 附近，$y$ 的差距 ≈ 常数 $f'(k^*)$ × $k$ 的差距</strong>——两个差距只差一个固定倍数。</p>
+<ul>
+<li><strong>第 2 步</strong>（两边对 $t$ 求导）：$y^*$、$k^*$、$f'(k^*)$ 都是常数，常数倍规则（$c\cdot x$ 的导数 $=c$ 乘 $x$ 的导数）给出</li>
+</ul>
+<p>$$\dot y \simeq f'(k^*)\,\dot k$$</p>
+<p>（也可以从链式法则看：$y=f\big(k(t)\big)$ ⟹ $\dot y=f'(k)\,\dot k$，在 $k^*$ 附近 $f'(k)\approx f'(k^*)$，同一个式子。）</p>
+<ul>
+<li><strong>第 3 步</strong>（代入 $k$ 的线性化方程 (1.30)，再把右边换回 $y$）：(1.30) 说 $\dot k\simeq-\lambda(k-k^*)$，代入第 2 步的式子：</li>
+</ul>
+<p>$$\dot y \;\simeq\; f'(k^*)\cdot\big[-\lambda\,(k-k^*)\big] \;=\; -\lambda\,\big[f'(k^*)(k-k^*)\big] \;\simeq\; -\lambda\,\big(y-y^*\big)$$</p>
+<p>最后那个 $\simeq$ 用的就是第 1 步。于是 $y$ 满足的方程和 $k$ 的一模一样：还是 $\dot x=ax$ 型，$a$ 还是同一个 $-\lambda$。</p>
+<ul>
+<li><strong>第 4 步</strong>（解方程，四步法原样走一遍）：令 $z(t)=y(t)-y^*$（$y$ 的差距），$y^*$ 是常数故 $\dot z=\dot y$，方程即 $\dot z\simeq-\lambda z$。①两边除以 $z$：$\dfrac{\dot z}{z}=-\lambda$；②左边是 $\ln z$ 对 $t$ 的导数；③两边从 0 到 $t$ 积分：$\ln z(t)-\ln z(0)=-\lambda t$；④取指数：$z(t)=z(0)\,e^{-\lambda t}$。代回 $z=y-y^*$，移项得</li>
+</ul>
+<p>$$y(t) \simeq y^* + e^{-\lambda t}\big[y(0)-y^*\big]$$</p>
+<p><strong>结论：$y$ 与 $k$ 以完全相同的速率 $\lambda$ 收敛</strong>（习题 1.13，即自测第 4 题）。直觉一句话：BGP 附近 $y$ 和 $k$ 的差距只差一个固定倍数 $f'(k^*)$，而倍数不改变"每年走完剩余距离的百分之几"。</p>
 <p><strong>（5）代数字。</strong> 典型地 $n+g+\delta\approx6\%$/年（人口增长 1—2%＋人均产出增长 1—2%＋折旧 3—4%），$\alpha\approx\dfrac{1}{3}$ ⟹ $\lambda\approx4\%$。<strong>$k$ 和 $y$ 每年走完剩余距离的约 4%；差距减半约需 17 年</strong>（$e^{-\lambda t^*}=0.5$ 解出 $t^*=\dfrac{\ln2}{\lambda}\approx\dfrac{0.69}{\lambda}$）。于是储蓄率提高 10% 的例子：1 年后产出只比原路径高 $0.04\times5\%=0.2\%$，17 年后高 2.5%，渐近地趋向 5%。<strong>不仅总影响温和，而且来得并不快。</strong></p>
 <hr />
 <h2 id="l1s8">七、增长核算（教材 1.7）</h2>
@@ -915,7 +929,7 @@ div.booktoc .grp { color: #888; font-size: .85em; }
 <p>$$s_{GR} = (n+g+\delta)\times\frac{\alpha}{n+g+\delta} = \alpha = 0.3$$</p>
 <p>即 <strong>30%</strong>——又一次得到"C–D 下黄金律储蓄率=资本份额"。对照：美国实际储蓄率 17.5% &lt; 30%，稳态资本低于黄金律水平，提高储蓄率可以提高长期消费。</p>
 <h3>第 4 题详解（习题 1.13：$y$ 与 $k$ 同速收敛）</h3>
-<p><strong>一阶近似两步平移。</strong></p>
+<p><strong>正文 §六（4）已给出四步完整推导，考试写下面的两步平移版即可。</strong></p>
 <ul>
 <li><strong>第 1 步</strong>（一阶近似）：BGP 附近 $y-y^*\approx f'(k^*)\,(k-k^*)$；</li>
 <li><strong>第 2 步</strong>（代入 $k$ 的收敛路径 (1.31)：$k(t)-k^*=e^{-\lambda t}\big[k(0)-k^*\big]$，两边同乘常数 $f'(k^*)$）：</li>
