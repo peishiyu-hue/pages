@@ -71,14 +71,15 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p><strong>例 1（第一讲 (1.2)，C–D 函数的规模报酬不变）</strong>。$F(K,AL)=K^{\alpha}(AL)^{1-\alpha}$，两种投入同乘 $c$：</p>
 <p>$$F(cK,cAL)=(cK)^{\alpha}(cAL)^{1-\alpha}=c^{\alpha}\cdot c^{1-\alpha}\cdot K^{\alpha}(AL)^{1-\alpha}=c^{\alpha+(1-\alpha)}F(K,AL)=cF(K,AL)$$</p>
 <p>用到的只是"$(ab)^m=a^mb^m$"与"同底数幂相乘指数相加"。指数之和 $\alpha+(1-\alpha)=1$ 正是"规模报酬不变"的代数表达。</p>
-<p><strong>例 2（第二讲 (2.12)，幂与指数合并）</strong>。把 $C(t)=A(0)e^{gt}c(t)$ 代入 $\dfrac{C^{1-\theta}}{1-\theta}$：</p>
+<p><strong>例 2（第二讲 (2.12)，幂与指数合并）</strong>。为什么要把 $C(t)=A(0)e^{gt}c(t)$ 代入？因为家庭真正选择的是人均消费 $c(t)$，而效用函数里出现的却是总消费 $C(t)$——代入是把效用改写成"选择变量 $c(t)$ 的函数"，同时把含 $e^{gt}$ 的部分拆成与 $c(t)$ 无关的因子，好让它以后能从积分里提出去：</p>
 <p>$$\frac{[A(0)e^{gt}c(t)]^{1-\theta}}{1-\theta}=A(0)^{1-\theta}\big(e^{gt}\big)^{1-\theta}\frac{c(t)^{1-\theta}}{1-\theta}=A(0)^{1-\theta}e^{(1-\theta)gt}\frac{c(t)^{1-\theta}}{1-\theta}$$</p>
 <p>第二步是 $(a^m)^n=a^{mn}$：$(e^{gt})^{1-\theta}=e^{(1-\theta)gt}$。</p>
 <p><strong>例 3（第二讲 (2.18) → (2.19)，取对数把乘除变加减）</strong>。一阶条件 $Be^{-\beta t}c(t)^{-\theta}=\lambda e^{-R(t)}e^{(n+g)t}$，两边取对数，左边用 $\ln(abc)=\ln a+\ln b+\ln c$ 与 $\ln c^{-\theta}=-\theta\ln c$、$\ln e^{x}=x$：</p>
 <p>$$\ln B-\beta t-\theta\ln c(t)=\ln\lambda-R(t)+(n+g)t$$</p>
-<p>乘法全变加法，下一步才能对 $t$ 求导。</p>
+<p>为什么取对数？Euler 方程要刻画的是消费<strong>增长率</strong> $\dot c/c$，而"对数再求导"恰好直接给出增长率（第三节的工具）——乘法全变加法之后，下一步对 $t$ 求导才能把 $\dot c/c$ 单独露出来。</p>
 <p><strong>例 4（第二讲 (2.48) → (2.49)，开 $\theta$ 次方）</strong>。由 $\dfrac{C_{2,t+1}^{\theta}}{C_{1t}^{\theta}}=\dfrac{1+r_{t+1}}{1+\rho}$，两边取 $\dfrac{1}{\theta}$ 次幂（$(x^{\theta})^{1/\theta}=x$）：</p>
 <p>$$\frac{C_{2,t+1}}{C_{1t}}=\left(\frac{1+r_{t+1}}{1+\rho}\right)^{1/\theta}$$</p>
+<p>为什么要开 $\theta$ 次方？左边还带着指数 $\theta$，而我们要读的是<strong>消费比</strong> $C_2/C_1$（它的对数就是消费增长率）——取 $1/\theta$ 次幂正是把指数"脱掉"，让消费比单独站出来。</p>
 <h3>1.4 易错提醒</h3>
 <ul>
 <li>$e^{a+b}=e^ae^b$，但 $e^{a}+e^{b}$ <strong>不能</strong>合并；</li>
@@ -193,12 +194,12 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>第二句读法：对"到 $t$ 为止的累计量"再求导，拿回 $t$ 时刻的速度。<strong>第二讲拉格朗日推导第 5 步</strong>正是用这一句：$R(t)=\int_0^t r(\tau)d\tau$ 对 $t$ 求导就是 $r(t)$。</p>
 <p><strong>一个反复用的特例</strong>：常数的积分 = 常数 × 时间，$\int_0^t n\,ds=nt$（速度恒为 $n$，$t$ 年累计 $nt$）。</p>
 <h3>4.2 微分方程 $\dot x=ax$ 的求解四步【核心推导·要求手推】</h3>
-<p>四讲里一切"按固定速率增长"的方程（$\dot L=nL$、$\dot A=gA$、第三讲 $\dot K=sbK$）都是 $\dot x=ax$ 型。完整还原第一讲 2.3 节 $L(t)=L(0)e^{nt}$ 的来历：</p>
+<p>四讲里一切"按固定速率增长"的方程（$\dot L=nL$、$\dot A=gA$、第三讲 $\dot K=sbK$）都是 $\dot x=ax$ 型。完整还原第一讲 2.3 节 $L(t)=L(0)e^{nt}$ 的来历（每步为什么这么做，见括号）：</p>
 <ul>
-<li><strong>第 1 步</strong>（两边除以 $x$）：$\dfrac{\dot x}{x}=a$；</li>
-<li><strong>第 2 步</strong>（认出左边是对数的导数）：由链式法则，$\dfrac{d\ln x}{dt}=\dfrac{\dot x}{x}=a$——"$\ln x$ 的变化率是常数 $a$"；</li>
-<li><strong>第 3 步</strong>（两边从 0 到 $t$ 积分）：$\ln x(t)-\ln x(0)=\displaystyle\int_0^t a\,ds=at$，即 $\ln x(t)=\ln x(0)+at$；</li>
-<li><strong>第 4 步</strong>（两边取指数，$e^{\ln X}=X$）：</li>
+<li><strong>第 1 步</strong>（两边除以 $x$）：$\dfrac{\dot x}{x}=a$——除以 $x$ 是为了把左边凑成<strong>增长率</strong>的形式，只有长成这样才能借"对数的导数"还原出 $x$ 本身；</li>
+<li><strong>第 2 步</strong>（认出左边是对数的导数）：由链式法则，$\dfrac{d\ln x}{dt}=\dfrac{\dot x}{x}=a$——"$\ln x$ 的变化率是常数 $a$"；这一步是换语言：从"$x$ 的方程"翻译成"$\ln x$ 的方程"，因为 $\ln x$ 的方程好解；</li>
+<li><strong>第 3 步</strong>（两边从 0 到 $t$ 积分）：$\ln x(t)-\ln x(0)=\displaystyle\int_0^t a\,ds=at$，即 $\ln x(t)=\ln x(0)+at$——积分就是"把变化率累计成总变化"（微积分基本定理），常速率 $a$ 累计 $t$ 年就是 $at$；</li>
+<li><strong>第 4 步</strong>（两边取指数，$e^{\ln X}=X$）——取指数是对第 2 步"取对数"的<strong>还原</strong>，把 $\ln x$ 解回 $x$ 本身：</li>
 </ul>
 <p>$$x(t)=e^{\ln x(0)+at}=x(0)\,e^{at}$$</p>
 <p>（最后用了 $e^{a+b}=e^ae^b$。）代入 $x=L$、$a=n$：$L(t)=L(0)e^{nt}$，即第一讲 (1.13)。<strong>背结论：$\dot x=ax$ ⟹ $x$ 以速率 $a$ 指数增长。</strong></p>
@@ -216,28 +217,28 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <ul>
 <li>第 3 步积分时上下限要对应：$s$ 从 $0$ 到 $t$，左边就是从 $\ln x(0)$ 到 $\ln x(t)$；</li>
 <li>$\dot x=ax$ 的解里，$a$ 是<strong>增长速率</strong>、$x(0)$ 是<strong>初始水平</strong>，两者角色别换；</li>
-<li>四讲还会出现 $\dot x=a\,x+b$ 型（第四讲收敛方程），解法是"先平移"：定义 $z=x+b/a$ 就化回 $\dot z=az$，即第四讲自测第 3 题 (a)(i) 的做法。</li>
+<li>四讲还会出现 $\dot x=a\,x+b$ 型（第四讲收敛方程），解法是"先平移"：定义 $z=x+b/a$ 就化回 $\dot z=az$——平移为什么有效？$b/a$ 是常数（导数为 0），$\dot z=\dot x$，而常数项 $b$ 恰好被吸收进新变量 $z$；即第四讲自测第 3 题 (a)(i) 的做法。</li>
 </ul>
 <hr />
 <h2 id="sec6">五、最优化</h2>
 <p><strong>一句话用途</strong>：第一讲黄金律（$c^*$ 对 $k^*$ 最大化）、第二讲 RCK 家庭问题（拉格朗日法推 Euler 方程）、第三讲罗默模型的最优研发 $L_A^{OPT}$。</p>
 <h3>5.1 直观</h3>
 <p>找山顶：山顶处的坡度（导数）必为零——<strong>一阶条件</strong> $f'(x)=0$；但山谷的坡度也是零，所以再看二阶导：$f''&lt;0$ 是山<strong>顶</strong>（最大化），$f''&gt;0$ 是山<strong>谷</strong>（最小化）。四讲里目标函数大多是凹的（$f''&lt;0$ 由生产函数假设保证），所以一阶条件给出的就是最大值。</p>
-<p><strong>例（第一讲黄金律，4.2 节）</strong>。BGP 上消费 $c^*=f(k^*)-(n+g+\delta)k^*$，对 $k^*$ 求导令其为零：</p>
+<p><strong>例（第一讲黄金律，4.2 节）</strong>。BGP 上消费 $c^*=f(k^*)-(n+g+\delta)k^*$。目标是选 $k^*$ 让 $c^*$ 最大，按上面"山顶坡度为零"的道理，对 $k^*$ 求导令其为零：</p>
 <p>$$f'(k_{GR})-(n+g+\delta)=0 \quad\Longrightarrow\quad f'(k_{GR})=n+g+\delta$$</p>
 <p>二阶导 $f''&lt;0$ 保证这是最大值。几何读法：生产函数曲线与持平投资线<strong>平行</strong>（斜率相等）的点，两线垂直距离最大。</p>
 <h3>5.2 约束优化：拉格朗日五步法【核心推导·要求手推】</h3>
-<p>问题："在预算约束花光的前提下，让效用最大"。五步法：</p>
+<p>问题："在预算约束花光的前提下，让效用最大"。难处在于各选择变量互相牵制（今天多花、明天就得少花），不能直接对每个变量各自求导。拉格朗日的思路是<strong>把约束折成一个"价格"塞进目标函数，化约束问题为无约束问题</strong>。五步法：</p>
 <ul>
-<li><strong>第 1 步</strong>（写拉格朗日函数）：$\mathcal{L}=$ 目标函数 $+\ \lambda\times$（资源 − 花费）。$\lambda$ 叫拉格朗日乘子，经济含义是"资源的影子价格"（多一单位家底值多少效用）；</li>
-<li><strong>第 2 步</strong>（对每个选择变量求偏导、令其为零）：得到一组一阶条件；</li>
-<li><strong>第 3 步</strong>（加上"约束取等号"本身）：方程个数 = 未知数个数；</li>
-<li><strong>第 4 步</strong>（解方程组）：通常先消去 $\lambda$（两个一阶条件相除或相代）；</li>
+<li><strong>第 1 步</strong>（写拉格朗日函数）：$\mathcal{L}=$ 目标函数 $+\ \lambda\times$（资源 − 花费）。为什么这么构造？"资源 − 花费"是约束改写成"=0"的形式（括号里就是"没花完的预算"），在最优点它必须为零；乘子 $\lambda$ 给这个差额标价，经济含义是"资源的影子价格"（多一单位家底值多少效用）；</li>
+<li><strong>第 2 步</strong>（对每个选择变量求偏导、令其为零）：得到一组一阶条件。为什么令零？最优点上，任何"把 1 元从一处挪到另一处"的微调都必须不再划算——偏导为零正是"挪无可挪"的代数表达；</li>
+<li><strong>第 3 步</strong>（加上"约束取等号"本身）：为什么要有这步？乘子 $\lambda$ 是新引进的未知数，方程个数必须跟上未知数个数才能求解——这个方程恰好就是把预算约束原样还回来（对 $\lambda$ 求偏导令零得到的也是它）；</li>
+<li><strong>第 4 步</strong>（解方程组）：通常先消去 $\lambda$（两个一阶条件相除或相代）。为什么消它？$\lambda$ 只是"中间人"——我们最终要的是选择变量之间的关系（如 Euler 方程），而两个一阶条件都含 $\lambda$，相除（或相代）正好把它约掉；</li>
 <li><strong>第 5 步</strong>（读出经济含义）。</li>
 </ul>
 <p><strong>完整演示（第二讲 RCK，(2.17) → Euler 方程）</strong>。目标函数 $U=B\int_0^\infty e^{-\beta t}\frac{c(t)^{1-\theta}}{1-\theta}dt$，约束为终生消费现值 = 家底 + 终生工资现值。</p>
 <ul>
-<li><strong>第 1 步</strong>：</li>
+<li><strong>第 1 步</strong>：把约束移项成"家底 + 工资现值 − 消费现值 = 0"（括号里就是"没花完的一生预算"），配乘子 $\lambda$ 加进目标函数：</li>
 </ul>
 <p>$$\mathcal{L}=B\int_{0}^{\infty}e^{-\beta t}\frac{c(t)^{1-\theta}}{1-\theta}dt+\lambda\left[k(0)+\int_{0}^{\infty}e^{-R(t)}e^{(n+g)t}w(t)\,dt-\int_{0}^{\infty}e^{-R(t)}e^{(n+g)t}c(t)\,dt\right]$$</p>
 <ul>
@@ -245,8 +246,8 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 </ul>
 <p>$$B e^{-\beta t}c(t)^{-\theta}=\lambda e^{-R(t)}e^{(n+g)t} \tag{2.18}$$</p>
 <ul>
-<li><strong>第 3 步</strong>（两边取对数，把乘除变加减）：$\ln B-\beta t-\theta\ln c(t)=\ln\lambda-R(t)+(n+g)t$；</li>
-<li><strong>第 4 步</strong>（两边对 $t$ 求导）：$\ln B$、$\ln\lambda$ 是常数（导数 0）；$-\theta\ln c(t)$ 用链式法则得 $-\theta\dfrac{\dot c}{c}$；$R(t)=\int_0^t r(\tau)d\tau$ 用微积分基本定理得 $r(t)$：</li>
+<li><strong>第 3 步</strong>（两边取对数，把乘除变加减）：为什么取对数？目标是把消费<strong>增长率</strong> $\dot c/c$ 单独解出来，而"对数再求导"恰好直接给出增长率（第三节工具）：$\ln B-\beta t-\theta\ln c(t)=\ln\lambda-R(t)+(n+g)t$；</li>
+<li><strong>第 4 步</strong>（两边对 $t$ 求导）：$\ln B$、$\ln\lambda$ 是常数（导数 0）；$-\theta\ln c(t)$ 用链式法则得 $-\theta\dfrac{\dot c}{c}$——增长率在此露出；$R(t)=\int_0^t r(\tau)d\tau$ 用微积分基本定理得 $r(t)$：</li>
 </ul>
 <p>$$-\beta-\theta\,\frac{\dot c}{c}=-r(t)+(n+g)$$</p>
 <ul>
@@ -309,7 +310,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <h3>6.3 差分方程：迭代与不动点【核心推导·要求手推】</h3>
 <p>离散动态 $k_{t+1}=G(k_t)$ 的分析三步：</p>
 <ul>
-<li><strong>第 1 步</strong>（找稳态）：不动点 = 满足 $k^*=G(k^*)$ 的 $k^*$——几何上就是曲线 $G(k_t)$ 与 <strong>45° 线</strong>（纵轴 = 横轴）的交点；</li>
+<li><strong>第 1 步</strong>（找稳态）：不动点 = 满足 $k^*=G(k^*)$ 的 $k^*$。为什么看 45° 线？稳态的定义是"下一期 = 这一期"，而图横轴是 $k_t$、纵轴是 $k_{t+1}=G(k_t)$——"纵轴 = 横轴"的点恰好组成 45° 线，所以不动点几何上就是曲线 $G(k_t)$ 与 <strong>45° 线</strong>的交点；</li>
 <li><strong>第 2 步</strong>（判收敛）：在 $k^*$ 附近，若 $|G'(k^*)|&lt;1$ 则收敛（每期走完剩余距离的 $1-|G'|$）；</li>
 <li><strong>第 3 步</strong>（迭代路径）：从 $k_0$ 出发，$k_1=G(k_0)$、$k_2=G(k_1)$……蛛网式逼近。</li>
 </ul>
@@ -330,7 +331,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>（在 $x_0$ 附近，函数 ≈ 起点值 + 斜率 × 距离。二阶以上项<strong>了解即可</strong>：四讲只用一阶。）</p>
 <p><strong>完整还原（第一讲 (1.29) → (1.32)，收敛速度）</strong>：</p>
 <ul>
-<li><strong>第 1 步</strong>（把 $\dot k$ 看成 $k$ 的函数，在 $k=k^*$ 处展开）：$\dot k(k^*)=0$（稳态定义），常数项消失，只剩线性项：</li>
+<li><strong>第 1 步</strong>（把 $\dot k$ 看成 $k$ 的函数，在 $k=k^*$ 处展开）：为什么在 $k^*$ 展开？"收敛速度"研究的就是 $k$ 与 $k^*$ 的差距怎么变，展开点自然选在稳态；且 $\dot k(k^*)=0$（稳态定义），常数项消失，只剩线性项：</li>
 </ul>
 <p>$$\dot k\simeq\left[\frac{\partial\dot k}{\partial k}\bigg|_{k=k^*}\right](k-k^*)$$</p>
 <ul>
@@ -347,7 +348,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>$$k(t)\simeq k^*+e^{-\lambda t}\big[k(0)-k^*\big]$$</p>
 <p><strong>读法：差距以速率 $\lambda$ 指数衰减</strong>（$t$ 每过 $\dfrac{\ln 2}{\lambda}$ 年，差距减半）。</p>
 <ul>
-<li><strong>第 3 步</strong>（算 $\lambda$）：对 $\dot k=sf(k)-(n+g+\delta)k$ 关于 $k$ 求导（幂函数与常数倍规则），$\dfrac{\partial\dot k}{\partial k}=sf'(k)-(n+g+\delta)$，在 $k^*$ 处取值、加负号，再用 BGP 条件 $s=\dfrac{(n+g+\delta)k^*}{f(k^*)}$ 换掉 $s$：</li>
+<li><strong>第 3 步</strong>（算 $\lambda$）：对 $\dot k=sf(k)-(n+g+\delta)k$ 关于 $k$ 求导（幂函数与常数倍规则），$\dfrac{\partial\dot k}{\partial k}=sf'(k)-(n+g+\delta)$，在 $k^*$ 处取值、加负号，再用 BGP 条件 $s=\dfrac{(n+g+\delta)k^*}{f(k^*)}$ 换掉 $s$——为什么换掉？储蓄率 $s$ 各国不同、不是一个"自然常数"，把 $s$ 消掉才能把 $\lambda$ 表示成有数据可查的参数（$\alpha_K$ 与 $n+g+\delta$）：</li>
 </ul>
 <p>$$\lambda=(n+g+\delta)-(n+g+\delta)\frac{k^*f'(k^*)}{f(k^*)}=\big[1-\alpha_K(k^*)\big](n+g+\delta)$$</p>
 <ul>
@@ -367,7 +368,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>$$\frac{\partial k^*}{\partial s}=\frac{f(k^*)}{(n+g+\delta)-sf'(k^*)}&gt;0$$</p>
 <p>（分母为正：相图上 $k^*$ 处直线比曲线陡，即 $(n+g+\delta)&gt;sf'(k^*)$。）</p>
 <ul>
-<li><strong>第 3 步</strong>（化成弹性，即第一讲 (1.26) → (1.28)）：代回 $\dfrac{\partial y^*}{\partial s}=f'(k^*)\dfrac{\partial k^*}{\partial s}$，两边乘 $\dfrac{s}{y^*}$，用 BGP 条件把 $s$ 换掉，整理得</li>
+<li><strong>第 3 步</strong>（化成弹性，即第一讲 (1.26) → (1.28)）：为什么化成弹性？弹性是"百分比对百分比"，无量纲、不随单位变，能直接回答"储蓄率涨 1%，长期产出涨百分之几"：代回 $\dfrac{\partial y^*}{\partial s}=f'(k^*)\dfrac{\partial k^*}{\partial s}$，两边乘 $\dfrac{s}{y^*}$，用 BGP 条件把 $s$ 换掉，整理得</li>
 </ul>
 <p>$$\frac{s}{y^*}\frac{\partial y^*}{\partial s}=\frac{k^*f'(k^*)/f(k^*)}{1-k^*f'(k^*)/f(k^*)}=\frac{\alpha_K}{1-\alpha_K}$$</p>
 <p><strong>与第一讲新结构的关系</strong>：第一讲 5.1 的推荐主线推导是 C–D 显式路线——显式解出 $k^*$、$y^*$，用"指数即弹性"直接读出 $\dfrac{\alpha}{1-\alpha}$（见第八节）；本节的隐函数一般形式第一讲保留作参照，它的价值在于不挑生产函数，C–D 之外也能用。</p>
@@ -405,7 +406,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <h3>9.1 直观与读法</h3>
 <p>$\lim_{k\to0}f'(k)=\infty$ 读作"$k$ 趋于 0 时 $f'(k)$ 趋于无穷大"：<strong>资本极少时，再多一单位资本的产出极其大</strong>。$\lim_{k\to\infty}f'(k)=0$：资本极多时边际产出微不足道。两条合称<strong>稻田条件</strong>（Inada）。</p>
 <p><strong>它干什么用</strong>（第一讲 3.2 节）：保证实际投资线 $sf(k)$ 在原点附近比持平投资线陡（在上方）、在无穷远处比它平（必被追上）⟹ 两线必有正交点 $k^*$，经济不会发散也不会消亡。用 C–D 验证：$f'(k)=\alpha k^{\alpha-1}=\dfrac{\alpha}{k^{1-\alpha}}$，$k\to0$ 时分母趋于 0、分式趋于 $\infty$；$k\to\infty$ 时趋于 0。✓</p>
-<p><strong>70 法则</strong>（第一讲 5.2 节）：指数衰减 $e^{-\lambda t}$ 减半所需时间 $t^*$ 满足 $e^{-\lambda t^*}=0.5$，两边取对数：$-\lambda t^*=\ln 0.5=-\ln 2$，</p>
+<p><strong>70 法则</strong>（第一讲 5.2 节）：指数衰减 $e^{-\lambda t}$ 减半所需时间 $t^*$ 满足 $e^{-\lambda t^*}=0.5$。未知数 $t^*$ 在指数上，两边取对数正好把它"拿下来"：$-\lambda t^*=\ln 0.5=-\ln 2$，</p>
 <p>$$t^*=\frac{\ln 2}{\lambda}\approx\frac{0.69}{\lambda}$$</p>
 <p>$\lambda=4\%$ ⇒ $t^*\approx17$ 年。"70 ÷ 年增长百分数"就是 $\ln 2\approx0.7$ 的口语版。</p>
 <h3>9.2 易错提醒</h3>
@@ -496,24 +497,24 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <strong>(c)</strong> $\dfrac{K}{Y}$：$Y=ALf(k^*)$ 也以 $n+g$ 增长，比率增长率 = 之差 $=(n+g)-(n+g)=0$。<strong>资本产出比在 BGP 上恒定</strong>——这正是现实中 $K/Y$ 无趋势、模型因此好分析的原因（第一讲 2.1 节）。</p>
 <h3>第 3 题详解</h3>
 <ul>
-<li><strong>第 1 步</strong>（取对数）：$\ln k=\ln K-\ln A-\ln L$（除法取对数变减法）；</li>
+<li><strong>第 1 步</strong>（取对数）：$\ln k=\ln K-\ln A-\ln L$（除法取对数变减法）——为什么先取对数？商直接求导要用除法法则、繁琐易错；取对数后求导，每项自动变成现成的增长率；</li>
 <li><strong>第 2 步</strong>（两边对 $t$ 求导）：左边由链式法则为 $\dfrac{\dot k}{k}$；右边常数倍的对数导数各为 $\dfrac{\dot K}{K}$、$\dfrac{\dot A}{A}=g$、$\dfrac{\dot L}{L}=n$：</li>
 </ul>
 <p>$$\frac{\dot k}{k}=\frac{\dot K}{K}-g-n$$</p>
 <ul>
-<li><strong>第 3 步</strong>（两边乘 $k$，并用 $\dfrac{k}{K}=\dfrac{1}{AL}$）：$\dot k=\dfrac{\dot K}{K}\cdot k-(n+g)k=\dfrac{\dot K}{AL}-(n+g)k$。∎</li>
+<li><strong>第 3 步</strong>（两边乘 $k$，并用 $\dfrac{k}{K}=\dfrac{1}{AL}$）：乘 $k$ 是把"增长率 $\dot k/k$"换回题目要的"变化量 $\dot k$"：$\dot k=\dfrac{\dot K}{K}\cdot k-(n+g)k=\dfrac{\dot K}{AL}-(n+g)k$。∎</li>
 </ul>
 <h3>第 4 题详解</h3>
 <ul>
-<li><strong>第 1 步</strong>（两边除以 $L$）：$\dfrac{\dot L}{L}=n$；</li>
-<li><strong>第 2 步</strong>（认出对数导数）：$\dfrac{d\ln L}{dt}=n$；</li>
-<li><strong>第 3 步</strong>（从 0 到 $t$ 积分）：$\ln L(t)-\ln L(0)=\displaystyle\int_0^t n\,ds=nt$；</li>
-<li><strong>第 4 步</strong>（取指数）：$L(t)=L(0)e^{nt}$。∎</li>
+<li><strong>第 1 步</strong>（两边除以 $L$）：$\dfrac{\dot L}{L}=n$——除以 $L$ 是为了把左边凑成增长率（对数的导数），好让积分能还原；</li>
+<li><strong>第 2 步</strong>（认出对数导数）：$\dfrac{d\ln L}{dt}=n$——翻译成"$\ln L$ 的方程"才好解；</li>
+<li><strong>第 3 步</strong>（从 0 到 $t$ 积分）：$\ln L(t)-\ln L(0)=\displaystyle\int_0^t n\,ds=nt$——积分把"变化率"累计成"总变化"；</li>
+<li><strong>第 4 步</strong>（取指数）：$L(t)=L(0)e^{nt}$——取指数是对第 2 步"取对数"的还原，把 $\ln L$ 解回 $L$。∎</li>
 </ul>
 <p>翻一番：$L(t)=2L(0)$ ⟹ $e^{nt}=2$ ⟹ $t=\dfrac{\ln 2}{n}\approx\dfrac{0.69}{n}$（$n=1\%$ 时约 69 年——又一条 70 法则）。</p>
 <h3>第 5 题详解</h3>
 <ul>
-<li><strong>第 1 步</strong>（构造拉格朗日函数）：</li>
+<li><strong>第 1 步</strong>（构造拉格朗日函数）：括号内是约束改写成"=0"的形式（$W$ − 两期花费现值 = "没花完的预算"），配乘子 $\lambda$ 加进目标函数——$\lambda$ 是一生财富的影子价格（构造逻辑与符号身份详见第五节 5.2）：</li>
 </ul>
 <p>$$\mathcal{L}=\frac{C_1^{1-\theta}}{1-\theta}+\frac{1}{1+\rho}\cdot\frac{C_2^{1-\theta}}{1-\theta}+\lambda\left(W-C_1-\frac{C_2}{1+r}\right)$$</p>
 <ul>
@@ -521,20 +522,20 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 </ul>
 <p>$$C_1^{-\theta}=\lambda,\qquad \frac{1}{1+\rho}C_2^{-\theta}=\frac{\lambda}{1+r}$$</p>
 <ul>
-<li><strong>第 3 步</strong>（第一式代入第二式消去 $\lambda$）：$\dfrac{1}{1+\rho}C_2^{-\theta}=\dfrac{C_1^{-\theta}}{1+r}$，两边同乘 $(1+r)(1+\rho)C_2^{\theta}$：</li>
+<li><strong>第 3 步</strong>（第一式代入第二式消去 $\lambda$）：为什么消它？$\lambda$ 只是"中间人"，要的是选择变量之间的关系；两式都含 $\lambda$，相代（或相除）正好把它约掉：$\dfrac{1}{1+\rho}C_2^{-\theta}=\dfrac{C_1^{-\theta}}{1+r}$，两边同乘 $(1+r)(1+\rho)C_2^{\theta}$（目的是把 $C_1$、$C_2$ 各归一边、凑出消费比）：</li>
 </ul>
 <p>$$\frac{C_2^{\theta}}{C_1^{\theta}}=\frac{1+r}{1+\rho}$$</p>
 <ul>
-<li><strong>第 4 步</strong>（两边取 $\dfrac{1}{\theta}$ 次幂）：$\dfrac{C_2}{C_1}=\left(\dfrac{1+r}{1+\rho}\right)^{1/\theta}$。∎</li>
+<li><strong>第 4 步</strong>（两边取 $\dfrac{1}{\theta}$ 次幂）：把指数 $\theta$"脱掉"，消费比单独站出来：$\dfrac{C_2}{C_1}=\left(\dfrac{1+r}{1+\rho}\right)^{1/\theta}$。∎</li>
 </ul>
 <p><strong>读法</strong>：回报率高于贴现率（$r&gt;\rho$）时，老年消费高于年轻消费；$\theta$ 越大，消费比对利差越迟钝。</p>
 <h3>第 6 题详解</h3>
-<p><strong>(a)</strong> 令 $\dot k=0$：$sk^{0.5}=0.1k$ ⟹ $k^{0.5}=\dfrac{s}{0.1}=10s$ ⟹ $k^*=100s^2$。
-<strong>(b)</strong> 把 $\dot k$ 因式分解：$\dot k=k^{0.5}\big(s-0.1k^{0.5}\big)$。$k^{0.5}&gt;0$ 恒成立，故 $\dot k$ 的符号由括号决定：$k^{0.5}&lt;10s$（即 $k&lt;k^*$）时为<strong>正</strong>；$k^{0.5}&gt;10s$（即 $k&gt;k^*$）时为<strong>负</strong>。
+<p><strong>(a)</strong> 稳态就是"不再变"的点，故令 $\dot k=0$：$sk^{0.5}=0.1k$ ⟹ $k^{0.5}=\dfrac{s}{0.1}=10s$ ⟹ $k^*=100s^2$。
+<strong>(b)</strong> 把 $\dot k$ 因式分解：$\dot k=k^{0.5}\big(s-0.1k^{0.5}\big)$。为什么分解？符号判断要拆成"恒正的因子 × 会变号的括号"：$k^{0.5}&gt;0$ 恒成立，故 $\dot k$ 的符号由括号决定——$k^{0.5}&lt;10s$（即 $k&lt;k^*$）时为<strong>正</strong>；$k^{0.5}&gt;10s$（即 $k&gt;k^*$）时为<strong>负</strong>。
 <strong>(c)</strong> $k&lt;k^*$ 时 $\dot k&gt;0$（$k$ 上升），$k&gt;k^*$ 时 $\dot k&lt;0$（$k$ 下降）⟹ 从任何 $k(0)&gt;0$ 出发，$k$ 都单调收敛到 $k^*$——这正是第一讲图 1.3 相图的全部信息。</p>
 <h3>第 7 题详解</h3>
 <ul>
-<li><strong>第 1 步</strong>（两边对 $s$ 求导）：左边乘积法则 + 链式法则，$f(k^*)+sf'(k^*)\dfrac{\partial k^*}{\partial s}$；右边 $(n+g+\delta)\dfrac{\partial k^*}{\partial s}$；</li>
+<li><strong>第 1 步</strong>（两边对 $s$ 求导）：为什么能对 $s$ 求导？定义 $k^*$ 的等式对<strong>所有</strong> $s$ 值都成立（它是恒等式），所以两边对 $s$ 的导数必相等：左边乘积法则 + 链式法则，$f(k^*)+sf'(k^*)\dfrac{\partial k^*}{\partial s}$；右边 $(n+g+\delta)\dfrac{\partial k^*}{\partial s}$；</li>
 <li><strong>第 2 步</strong>（移项归并）：$\big[(n+g+\delta)-sf'(k^*)\big]\dfrac{\partial k^*}{\partial s}=f(k^*)$，故</li>
 </ul>
 <p>$$\frac{\partial k^*}{\partial s}=\frac{f(k^*)}{(n+g+\delta)-sf'(k^*)}$$</p>
@@ -562,6 +563,7 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <li><strong>深度分级</strong>：标【核心推导·要求手推】的段落（$\dot x=ax$ 四步求解、拉格朗日五步法演示、隐函数求导、泰勒近似求 $\lambda$、第 3 题取对数推 $\dot k$）请务必能手推；其余只需读懂。</li>
 <li><strong>版本</strong>：本讲为 v3（v1 备份于同目录 <code>高级第〇讲_数学基础补充.v1.bak.md</code>）。v2 相对 v1 的改动：配合主线四讲"简化推导为推荐主线、一般形式留作参考"的修订——第二节例 2 的 $\dot k$ 推导示例翻转为对数求导法主线（除法求导降为等价参照）、修正两处失效的 (1.17) 引用，并在第二、三、七、八节补注"第一讲 5.1/5.2 推荐主线推导正是本工具的应用"；结构与自测未动。v3 相对 v2 的改动：§8.2 新增"弹性恒为常数 ⟹ 只能是幂函数"的反方向证明（分离变量→积分→取指数），与第一讲 v5 §六（2）补全的推导互见；其余未动。</li>
 <li><strong>v4（12-31）</strong>：§4.3 一维相图读法处配图R0（读法示范），与第三讲图R4（$g_A$ 一维相图）同构对照；新增 <code>figs/图R0_一维相图读法.png</code>。</li>
+<li><strong>v5（12-31，为什么批）</strong>：按第二讲 §1.4 新版的"为什么"标准（推导不只列步骤，还要交代为什么这么做）通查全部推导演示与自测详解，在只有步骤没有理由处补简明的"为什么"，不删内容、不动结构与图。逐条：§1.3 例 2 补"为什么代入 $C(t)=A(0)e^{gt}c(t)$"（把效用改写成选择变量 $c(t)$ 的函数、拆出可提出积分的因子）；例 3 补"为什么取对数"（Euler 方程要的是增长率 $\dot c/c$，对数求导恰好给出增长率）；例 4 补"为什么开 $\theta$ 次方"（脱掉指数、让消费比站出来）。§4.2 四步各补理由（除以 $x$ 凑增长率形式、翻译成 $\ln x$ 的方程、积分=累计总变化、取指数=还原）；§4.4 补"平移为什么有效"（$b/a$ 是常数、$\dot z=\dot x$、常数项被吸收）。§5.1 黄金律例补"为什么令导数为零"；§5.2 五步法补构造逻辑（"资源−花费"是约束的"=0"形式、$\lambda$ 给差额标价）、第 2 步令零的理由（挪无可挪）、第 3 步为什么补约束方程（未知数多了 $\lambda$）、第 4 步为什么消 $\lambda$（中间人，要约掉）；RCK 演示第 1 步补括号构造逻辑、第 3 步补取对数的目的。§6.3 第 1 步补"为什么看 45° 线"（稳态=下一期=这一期）。§7.1 第 1 步补"为什么在 $k^*$ 展开"、第 3 步补"为什么换掉 $s$"（把 $\lambda$ 表示成有数据的参数）；§7.2 第 3 步补"为什么化成弹性"（百分比对百分比、无量纲）。§9.1 补"为什么取对数"（未知数在指数上要拿下来）。自测详解第 3 题（取对数的理由、乘 $k$ 的理由）、第 4 题四步理由、第 5 题（括号构造+$\lambda$ 身份、消 $\lambda$ 的理由、凑消费比、脱指数）、第 6 题（令 $\dot k=0$ 的稳态含义、因式分解的符号判断逻辑）、第 7 题（恒等式两边对 $s$ 求导为何合法）同步补"为什么"。</li>
 </ul>
 <a class="backtop" href="#sectoc">↑ 目录</a>
 </body>
