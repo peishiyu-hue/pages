@@ -308,7 +308,13 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 <p>每个工人的人力资本只取决于受教育年限：</p>
 <p>$$H(t)=L(t)\,G(E) \tag{4.4}$$</p>
 <p>微观证据支持 $G(E)=e^{\phi E}$。</p>
-<p><strong>（2）为什么动态一字不改——关键在那个除法。</strong> 定义 $k\equiv\dfrac{K}{A\,G(E)\,L}$：<strong>为什么这样除</strong>——把 $G(E)$ 和技术 $A$ 一起并入"有效劳动"，折算后的经济在数学上与索洛完全同构，于是运动方程与索洛<strong>逐字相同</strong>（推导就是对数求导四步，与第一讲一模一样，此处不再重复）：</p>
+<p><strong>（2）为什么动态一字不改——关键在那个除法。</strong> 定义 $k\equiv\dfrac{K}{A\,G(E)\,L}$：<strong>为什么这样除</strong>——把 $G(E)$ 和技术 $A$ 一起并入"有效劳动"，折算后的经济在数学上与索洛完全同构。运动方程照样用"对数求导"四步完整推一遍【要求手推】：</p>
+<ul>
+<li><strong>第 1 步</strong>（写集约形式）：(4.1) 两边同除 $A\,G(E)\,L$ 得 $y\equiv\dfrac{Y}{A\,G(E)\,L}=k^{\alpha}$（注意 (4.4) $H=L\,G(E)$，所以 $AH=A\,G(E)\,L$）；</li>
+<li><strong>第 2 步</strong>（对 $k$ 的定义取对数）：$\ln k=\ln K-\ln A-\ln G(E)-\ln L$；</li>
+<li><strong>第 3 步</strong>（对 $t$ 求导）：$\dfrac{\dot k}{k}=\dfrac{\dot K}{K}-\dfrac{\dot A}{A}-0-\dfrac{\dot L}{L}$（$E$ 不变 ⟹ $G(E)$ 不变，导数为 0）$=\dfrac{sY-\delta K}{K}-g-n=s\,k^{\alpha-1}-(n+g+\delta)$（其中 $\dfrac{Y}{K}=\dfrac{y}{k}=k^{\alpha-1}$）；</li>
+<li><strong>第 4 步</strong>（两边同乘 $k$），得运动方程：</li>
+</ul>
 <p>$$\dot k(t)=s\,k(t)^{\alpha}-(n+g+\delta)\,k(t) \tag{4.7}$$</p>
 <p>一切索洛结论平移（稳态、水平效应、黄金律、收敛速度）；教育 $E$ 使平衡增长路径（BGP，balanced growth path）上劳均产出按 $G(E)$ 的同比例上升——<strong>但对人均产出还有"上学的人不工作、劳动人口占比下降"的抵消效应，方向可正可负</strong>。</p>
 <h3>第 1 层：定量角色——解释比例回升，但残差仍是大头</h3>

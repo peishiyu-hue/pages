@@ -388,8 +388,23 @@ a.backtop { position: fixed; right: 1em; bottom: 1.2em; z-index: 99;
 </ul>
 <p>$$\dot K(t) = sB^{1-\alpha}\,K(t)^{\alpha+\phi(1-\alpha)}\,L(t)^{1-\alpha} \tag{3.25}$$</p>
 <ul>
-<li><strong>第 3 步</strong>（与第一部 (3.6) 对照）：结构完全相同——那里唯一的生产性投入是知识（指数 $\theta$），这里是资本（指数 $\alpha+\phi(1-\alpha)$）。<strong>第一部的结论直接搬过来</strong>，判定条件中的 $\theta$ 换成 $\alpha+\phi(1-\alpha)$（它与 1 的比较等价于 $\phi$ 与 1 的比较：$\alpha+\phi(1-\alpha)-1=(\phi-1)(1-\alpha)$）：$\phi&lt;1$ 半内生；$\phi&gt;1$ 爆炸；$\phi=1$ 时 $n&gt;0$ 爆炸、$n=0$ 稳定增长。</li>
+<li><strong>第 3 步</strong>（求 $g_K$ 的运动方程——与第一部 (3.7)—(3.9) 同一套"除出增长率→取对数→求导→乘回"四小步，照样完整走一遍）：</li>
+<li><strong>(i)</strong>（(3.25) 两边同除以 $K(t)$，同底数幂相除指数相减，$K$ 的指数变为 $\alpha+\phi(1-\alpha)-1$）：</li>
 </ul>
+<p>$$g_K(t) = sB^{1-\alpha}\,K(t)^{\alpha+\phi(1-\alpha)-1}\,L(t)^{1-\alpha}$$</p>
+<ul>
+<li><strong>(ii)</strong>（两边取对数，乘除乘方变加减乘）：$\ln g_K=\ln(sB^{1-\alpha})+\big[\alpha+\phi(1-\alpha)-1\big]\ln K+(1-\alpha)\ln L$；</li>
+<li><strong>(iii)</strong>（两边对 $t$ 求导，用"对数的导数 = 增长率"；常数项导数为 0，$\ln L$ 的导数是 $n$，并注意 $\alpha+\phi(1-\alpha)-1=(\phi-1)(1-\alpha)$）：</li>
+</ul>
+<p>$$\frac{\dot g_K(t)}{g_K(t)} = (1-\alpha)\big[n + (\phi-1)\,g_K(t)\big]$$</p>
+<ul>
+<li><strong>(iv)</strong>（两边同乘 $g_K(t)$，化回变化率）：</li>
+</ul>
+<p>$$\dot g_K(t) = (1-\alpha)\,n\,g_K(t) + (1-\alpha)(\phi-1)\big[g_K(t)\big]^2$$</p>
+<p>得到的仍是<strong>过原点的抛物线</strong>（与第一部 (3.9) 形状相同：$\gamma n$ 处是 $(1-\alpha)n$、$\theta-1$ 处是 $(1-\alpha)(\phi-1)$——对照关系：这里的资本指数 $\alpha+\phi(1-\alpha)$ 扮演那里 $\theta$ 的角色，它与 1 的比较等价于 $\phi$ 与 1 的比较）。<strong>三种情形照样各推一遍</strong>：
+  - <strong>$\phi&lt;1$</strong>：抛物线开口向下，与横轴另一交点 $g_K^*=\dfrac{n}{1-\phi}$，两侧箭头都指向它 ⟹ 收敛到 BGP（balanced growth path，平衡增长路径）。BGP 上 $K$ 以 $\dfrac{n}{1-\phi}$ 增长、$A=BK^\phi$ 以 $\dfrac{\phi n}{1-\phi}$ 增长；工人平均产出增长率也是 $\dfrac{\phi n}{1-\phi}$（由 (3.24) 取对数求导：$g_Y-n=\big[\alpha+\phi(1-\alpha)\big]g_K^*+(1-\alpha)n-n$，代入 $g_K^*$ 化简即得）。$s$ 上升：$s$ 只进 (i) 的水平、不进 (iv) 的零点 ⟹ $g_K$ 先上跳再回落，<strong>只有水平效应</strong>（半内生）。
+  - <strong>$\phi&gt;1$</strong>：开口向上，$\dot g_K&gt;0$ 恒成立且递增 ⟹ 增长率不断上升，爆炸。
+  - <strong>$\phi=1$</strong>：(iv) 变为 $\dot g_K=(1-\alpha)n\,g_K$——$n&gt;0$ 时 $g_K$ 不断增长（加速）；<strong>$n=0$ 时 $\dot g_K=0$，$g_K$ 恒为常数 $sB^{1-\alpha}L^{1-\alpha}=sb$</strong>——稳定增长，即下面的 $Y=AK$ 情形。</p>
 <p><strong>（3）焦点情形 $\phi=1$、$n=0$：$Y=AK$ 模型。</strong> 此时 (3.24) 中 $K$ 的总指数恰好为 1，产出与资本成比例：</p>
 <p>$$Y(t) = bK(t), \qquad b\equiv B^{1-\alpha}L^{1-\alpha} \qquad\qquad \dot K(t) = sbK(t) \tag{3.26,3.27}$$</p>
 <p><strong>$K$ 以常速率 $sb$ 稳定增长；产出与 $K$ 成比例，也以 $sb$ 增长。</strong> 又一个"长期增长内生、且取决于储蓄率"的例子。</p>
